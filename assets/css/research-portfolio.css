@@ -2169,15 +2169,15 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 .impact-year-range{color:#9db9a4;font-size:10px;white-space:nowrap}
 .impact-year-chart{height:145px;display:flex;gap:10px;position:relative;padding:5px 0 23px 20px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 24%,rgba(166,190,174,.10) 24.5%,transparent 25%)}
 .impact-y-axis{position:absolute;left:0;top:0;bottom:22px;display:flex;flex-direction:column;justify-content:space-between;color:#789083;font:6px ui-monospace,monospace}
-.impact-year-bars{height:100%;width:100%;display:grid;grid-template-columns:repeat(17,minmax(0,1fr));align-items:end;gap:clamp(3px,.8vw,9px)}
+.impact-year-bars{height:100%;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:clamp(3px,.8vw,9px)}
 .impact-year-bar{height:100%;min-width:0;position:relative;display:flex;align-items:flex-end;justify-content:center}
-.impact-year-bar i{width:min(100%,14px);height:calc(var(--v)/12*100%);min-height:var(--bar-min,0);border-radius:4px 4px 0 0;background:linear-gradient(180deg,#b8e77b 0%,#d4b45b 100%);box-shadow:0 0 12px rgba(185,220,111,.13);transform-origin:bottom;animation:impactYearRise .9s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--v)*.035s)}
+.impact-year-bar i{width:min(100%,14px);height:calc(var(--v)/16*100%);min-height:var(--bar-min,0);border-radius:4px 4px 0 0;background:linear-gradient(180deg,#b8e77b 0%,#d4b45b 100%);box-shadow:0 0 12px rgba(185,220,111,.13);transform-origin:bottom;animation:impactYearRise .9s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--v)*.035s)}
 .impact-year-bar[data-value="0"] i{height:1px;opacity:.15}
-.impact-year-bar:before{content:attr(data-value);position:absolute;bottom:calc(var(--v)/12*100% + 4px);font:6px ui-monospace,monospace;color:#a8b9a8;opacity:0;transition:opacity .2s}
+.impact-year-bar:before{content:attr(data-value);position:absolute;bottom:calc(var(--v)/16*100% + 4px);font:6px ui-monospace,monospace;color:#a8b9a8;opacity:0;transition:opacity .2s}
 .impact-year-panel:hover .impact-year-bar:before{opacity:1}
 .impact-year-bar small{position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);font:5.5px ui-monospace,monospace;color:#809588;white-space:nowrap}
 .impact-type-content{display:flex;align-items:center;justify-content:space-around;gap:15px;min-height:145px}
-.impact-donut{width:112px;height:112px;flex:0 0 112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#73cda0 0 57.895%,#e5a091 57.895% 94.737%,#9ca9df 94.737% 100%);position:relative;box-shadow:0 0 24px rgba(115,205,160,.08);animation:impactDonutIn 1.2s ease both}
+.impact-donut{width:112px;height:112px;flex:0 0 112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#73cda0 0 28.947%,#e5a091 28.947% 84.210%,#9ca9df 84.210% 100%);position:relative;box-shadow:0 0 24px rgba(115,205,160,.08);animation:impactDonutIn 1.2s ease both}
 .impact-donut:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#17251d;border:1px solid rgba(255,255,255,.045)}
 .impact-donut>div{z-index:1;display:flex;flex-direction:column;align-items:center}
 .impact-donut strong{font:700 25px/1 Georgia,serif;color:#f2f5ee}
