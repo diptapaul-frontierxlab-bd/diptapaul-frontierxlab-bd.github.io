@@ -1671,3 +1671,65 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
  .ref-solar-landscape .solar-domain b{font-size:9px}
  .ref-solar-landscape .solar-domain em{font-size:6px}
 }
+
+/* Tighter transparent portrait composition for research solar system */
+.ref-site .ref-solar-landscape{
+ width:min(760px,calc(100% - 28px))!important;
+ max-width:760px!important;
+ margin:20px auto 48px!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+.ref-site .ref-solar-landscape .ref-orbit-solar{
+ width:100%!important;
+ height:clamp(560px,70vw,680px)!important;
+ min-height:0!important;
+ aspect-ratio:4/5!important;
+ margin:0 auto!important;
+ border:1px solid rgba(101,217,210,.18)!important;
+ border-radius:20px!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+.ref-site .ref-solar-landscape .ref-orbit-grid{
+ opacity:.22!important;
+ background-image:linear-gradient(rgba(101,217,210,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(101,217,210,.045) 1px,transparent 1px)!important;
+}
+.ref-site .ref-solar-landscape .ref-solar-nebula{
+ opacity:.32!important;
+ filter:blur(38px)!important;
+}
+.ref-site .ref-solar-landscape .ref-track-health{--orbit-w:250px;--orbit-h:105px}
+.ref-site .ref-solar-landscape .ref-track-robot{--orbit-w:320px;--orbit-h:136px}
+.ref-site .ref-solar-landscape .ref-track-xai{--orbit-w:390px;--orbit-h:164px}
+.ref-site .ref-solar-landscape .ref-track-iot{--orbit-w:290px;--orbit-h:210px}
+.ref-solar-landscape .ref-solar-side{
+ width:30%!important;
+ gap:18px!important;
+}
+.ref-solar-landscape .ref-solar-left{left:2.5%!important}
+.ref-solar-landscape .ref-solar-right{right:2.5%!important}
+.ref-solar-landscape .solar-domain{
+ padding:12px 9px!important;
+ background:rgba(7,20,28,.48)!important;
+ backdrop-filter:blur(5px);
+}
+.ref-solar-landscape .ref-solar-caption{bottom:14px!important}
+@media(max-width:700px){
+ .ref-site .ref-solar-landscape{
+  width:min(560px,calc(100% - 20px))!important;
+  margin:12px auto 34px!important;
+ }
+ .ref-site .ref-solar-landscape .ref-orbit-solar{
+  height:620px!important;
+  aspect-ratio:4/5!important;
+  background:transparent!important;
+ }
+ .ref-site .ref-solar-landscape .ref-track-health{--orbit-w:190px;--orbit-h:80px}
+ .ref-site .ref-solar-landscape .ref-track-robot{--orbit-w:245px;--orbit-h:104px}
+ .ref-site .ref-solar-landscape .ref-track-xai{--orbit-w:300px;--orbit-h:126px}
+ .ref-site .ref-solar-landscape .ref-track-iot{--orbit-w:220px;--orbit-h:160px}
+ .ref-solar-landscape .ref-solar-side{width:46%!important;bottom:52px!important;gap:8px!important}
+ .ref-solar-landscape .solar-domain{padding:8px 6px!important}
+}
