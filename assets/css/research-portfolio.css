@@ -294,3 +294,31 @@ body:has(.dp-site) .page__footer { display: none !important; }
 @media(max-width:850px){.ref-hero{grid-template-columns:1fr;gap:32px;padding-top:52px}.ref-profile-card{max-width:620px}.ref-section-head{display:block}.ref-section-head>p{margin-top:12px}.ref-stat-grid{grid-template-columns:repeat(2,1fr)}.ref-stat-grid article:nth-child(2){border-right:0}.ref-stat-grid article:nth-child(-n+2){border-bottom:1px solid var(--ref-line)}}
 @media(max-width:620px){.ref-site .ref-hero,.ref-site .ref-section,.ref-site .ref-contact,.ref-site .ref-footer{width:calc(100% - 32px)}.ref-hero{padding:42px 0 55px}.ref-hero h1{font-size:clamp(39px,11vw,58px)}.ref-profile-card{padding:17px 15px 0}.ref-profile-heading{padding:25px 0 15px}.ref-work-grid,.ref-evidence-grid,.ref-about-grid,.ref-service-grid{grid-template-columns:1fr}.ref-section{padding:58px 0}.ref-work p{min-height:0}.ref-contact{display:block;padding:24px}.ref-contact-actions{margin-top:23px}.ref-footer{flex-wrap:wrap}.ref-footer small{width:100%}.ref-publication-list>a{grid-template-columns:42px 1fr 15px;gap:8px}.ref-publication-list strong{font-size:10px}.ref-timeline-item{grid-template-columns:78px 1fr}}
 @media(prefers-reduced-motion:reduce){.ref-work,.ref-btn{transition:none!important}}
+
+/* Individual research case-study pages */
+body:has(.research-detail) { background:#070d14!important; color:#eaf1f2!important; }
+body:has(.research-detail) #main { max-width:1120px!important; margin:0 auto!important; padding:48px 24px 70px!important; }
+body:has(.research-detail) .page__content { color:#eaf1f2!important; }
+body:has(.research-detail) .page__title { color:#edf4f3!important; font-size:clamp(30px,5vw,48px); line-height:1.08; letter-spacing:-.045em; margin:10px 0 25px; }
+body:has(.research-detail) .page__inner-wrap { max-width:100%!important; }
+body:has(.research-detail) .page { float:none!important; width:100%!important; margin:0!important; padding:0!important; }
+body:has(.research-detail) .research-detail { max-width:850px; margin:0 auto; color:#dce6e8; }
+.research-detail .rd-kicker { color:#b8f66b!important; font:700 10px/1.6 ui-monospace,monospace!important; letter-spacing:.12em; text-transform:uppercase; }
+.research-detail .rd-lead { color:#aabcc5!important; font-size:17px!important; line-height:1.8!important; max-width:780px; margin:15px 0 22px!important; }
+.research-detail .rd-tags { display:flex; flex-wrap:wrap; gap:7px; margin:20px 0 38px; }
+.research-detail .rd-tags span { color:#c1d2d7; border:1px solid rgba(139,171,190,.24); border-radius:5px; padding:6px 9px; font:10px ui-monospace,monospace; }
+.research-detail h2 { color:#edf4f3!important; font-size:24px!important; letter-spacing:-.025em; border-bottom:1px solid rgba(139,171,190,.2)!important; padding:0 0 10px!important; margin:42px 0 17px!important; }
+.research-detail h3 { color:#eaf1f2!important; font-size:17px!important; }
+.research-detail p,.research-detail li { color:#aebfc8!important; font-size:14px!important; line-height:1.85!important; }
+.research-detail ul,.research-detail ol { padding-left:22px; }
+.research-detail table { display:table; width:100%; margin:18px 0 12px; border-collapse:collapse; background:#0b1721; font-size:13px; }
+.research-detail th { color:#b8f66b; background:#10212b; font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+.research-detail td,.research-detail th { padding:12px 14px; border:1px solid rgba(139,171,190,.2); color:#d5e1e4; }
+.research-detail tr:nth-child(even) td { background:rgba(255,255,255,.018); }
+.research-detail .rd-caption { color:#758c99!important; font-size:11px!important; }
+.research-detail .rd-callout { margin:25px 0; padding:18px 20px; background:#0c1c25; border:1px solid rgba(184,246,107,.28); border-left:3px solid #b8f66b; border-radius:7px; }
+.research-detail .rd-callout strong { color:#b8f66b; font-size:13px; }
+.research-detail .rd-callout p { margin:8px 0 0!important; font-size:13px!important; }
+.research-detail .rd-back { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; border-top:1px solid rgba(139,171,190,.2); padding-top:22px; margin-top:48px!important; }
+.research-detail .rd-back a { color:#b8f66b!important; text-decoration:none!important; font-size:12px; font-weight:700; }
+@media(max-width:620px){body:has(.research-detail) #main{padding:30px 16px 50px!important}.research-detail .rd-lead{font-size:15px!important}.research-detail table{font-size:11px}.research-detail td,.research-detail th{padding:9px 8px}.research-detail h2{font-size:21px!important}}
