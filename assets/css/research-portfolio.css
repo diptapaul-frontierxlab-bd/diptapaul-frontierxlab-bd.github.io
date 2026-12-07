@@ -769,3 +769,69 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   .af-road-dash.dash-two{animation-delay:-.55s!important}
   .af-road-dash.dash-three{animation-delay:-1.1s!important}
 }
+
+
+/* Digital Twin: animated smart-city traffic simulation and AI telemetry */
+.ref-art-twin{
+  height:174px;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(101,217,210,.22);
+  border-radius:9px;
+  background:
+    radial-gradient(ellipse at 50% 70%,rgba(101,217,210,.13),transparent 55%),
+    linear-gradient(180deg,#0e222b,#0b1821);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),inset 0 -25px 45px rgba(0,0,0,.2);
+}
+.ref-art-twin .ref-grid-art{
+  inset:28px 12px 28px;
+  opacity:.65;
+  background-size:20% 25%;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+.twin-visual{position:absolute;inset:14px 0 7px;width:100%;height:calc(100% - 21px);z-index:1;overflow:visible}
+.twin-city{opacity:.9;animation:twinCityBreath 5s ease-in-out infinite}
+@keyframes twinCityBreath{0%,100%{opacity:.65}50%{opacity:1}}
+.twin-windows{animation:twinWindowBlink 3s steps(2,end) infinite}
+@keyframes twinWindowBlink{0%,100%{opacity:.3}50%{opacity:.8}}
+.twin-roads{opacity:.75}
+.twin-prediction{
+  stroke-dasharray:760;
+  stroke-dashoffset:760;
+  animation:twinDraw 4.8s ease-in-out infinite;
+}
+.twin-prediction-shadow{stroke-dasharray:760;stroke-dashoffset:760;animation:twinDraw 4.8s ease-in-out infinite}
+@keyframes twinDraw{0%{stroke-dashoffset:760;opacity:.25}65%,100%{stroke-dashoffset:0;opacity:1}}
+.twin-nodes circle{animation:twinNodePulse 2s ease-in-out infinite}
+.twin-nodes circle:nth-child(2){animation-delay:.45s}
+.twin-nodes circle:nth-child(3){animation-delay:.9s}
+.twin-nodes circle:nth-child(4){animation-delay:1.35s}
+@keyframes twinNodePulse{0%,100%{opacity:.5;transform:scale(.8);transform-box:fill-box;transform-origin:center}50%{opacity:1;transform:scale(1.6);transform-box:fill-box;transform-origin:center}}
+.twin-scan{transform-box:fill-box;transform-origin:center;animation:twinScanPulse 2.2s ease-out infinite}
+@keyframes twinScanPulse{0%{transform:scale(.45);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.twin-signal{animation:twinSignalFloat 3.4s ease-in-out infinite}
+.twin-green{filter:drop-shadow(0 0 4px #b8f66b);animation:twinSignalBlink 1.5s ease-in-out infinite}
+@keyframes twinSignalFloat{0%,100%{transform:translate(260px,21px)}50%{transform:translate(260px,17px)}}
+@keyframes twinSignalBlink{0%,100%{opacity:.45}50%{opacity:1}}
+.twin-cars rect{animation:twinCarFlow 4.2s linear infinite}
+.twin-cars rect:nth-child(2){animation-delay:-1.05s}
+.twin-cars rect:nth-child(3){animation-delay:-2.1s}
+.twin-cars rect:nth-child(4){animation-delay:-3.15s}
+@keyframes twinCarFlow{0%{transform:translateX(-65px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(105px);opacity:0}}
+.twin-hud{position:absolute;z-index:3;left:12px;right:12px;display:flex;align-items:center;gap:10px;color:#8eabb4;font:6px ui-monospace,monospace;letter-spacing:.12em}
+.twin-hud-top{top:9px}
+.twin-hud-top i{width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:#b8f66b;box-shadow:0 0 9px #b8f66b}
+.twin-hud-top b{margin-left:auto;color:#b8f66b;font-weight:600}
+.twin-hud-bottom{bottom:25px;justify-content:space-between;gap:5px}
+.twin-hud-bottom span{padding:4px 5px;border:1px solid rgba(101,217,210,.2);border-radius:3px;background:rgba(5,15,22,.65);white-space:nowrap}
+.twin-hud-bottom b{color:#b8f66b;font-weight:600}
+.ref-art-twin .twin-caption{position:absolute;z-index:3;bottom:7px;left:12px;color:#6f929b;font:5px ui-monospace,monospace;letter-spacing:.12em}
+@media(max-width:620px){
+  .ref-art-twin{height:160px}
+  .twin-hud{font-size:5px;gap:5px}
+  .twin-hud-bottom span{padding:3px}
+  .ref-art-twin .twin-caption{font-size:4.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .twin-city,.twin-windows,.twin-prediction,.twin-prediction-shadow,.twin-nodes circle,.twin-scan,.twin-signal,.twin-green,.twin-cars rect{animation-play-state:running!important}
+}
