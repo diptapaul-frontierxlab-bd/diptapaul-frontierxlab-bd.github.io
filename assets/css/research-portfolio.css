@@ -1244,7 +1244,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 .ref-orbit-ring.orbit-b i{background:#65d9d2;box-shadow:0 0 12px 4px rgba(101,217,210,.65)}
 .ref-orbit-ring.orbit-c{width:min(30vw,175px);height:min(48vw,260px);border-color:rgba(151,137,235,.45);animation-duration:15s;transform:rotate(35deg) rotateX(58deg)}
 .ref-orbit-ring.orbit-c i{background:#a99af2;box-shadow:0 0 12px 4px rgba(169,154,242,.6)}
-@keyframes ref-orbit-spin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes ref-orbit-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}to{rotate:360deg}}
 .ref-orbit-core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:94px;height:94px;border:1px solid rgba(184,246,107,.48);border-radius:50%;background:radial-gradient(circle,rgba(184,246,107,.17),rgba(9,25,30,.95) 72%);box-shadow:0 0 34px rgba(101,217,210,.14),inset 0 0 20px rgba(184,246,107,.08)}
 .ref-orbit-core strong{color:#d4ff8c;font-size:27px}.ref-orbit-core span{color:#77c8c5;font:700 8px ui-monospace,monospace;letter-spacing:.2em}
 .ref-orbit-label{position:absolute;bottom:14px;color:#83a9a8;font:7px ui-monospace,monospace;letter-spacing:.16em;text-align:center}
@@ -1254,3 +1254,14 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 .ref-orbit-topics span{color:#79a5a4;font:9px ui-monospace,monospace}.ref-orbit-topics b{color:#e5efeb;font-size:13px}.ref-orbit-topics i{color:#b8f66b;font-style:normal}
 .ref-orbit-footer{margin-top:24px;font-size:8px}
 @media(max-width:767px){.ref-orbit-section{margin:8px 14px 48px;padding:20px 16px;border-radius:13px}.ref-orbit-intro{gap:14px;margin:26px 0 20px}.ref-orbit-monogram{flex-basis:62px;width:62px;height:62px;font-size:22px}.ref-orbit-stage{min-height:230px}.ref-orbit-ring{width:190px;height:88px}.ref-orbit-ring.orbit-b{width:205px;height:94px}.ref-orbit-ring.orbit-c{width:130px;height:210px}.ref-orbit-topics>div{grid-template-columns:30px 1fr 16px;padding:14px 2px}.ref-orbit-topics b{font-size:12px}}
+
+/* Orbit animation polish: continuous movement, shifting neon hues and pulsing nodes */
+.ref-orbit-ring{animation-name:ref-orbit-spin,ref-orbit-hue;animation-duration:10s,7s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite}
+.ref-orbit-ring.orbit-a{transform:rotateX(58deg);animation-duration:8s,6s}
+.ref-orbit-ring.orbit-b{transform:rotate(60deg) rotateX(58deg);animation-duration:11s,8s;animation-direction:reverse,alternate}
+.ref-orbit-ring.orbit-c{transform:rotate(35deg) rotateX(58deg);animation-duration:14s,9s;animation-direction:normal,alternate-reverse}
+.ref-orbit-ring i{animation:ref-orbit-node 2.2s ease-in-out infinite,ref-orbit-color 6s linear infinite}
+.ref-orbit-ring.orbit-b i{animation-delay:.5s,1s}.ref-orbit-ring.orbit-c i{animation-delay:1s,2s}
+@keyframes ref-orbit-hue{0%,100%{filter:hue-rotate(0deg);opacity:.72}50%{filter:hue-rotate(95deg);opacity:1}}
+@keyframes ref-orbit-node{0%,100%{transform:scale(.8);box-shadow:0 0 8px 2px currentColor}50%{transform:scale(1.45);box-shadow:0 0 20px 8px currentColor}}
+@keyframes ref-orbit-color{0%{background:#b8f66b}33%{background:#65d9d2}66%{background:#b39aff}100%{background:#b8f66b}}
