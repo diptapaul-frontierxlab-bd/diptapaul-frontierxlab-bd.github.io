@@ -1,13 +1,6 @@
 source 'https://rubygems.org'
 
-group :jekyll_plugins do
-  gem 'jekyll'
-  gem 'jekyll-feed'
-  gem 'jekyll-sitemap'
-  gem 'jekyll-redirect-from'
-  gem 'jemoji'
-  gem 'webrick', '~> 1.8'
-end
-
+# Use the dependency versions tested and supported by GitHub Pages.
+# The github-pages gem already brings the compatible Jekyll runtime
+# and the standard GitHub Pages plugin dependencies.
 gem 'github-pages'
-gem 'connection_pool', '2.5.0'
