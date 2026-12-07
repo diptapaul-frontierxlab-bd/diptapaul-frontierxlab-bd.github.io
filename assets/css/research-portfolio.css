@@ -1979,3 +1979,30 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   aspect-ratio:auto!important;
  }
 }
+
+/* Final compact spacing pass: remove the two oversized blank bands */
+.ref-site .ref-hero{
+ height:auto!important;
+ min-height:0!important;
+ padding-top:clamp(28px,3vw,44px)!important;
+ padding-bottom:0!important;
+ margin-bottom:0!important;
+}
+.ref-site .ref-solar-landscape{
+ margin:0 auto 12px!important;
+ padding:0!important;
+}
+.ref-site .ref-solar-landscape .ref-orbit-solar{
+ height:clamp(270px,29vw,370px)!important;
+ min-height:0!important;
+ max-height:370px!important;
+ aspect-ratio:auto!important;
+}
+.ref-site .ref-solar-landscape .ref-solar-caption{bottom:5px!important}
+.ref-site .ref-section.ref-evidence{margin-top:0!important;padding-top:24px!important}
+@media(max-width:767px){
+ .ref-site .ref-hero{padding-top:26px!important;padding-bottom:0!important}
+ .ref-site .ref-solar-landscape{margin:0 auto 8px!important}
+ .ref-site .ref-solar-landscape .ref-orbit-solar{height:330px!important;max-height:none!important}
+ .ref-site .ref-section.ref-evidence{padding-top:18px!important}
+}
