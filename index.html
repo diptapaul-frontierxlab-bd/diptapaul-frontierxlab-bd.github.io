@@ -184,3 +184,45 @@ author_profile: false
   </section>
   <footer class="ref-footer"><strong>DIPTA PAUL</strong><span>RESEARCH · ENGINEERING · INTELLIGENCE</span><a href="#top">Back to top ↑</a><small>Dhaka, Bangladesh · © {{ site.time | date: '%Y' }} Dipta Paul</small></footer>
 </div>
+
+<div class="ref-cursor-glow" aria-hidden="true"></div>
+<div class="ref-cursor-ring" aria-hidden="true"></div>
+<script>
+(function(){
+  var root=document.querySelector('.ref-site');
+  if(!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!window.matchMedia('(pointer: fine)').matches) return;
+  var glow=document.querySelector('.ref-cursor-glow');
+  var ring=document.querySelector('.ref-cursor-ring');
+  if(!glow || !ring) return;
+  var x=-200,y=-200,rx=-200,ry=-200,raf=0;
+  function move(e){
+    x=e.clientX;y=e.clientY;
+    root.classList.add('cursor-active');
+    if(!raf) raf=requestAnimationFrame(render);
+    var card=e.target.closest('.ref-work,.ref-evidence-card,.ref-profile-card,.ref-service-grid article,.ref-contact');
+    if(card){
+      var b=card.getBoundingClientRect();
+      card.style.setProperty('--spot-x',(e.clientX-b.left)+'px');
+      card.style.setProperty('--spot-y',(e.clientY-b.top)+'px');
+      card.classList.add('pointer-spot');
+    }
+  }
+  function render(){
+    raf=0;
+    rx+=(x-rx)*.24;ry+=(y-ry)*.24;
+    glow.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
+    ring.style.transform='translate3d('+rx+'px,'+ry+'px,0) translate(-50%,-50%)';
+    if(Math.abs(x-rx)+Math.abs(y-ry)>.5) raf=requestAnimationFrame(render);
+  }
+  document.addEventListener('pointermove',move,{passive:true});
+  document.addEventListener('pointerdown',function(e){
+    document.documentElement.style.setProperty('--click-x',e.clientX+'px');
+    document.documentElement.style.setProperty('--click-y',e.clientY+'px');
+    document.documentElement.classList.remove('cursor-click');
+    void document.documentElement.offsetWidth;
+    document.documentElement.classList.add('cursor-click');
+  },{passive:true});
+  document.addEventListener('pointerleave',function(){root.classList.remove('cursor-active')});
+})();
+</script>
