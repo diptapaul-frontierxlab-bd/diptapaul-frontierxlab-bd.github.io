@@ -1,15 +1,23 @@
 main:
+  - title: "Home"
+    url: /
   - title: "About"
-    url: /#about
-  - title: "Work"
-    url: /#research
-  - title: "Evidence"
-    url: /#evidence
+    url: /about/
+  - title: "Research"
+    url: /research/
   - title: "Publications"
-    url: /#publications
+    url: /publications/
+  - title: "Teaching"
+    url: /teaching/
+  - title: "Experience"
+    url: /experience/
+  - title: "Awards"
+    url: /awards/
   - title: "Service"
-    url: /#service
+    url: /service/
+  - title: "Gallery"
+    url: /gallery/
   - title: "Contact"
-    url: /#contact
+    url: /contact/
   - title: "Academic CV ↗"
     url: /cv/
