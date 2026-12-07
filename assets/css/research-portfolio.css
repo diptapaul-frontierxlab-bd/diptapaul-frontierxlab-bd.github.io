@@ -397,3 +397,21 @@ body:has(.research-detail) .research-detail { max-width:850px; margin:0 auto; co
 .ref-interest-list>div:hover{transform:translateX(5px);background:rgba(184,246,107,.035)}
 @media(max-width:620px){.ref-orbit-control{height:185px}}
 @media(prefers-reduced-motion:reduce){.ref-orbit-control *, .ref-work,.ref-btn,.ref-interest-list>div{animation:none!important;transition:none!important}}
+
+
+/* Live cursor tracking: spotlight follows the pointer across the entire homepage */
+.ref-cursor-glow,.ref-cursor-ring{position:fixed;top:0;left:0;z-index:9998;pointer-events:none;opacity:0;will-change:transform;transition:opacity .25s ease}
+.ref-cursor-glow{width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(184,246,107,.115) 0%,rgba(101,217,210,.065) 24%,rgba(101,217,210,.025) 44%,transparent 70%);mix-blend-mode:screen}
+.ref-cursor-ring{width:34px;height:34px;border:1px solid rgba(184,246,107,.5);border-radius:50%;box-shadow:0 0 18px rgba(184,246,107,.12),inset 0 0 12px rgba(101,217,210,.08)}
+.ref-site.cursor-active~.ref-cursor-glow,.ref-site.cursor-active~.ref-cursor-ring{opacity:1}
+.ref-site{--spot-x:50%;--spot-y:50%}
+.ref-work,.ref-evidence-card,.ref-profile-card,.ref-service-grid article,.ref-contact{position:relative;isolation:isolate}
+.ref-work:before,.ref-evidence-card:before,.ref-profile-card:before,.ref-service-grid article:before,.ref-contact:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;border-radius:inherit;background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(184,246,107,.13),rgba(101,217,210,.055) 38%,transparent 72%);transition:opacity .25s ease}
+.pointer-spot:before{opacity:1}
+.ref-work.pointer-spot{border-color:rgba(184,246,107,.42);box-shadow:0 10px 38px rgba(0,0,0,.18),0 0 28px rgba(184,246,107,.045)}
+.ref-evidence-card.pointer-spot,.ref-service-grid article.pointer-spot{border-color:rgba(101,217,210,.35)}
+.ref-profile-card.pointer-spot{border-color:rgba(184,246,107,.4)}
+html.cursor-click:after{content:"";position:fixed;z-index:9997;left:var(--click-x);top:var(--click-y);width:16px;height:16px;border:1px solid rgba(184,246,107,.75);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:cursorClickRipple .55s ease-out forwards}
+@keyframes cursorClickRipple{0%{opacity:.9;width:12px;height:12px}100%{opacity:0;width:100px;height:100px}}
+@media(pointer:coarse),(max-width:760px){.ref-cursor-glow,.ref-cursor-ring{display:none}.ref-work:before,.ref-evidence-card:before,.ref-profile-card:before,.ref-service-grid article:before,.ref-contact:before{display:none}}
+@media(prefers-reduced-motion:reduce){.ref-cursor-glow,.ref-cursor-ring,html.cursor-click:after{display:none!important}}
