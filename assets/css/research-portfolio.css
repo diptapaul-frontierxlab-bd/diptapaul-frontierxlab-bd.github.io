@@ -835,3 +835,47 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @media(prefers-reduced-motion:reduce){
   .twin-city,.twin-windows,.twin-prediction,.twin-prediction-shadow,.twin-nodes circle,.twin-scan,.twin-signal,.twin-green,.twin-cars rect{animation-play-state:running!important}
 }
+
+
+/* Detailed four-way smart traffic intersection animation */
+.twin-traffic-system{height:236px;background:radial-gradient(ellipse at 50% 50%,rgba(101,217,210,.12),transparent 58%),linear-gradient(180deg,#0d202a,#091720)}
+.twin-traffic-system .twin-visual{inset:24px 0 25px;width:100%;height:calc(100% - 49px);overflow:hidden}
+.twin-grid-overlay{position:absolute;inset:24px 10px 25px;opacity:.25;background-image:linear-gradient(rgba(101,217,210,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(101,217,210,.14) 1px,transparent 1px);background-size:25px 25px;pointer-events:none}
+.ts-blocks{animation:tsCityPulse 6s ease-in-out infinite}
+@keyframes tsCityPulse{0%,100%{opacity:.65}50%{opacity:1}}
+.ts-windows{animation:tsWindowPulse 3s steps(2,end) infinite}
+@keyframes tsWindowPulse{0%,100%{opacity:.22}50%{opacity:.7}}
+.ts-lanes path{animation:tsLaneDash 2.2s linear infinite}
+@keyframes tsLaneDash{to{stroke-dashoffset:-34}}
+.ts-crosswalks{opacity:.72}
+.ts-turn-arrows path{stroke-dasharray:30;stroke-dashoffset:30;animation:tsArrowDraw 3.5s ease-in-out infinite}
+.ts-turn-arrows path:nth-child(2){animation-delay:.8s}.ts-turn-arrows path:nth-child(3){animation-delay:1.6s}.ts-turn-arrows path:nth-child(4){animation-delay:2.4s}
+@keyframes tsArrowDraw{0%,15%{stroke-dashoffset:30;opacity:.1}55%,100%{stroke-dashoffset:0;opacity:.9}}
+.ts-controller-spin{transform-box:fill-box;transform-origin:center;animation:tsSpin 12s linear infinite}
+@keyframes tsSpin{to{transform:rotate(360deg)}}
+.ts-green{filter:drop-shadow(0 0 4px #b8f66b);animation:tsSignalGreen 1.8s ease-in-out infinite}
+@keyframes tsSignalGreen{0%,100%{opacity:.4}50%{opacity:1}}
+.ts-east{animation:tsDriveEast 5s linear infinite}
+.ts-west{animation:tsDriveWest 5.8s linear infinite}
+.ts-south{animation:tsDriveSouth 6.2s linear infinite}
+.ts-north{animation:tsDriveNorth 5.4s linear infinite}
+@keyframes tsDriveEast{0%{transform:translate(-35px,91px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(535px,91px);opacity:0}}
+@keyframes tsDriveWest{0%{transform:translate(535px,119px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(-35px,119px);opacity:0}}
+@keyframes tsDriveSouth{0%{transform:translate(238px,-25px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(238px,225px);opacity:0}}
+@keyframes tsDriveNorth{0%{transform:translate(271px,225px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(271px,-25px);opacity:0}}
+.ts-radar{transform-box:fill-box;transform-origin:center;animation:tsRadar 3s ease-out infinite}
+.ts-radar-two{animation-delay:1.5s}
+@keyframes tsRadar{0%{opacity:.85;transform:scale(.45)}100%{opacity:0;transform:scale(1.65)}}
+.ts-pedestrians{animation:tsPedestrian 4s ease-in-out infinite}
+@keyframes tsPedestrian{0%,100%{opacity:.45}50%{opacity:1}}
+.twin-traffic-system .twin-hud-bottom{bottom:25px}
+.twin-traffic-system .twin-caption{bottom:7px}
+@media(max-width:620px){
+  .twin-traffic-system{height:215px}
+  .twin-traffic-system .twin-visual{inset:26px 0 25px}
+  .twin-traffic-system .twin-hud{font-size:4.7px;gap:4px}
+  .twin-traffic-system .twin-hud-bottom span{padding:3px 4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ts-blocks,.ts-windows,.ts-lanes path,.ts-turn-arrows path,.ts-controller-spin,.ts-green,.ts-east,.ts-west,.ts-south,.ts-north,.ts-radar,.ts-pedestrians{animation-play-state:running!important}
+}
