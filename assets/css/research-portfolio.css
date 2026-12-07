@@ -406,7 +406,8 @@ body:has(.research-detail) .research-detail { max-width:850px; margin:0 auto; co
 .ref-site.cursor-active~.ref-cursor-glow,.ref-site.cursor-active~.ref-cursor-ring{opacity:1}
 .ref-site{--spot-x:50%;--spot-y:50%}
 .ref-work,.ref-evidence-card,.ref-profile-card,.ref-service-grid article,.ref-contact{position:relative;isolation:isolate}
-.ref-work:before,.ref-evidence-card:before,.ref-profile-card:before,.ref-service-grid article:before,.ref-contact:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;border-radius:inherit;background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(184,246,107,.13),rgba(101,217,210,.055) 38%,transparent 72%);transition:opacity .25s ease}
+.ref-work:before,.ref-evidence-card:before,.ref-profile-card:before,.ref-service-grid article:before,.ref-contact:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;border-radius:inherit;background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(184,246,107,.13),rgba(101,217,210,.055) 38%,transparent 72%);transition:opacity .25s ease}
+.ref-work>*,.ref-evidence-card>*,.ref-profile-card>*,.ref-service-grid article>*,.ref-contact>*{position:relative;z-index:1}
 .pointer-spot:before{opacity:1}
 .ref-work.pointer-spot{border-color:rgba(184,246,107,.42);box-shadow:0 10px 38px rgba(0,0,0,.18),0 0 28px rgba(184,246,107,.045)}
 .ref-evidence-card.pointer-spot,.ref-service-grid article.pointer-spot{border-color:rgba(101,217,210,.35)}
