@@ -2994,3 +2994,45 @@ html[data-dp-theme="light"] .dp-nav-links>li#theme-toggle .dp-theme-toggle{
   .dp-nav-links>li{animation:none!important}
   .dp-nav-links>li>a,.dp-nav-mark{transition:none!important}
 }
+
+/* About page — compact academic profile layout */
+.dp-about-page{width:min(1040px,calc(100% - 44px));margin:0 auto;padding:38px 0 76px;color:#e7efeb}
+.dp-about-heading{position:relative;padding:0 0 22px 18px;margin:0 0 22px;border-left:1px solid rgba(184,246,107,.58)}
+.dp-about-kicker{display:inline-block;margin-bottom:10px;padding:4px 9px;border:1px solid rgba(101,217,210,.35);border-radius:999px;color:#65d9d2;font:700 9px/1.2 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.dp-about-heading h1{margin:0 0 7px!important;color:#edf3f4!important;font-size:clamp(2rem,4vw,2.8rem)!important;line-height:1.08!important;letter-spacing:-.045em!important}
+.dp-about-role{margin:0 0 5px!important;color:#d5e0dc!important;font-size:.91rem!important;font-weight:650}
+.dp-about-affiliation{margin:0!important;color:#93a5a0!important;font-size:.8rem!important}
+.dp-about-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(220px,.92fr);gap:18px;align-items:start}
+.dp-about-main,.dp-about-sidebar{display:grid;gap:14px;min-width:0}
+.dp-about-card,.dp-about-sidecard{min-width:0;padding:17px 18px;border:1px solid rgba(139,171,190,.19);border-top:2px solid rgba(184,246,107,.72);border-radius:7px;background:linear-gradient(145deg,rgba(20,37,31,.84),rgba(12,24,22,.78));box-shadow:0 12px 34px rgba(0,0,0,.10);animation:dp-about-rise .6s cubic-bezier(.2,.75,.25,1) both}
+.dp-about-main>.dp-about-card:nth-child(2){animation-delay:.06s}.dp-about-main>.dp-about-card:nth-child(3){animation-delay:.12s}.dp-about-main>.dp-about-card:nth-child(4){animation-delay:.18s}.dp-about-main>.dp-about-card:nth-child(5){animation-delay:.24s}
+.dp-about-sidebar>.dp-about-sidecard:nth-child(2){animation-delay:.08s}.dp-about-sidebar>.dp-about-sidecard:nth-child(3){animation-delay:.14s}.dp-about-sidebar>.dp-about-sidecard:nth-child(4){animation-delay:.2s}.dp-about-sidebar>.dp-about-sidecard:nth-child(5){animation-delay:.26s}
+.dp-about-card h2,.dp-about-sidecard h2{margin:0 0 12px!important;padding:0!important;border:0!important;color:#edf3ed!important;font-size:1.08rem!important;line-height:1.25!important;letter-spacing:-.02em!important}
+.dp-about-card p,.dp-about-sidecard p{margin:0 0 10px!important;color:#b5c3bd!important;font-size:.78rem!important;line-height:1.72!important}
+.dp-about-card p:last-child,.dp-about-sidecard p:last-child{margin-bottom:0!important}
+.dp-about-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0 10px}
+.dp-about-stats>div{padding:12px 10px;border:1px solid rgba(101,217,210,.18);border-radius:6px;background:rgba(101,217,210,.045)}
+.dp-about-stats strong{display:block;color:#b8f66b;font-size:1.45rem;line-height:1.1}
+.dp-about-stats span{display:block;margin-top:5px;color:#9dafaa;font-size:.65rem;line-height:1.4}
+.dp-about-card .dp-about-note{color:#758a82!important;font-size:.65rem!important;font-style:italic}
+.dp-about-timeline{display:grid;gap:0}
+.dp-about-timeline article{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid rgba(139,171,190,.14)}
+.dp-about-timeline article:first-child{padding-top:0}.dp-about-timeline article:last-child{padding-bottom:0;border-bottom:0}
+.dp-about-timeline time{color:#8fa59b;font-size:.68rem;line-height:1.5}
+.dp-about-timeline h3{margin:0 0 4px!important;color:#e4eee8!important;font-size:.82rem!important;line-height:1.4!important}
+.dp-about-timeline p{margin:0 0 4px!important;font-size:.72rem!important;line-height:1.5!important}.dp-about-timeline p:last-child{margin-bottom:0!important}
+.dp-about-list{list-style:none!important;margin:0!important;padding:0!important}
+.dp-about-list li{padding:9px 0;border-bottom:1px solid rgba(139,171,190,.13)}.dp-about-list li:first-child{padding-top:0}.dp-about-list li:last-child{padding-bottom:0;border:0}
+.dp-about-list strong{display:block;color:#dce8e1;font-size:.76rem}.dp-about-list span{display:block;margin-top:3px;color:#8fa59b;font-size:.68rem}
+.dp-about-skills{display:grid;gap:10px}.dp-about-skills>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px}
+.dp-about-skills strong{color:#8fa59b;font-size:.7rem;line-height:1.55}.dp-about-skills span{color:#c0cdc6;font-size:.73rem;line-height:1.6}
+.dp-about-sidecard{padding:14px 15px;border-top-color:rgba(101,217,210,.65)}
+.dp-about-sidecard h2{margin-bottom:10px!important;color:#b8f66b!important;font:700 .68rem/1.3 ui-monospace,monospace!important;letter-spacing:.045em!important;text-transform:uppercase}
+.dp-about-sidecard>a{display:block;width:fit-content;margin:8px 0;color:#c4d8d0!important;font-size:.72rem!important;text-decoration:none!important;transition:color .2s ease,transform .2s ease}
+.dp-about-sidecard>a:hover{color:#b8f66b!important;transform:translateX(3px)}
+.dp-about-tags{display:flex;flex-wrap:wrap;gap:6px}
+.dp-about-tags span{display:inline-flex;padding:5px 8px;border:1px solid rgba(101,217,210,.27);border-radius:999px;background:rgba(101,217,210,.08);color:#8de0d4;font-size:.65rem;line-height:1.2}
+@keyframes dp-about-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.dp-about-page{width:min(100% - 30px,620px);padding:28px 0 54px}.dp-about-layout{grid-template-columns:1fr;gap:14px}.dp-about-sidebar{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.dp-about-sidebar>.dp-about-sidecard:first-child,.dp-about-sidebar>.dp-about-sidecard:nth-child(2),.dp-about-sidebar>.dp-about-sidecard:last-child{grid-column:1/-1}}
+@media(max-width:480px){.dp-about-card{padding:15px}.dp-about-sidebar{grid-template-columns:1fr}.dp-about-sidebar>.dp-about-sidecard{grid-column:auto!important}.dp-about-timeline article{grid-template-columns:1fr;gap:4px}.dp-about-skills>div{grid-template-columns:1fr;gap:3px}.dp-about-stats{gap:6px}.dp-about-stats>div{padding:10px 7px}.dp-about-stats strong{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){.dp-about-card,.dp-about-sidecard{animation:none!important}}
