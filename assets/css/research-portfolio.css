@@ -1344,3 +1344,36 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes dp-corona{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.07);opacity:1}}
 @keyframes dp-star-twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.6)}}
 @media(max-width:767px){.ref-orbit-clean{margin:8px 14px 44px!important}.ref-orbit-clean .ref-orbit-solar{min-height:340px}.ref-orbit-clean .ref-orbit-track{transform:rotateX(63deg) rotateZ(var(--orbit-angle)) scale(.68)}.ref-orbit-clean .ref-orbit-core{width:100px;height:100px}.ref-orbit-clean .ref-orbit-core strong{font-size:28px}.ref-solar-corona{width:130px;height:130px}.ref-solar-caption{font-size:6px;letter-spacing:.14em}}
+
+/* Force the requested continuous solar-system motion, including reduced-motion OS settings */
+.ref-site .ref-orbit-clean .ref-orbit-track{
+  animation-name:dp-domain-orbit!important;
+  animation-duration:var(--orbit-time)!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-play-state:running!important;
+  transform-origin:50% 50%!important;
+}
+.ref-site .ref-orbit-clean .ref-orbit-planet{
+  animation-name:dp-domain-counter!important;
+  animation-duration:var(--orbit-time)!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-play-state:running!important;
+}
+.ref-site .ref-orbit-clean .ref-planet-dot{animation:dp-planet-pulse 2.4s ease-in-out infinite alternate!important}
+@keyframes dp-domain-orbit{
+  from{transform:rotateX(63deg) rotateZ(var(--orbit-angle)) rotateZ(0turn)}
+  to{transform:rotateX(63deg) rotateZ(var(--orbit-angle)) rotateZ(1turn)}
+}
+@keyframes dp-domain-counter{
+  from{transform:translateX(-50%) rotateZ(calc(-1 * var(--orbit-angle))) rotateX(-63deg) rotateZ(0turn)}
+  to{transform:translateX(-50%) rotateZ(calc(-1 * var(--orbit-angle))) rotateX(-63deg) rotateZ(-1turn)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ref-site .ref-orbit-clean .ref-orbit-track{animation:dp-domain-orbit var(--orbit-time) linear infinite!important;animation-play-state:running!important}
+  .ref-site .ref-orbit-clean .ref-orbit-planet{animation:dp-domain-counter var(--orbit-time) linear infinite!important;animation-play-state:running!important}
+  .ref-site .ref-orbit-clean .ref-planet-dot{animation:dp-planet-pulse 2.4s ease-in-out infinite alternate!important}
+  .ref-site .ref-orbit-clean .ref-solar-nebula{animation:dp-nebula-turn 32s linear infinite!important}
+  .ref-site .ref-orbit-clean .ref-solar-corona{animation:dp-corona 7s ease-in-out infinite!important}
+}
