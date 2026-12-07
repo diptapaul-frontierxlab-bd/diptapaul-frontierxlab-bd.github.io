@@ -1763,3 +1763,63 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   height:clamp(360px,112vw,480px)!important;
  }
 }
+
+/* Subtle research-lab atmosphere behind the hero and portrait */
+.ref-site .ref-hero{
+ position:relative;
+ isolation:isolate;
+}
+.ref-site .ref-hero>*{position:relative;z-index:2}
+.ref-site .ref-hero:before{
+ content:"";
+ position:absolute;
+ z-index:0;
+ inset:-6% -8%;
+ pointer-events:none;
+ background:
+  radial-gradient(ellipse at 77% 43%,rgba(101,217,210,.13) 0%,rgba(101,217,210,.055) 22%,transparent 48%),
+  radial-gradient(ellipse at 87% 20%,rgba(184,246,107,.11) 0%,transparent 30%),
+  radial-gradient(ellipse at 12% 78%,rgba(73,132,164,.09) 0%,transparent 35%),
+  linear-gradient(rgba(100,180,180,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(100,180,180,.035) 1px,transparent 1px);
+ background-size:auto,auto,auto,44px 44px,44px 44px;
+ mask-image:radial-gradient(ellipse at 65% 48%,#000 0%,rgba(0,0,0,.82) 42%,transparent 82%);
+ opacity:.9;
+ animation:dp-hero-atmosphere 12s ease-in-out infinite alternate;
+}
+.ref-site .ref-hero:after{
+ content:"";
+ position:absolute;
+ z-index:1;
+ pointer-events:none;
+ top:8%;bottom:8%;right:2%;
+ width:38%;
+ border-right:1px solid rgba(101,217,210,.11);
+ background:linear-gradient(180deg,transparent,rgba(101,217,210,.09),transparent);
+ opacity:.55;
+ animation:dp-hero-scan 8s ease-in-out infinite;
+}
+.ref-site .ref-profile-card{
+ position:relative;
+}
+.ref-site .ref-profile-card:before{
+ content:"";
+ position:absolute;
+ z-index:0;
+ inset:-18px;
+ border-radius:22px;
+ pointer-events:none;
+ background:radial-gradient(ellipse at 50% 48%,rgba(101,217,210,.12),rgba(184,246,107,.045) 42%,transparent 72%);
+ filter:blur(14px);
+ animation:dp-portrait-halo 5s ease-in-out infinite;
+}
+.ref-site .ref-portrait-main{position:relative;z-index:1}
+@keyframes dp-hero-atmosphere{0%{transform:translate3d(-.5%,0,0);opacity:.55}100%{transform:translate3d(.5%,-.6%,0);opacity:1}}
+@keyframes dp-hero-scan{0%,100%{opacity:.18;transform:translateY(-8px)}50%{opacity:.72;transform:translateY(8px)}}
+@keyframes dp-portrait-halo{0%,100%{opacity:.45;transform:scale(.97)}50%{opacity:1;transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){
+ .ref-site .ref-hero:before,.ref-site .ref-hero:after,.ref-site .ref-profile-card:before{animation:none!important}
+}
+@media(max-width:767px){
+ .ref-site .ref-hero:after{right:0;width:46%}
+}
