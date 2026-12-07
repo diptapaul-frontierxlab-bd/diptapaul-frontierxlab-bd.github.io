@@ -2158,3 +2158,37 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes impactAreaFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
 @media(max-width:800px){.impact-area-list{grid-template-columns:1fr;gap:11px}.ref-solar-extra-domains{width:94%;bottom:25px;gap:5px}.ref-solar-extra-domains span{font-size:6px;padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){.impact-area-list>div>i,.ref-solar-extra-domains span{animation:none!important}}
+
+
+/* Publication metrics and visual analytics */
+.ref-impact .impact-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.impact-dashboard{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.95fr);gap:16px;margin:18px 0 22px}
+.impact-dashboard .impact-panel{min-width:0;padding:19px 18px 16px;border:1px solid rgba(148,177,157,.16);border-radius:10px;background:linear-gradient(145deg,rgba(25,39,30,.92),rgba(13,25,25,.96));box-shadow:inset 0 1px rgba(255,255,255,.025),0 12px 35px rgba(0,0,0,.12)}
+.impact-dashboard .impact-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.impact-dashboard .impact-panel-head h3{margin:3px 0 0;color:#e7eee8;font-size:13px}
+.impact-year-range{color:#9db9a4;font-size:10px;white-space:nowrap}
+.impact-year-chart{height:145px;display:flex;gap:10px;position:relative;padding:5px 0 23px 20px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 24%,rgba(166,190,174,.10) 24.5%,transparent 25%)}
+.impact-y-axis{position:absolute;left:0;top:0;bottom:22px;display:flex;flex-direction:column;justify-content:space-between;color:#789083;font:6px ui-monospace,monospace}
+.impact-year-bars{height:100%;width:100%;display:grid;grid-template-columns:repeat(17,minmax(0,1fr));align-items:end;gap:clamp(3px,.8vw,9px)}
+.impact-year-bar{height:100%;min-width:0;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.impact-year-bar i{width:min(100%,14px);height:calc(var(--v)/12*100%);min-height:var(--bar-min,0);border-radius:4px 4px 0 0;background:linear-gradient(180deg,#b8e77b 0%,#d4b45b 100%);box-shadow:0 0 12px rgba(185,220,111,.13);transform-origin:bottom;animation:impactYearRise .9s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--v)*.035s)}
+.impact-year-bar[data-value="0"] i{height:1px;opacity:.15}
+.impact-year-bar:before{content:attr(data-value);position:absolute;bottom:calc(var(--v)/12*100% + 4px);font:6px ui-monospace,monospace;color:#a8b9a8;opacity:0;transition:opacity .2s}
+.impact-year-panel:hover .impact-year-bar:before{opacity:1}
+.impact-year-bar small{position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);font:5.5px ui-monospace,monospace;color:#809588;white-space:nowrap}
+.impact-type-content{display:flex;align-items:center;justify-content:space-around;gap:15px;min-height:145px}
+.impact-donut{width:112px;height:112px;flex:0 0 112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#73cda0 0 57.895%,#e5a091 57.895% 94.737%,#9ca9df 94.737% 100%);position:relative;box-shadow:0 0 24px rgba(115,205,160,.08);animation:impactDonutIn 1.2s ease both}
+.impact-donut:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#17251d;border:1px solid rgba(255,255,255,.045)}
+.impact-donut>div{z-index:1;display:flex;flex-direction:column;align-items:center}
+.impact-donut strong{font:700 25px/1 Georgia,serif;color:#f2f5ee}
+.impact-donut small{margin-top:5px;font:6px ui-monospace,monospace;letter-spacing:.08em;color:#9bb2a2}
+.impact-type-legend{display:grid;gap:10px;min-width:0;flex:1}
+.impact-type-legend>div{display:grid;grid-template-columns:9px minmax(0,1fr) auto auto;align-items:center;gap:7px;color:#e6eee8;font-size:10px}
+.impact-type-legend i{width:8px;height:8px;border-radius:3px}
+.type-journal{background:#73cda0}.type-conference{background:#e5a091}.type-book{background:#9ca9df}
+.impact-type-legend b{font-size:10px}.impact-type-legend small{color:#91b09c;font-size:9px}
+@keyframes impactYearRise{from{transform:scaleY(0);opacity:.2}to{transform:scaleY(1);opacity:1}}
+@keyframes impactDonutIn{from{transform:rotate(-70deg) scale(.8);opacity:.3}to{transform:rotate(0) scale(1);opacity:1}}
+@media(max-width:800px){.ref-impact .impact-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-dashboard{grid-template-columns:1fr}.impact-year-chart{height:135px}}
+@media(max-width:430px){.impact-dashboard .impact-panel{padding:15px 12px}.impact-year-chart{gap:4px}.impact-year-bars{gap:3px}.impact-year-bar small{font-size:4.7px}.impact-type-content{gap:10px}.impact-donut{width:94px;height:94px;flex-basis:94px}.impact-donut:before{inset:10px}.impact-type-legend>div{font-size:9px;gap:5px}}
+@media(prefers-reduced-motion:reduce){.impact-year-bar i,.impact-donut{animation:none!important}}
