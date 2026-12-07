@@ -152,7 +152,46 @@ author_profile: false
       </article>
       <article class="ref-work">
         <div class="ref-work-top"><span>STUDY / 02</span><small>Digital twin · XAI</small></div>
-        <div class="ref-art ref-art-twin"><div class="ref-grid-art"></div><svg viewBox="0 0 420 120" aria-label="Illustrative traffic prediction curve"><path d="M12 100 C70 90 90 38 145 62 S220 93 260 48 S340 24 408 12" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="260" cy="48" r="5"/></svg><span>TRAFFIC INTELLIGENCE</span></div>
+        <div class="ref-art ref-art-twin">
+          <div class="ref-grid-art"></div>
+          <div class="twin-hud twin-hud-top"><i></i> DIGITAL TWIN · LIVE CITY MODEL <b>SYNC 98.4%</b></div>
+          <svg class="twin-visual" viewBox="0 0 520 170" role="img" aria-label="Animated digital twin urban traffic network with live traffic prediction and adaptive signal control">
+            <defs>
+              <linearGradient id="twinRoad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#65d9d2" stop-opacity="0"/><stop offset=".5" stop-color="#65d9d2" stop-opacity=".55"/><stop offset="1" stop-color="#b8f66b" stop-opacity="0"/></linearGradient>
+              <linearGradient id="twinCurve" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#65d9d2"/><stop offset=".55" stop-color="#b8f66b"/><stop offset="1" stop-color="#e2ff9b"/></linearGradient>
+              <filter id="twinGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g class="twin-city" fill="#17313a" stroke="#4b8790" stroke-opacity=".5">
+              <path d="M20 112V76h20V55h23v57Z"/><path d="M75 112V68h17V40h25v72Z"/><path d="M130 112V81h20V58h25v54Z"/>
+              <path d="M346 112V72h19V48h28v64Z"/><path d="M407 112V61h18V35h29v77Z"/><path d="M467 112V80h18V58h20v54Z"/>
+            </g>
+            <g class="twin-windows" fill="#b8f66b" opacity=".55">
+              <path d="M82 76h5v5h-5zm0 12h5v5h-5zm18-37h5v5h-5zm0 13h5v5h-5zm270-1h5v5h-5zm0 13h5v5h-5zm35-13h5v5h-5zm0 13h5v5h-5z"/>
+            </g>
+            <g class="twin-roads" fill="none" stroke="url(#twinRoad)" stroke-width="2">
+              <path d="M0 121H520"/><path d="M0 139H520"/><path d="M65 42V150M145 25V150M260 20V150M380 24V150M458 30V150"/>
+            </g>
+            <g class="twin-lanes" fill="none" stroke="#65d9d2" stroke-opacity=".38" stroke-dasharray="5 8">
+              <path d="M0 130H520"/><path d="M260 18V153"/>
+            </g>
+            <path class="twin-prediction" d="M12 119 C70 117 80 87 128 91 S193 133 244 94 S308 48 348 65 S415 87 508 24" fill="none" stroke="url(#twinCurve)" stroke-width="3.5" stroke-linecap="round" filter="url(#twinGlow)"/>
+            <path class="twin-prediction-shadow" d="M12 119 C70 117 80 87 128 91 S193 133 244 94 S308 48 348 65 S415 87 508 24" fill="none" stroke="#65d9d2" stroke-width="10" opacity=".08"/>
+            <g class="twin-nodes" filter="url(#twinGlow)">
+              <circle cx="128" cy="91" r="4" fill="#65d9d2"/><circle cx="244" cy="94" r="4" fill="#65d9d2"/><circle cx="348" cy="65" r="5" fill="#b8f66b"/><circle cx="508" cy="24" r="4" fill="#b8f66b"/>
+            </g>
+            <circle class="twin-scan" cx="348" cy="65" r="13" fill="none" stroke="#b8f66b" stroke-width="1.4"/>
+            <g class="twin-signal" transform="translate(260 21)">
+              <rect x="-7" y="-12" width="14" height="31" rx="5" fill="#0a1820" stroke="#65d9d2" stroke-opacity=".7"/>
+              <circle cy="-5" r="3" fill="#ff697d"/><circle cy="3" r="3" fill="#f4c96b"/><circle cy="11" r="3" fill="#b8f66b" class="twin-green"/>
+            </g>
+            <g class="twin-cars">
+              <rect x="50" y="124" width="18" height="7" rx="3.5" fill="#b8f66b"/><rect x="160" y="124" width="18" height="7" rx="3.5" fill="#65d9d2"/>
+              <rect x="388" y="124" width="18" height="7" rx="3.5" fill="#b8f66b"/><rect x="455" y="124" width="18" height="7" rx="3.5" fill="#65d9d2"/>
+            </g>
+          </svg>
+          <div class="twin-hud twin-hud-bottom"><span>TRAFFIC FLOW <b>OPTIMIZED</b></span><span>AI PREDICTION <b>ACTIVE</b></span><span>SHAP <b>EXPLAINABLE</b></span></div>
+          <span class="twin-caption">URBAN MOBILITY INTELLIGENCE · XGBOOST + SHAP + RL</span>
+        </div>
         <div class="ref-work-kicker">URBAN MOBILITY · EXPLAINABLE AI</div>
         <h3>Cognitive digital twin for interpretable urban mobility intelligence.</h3>
         <p>A data-driven framework combining traffic prediction, SHAP-based interpretation and adaptive signal-control research.</p>
