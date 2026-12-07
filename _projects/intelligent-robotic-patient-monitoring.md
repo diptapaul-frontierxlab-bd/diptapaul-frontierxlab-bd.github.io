@@ -6,6 +6,8 @@ author_profile: false
 ---
 
 <div class="research-detail">
+  <div class="rd-update-strip"><span><i></i><strong>RESEARCH DOSSIER</strong> · ধাপে ধাপে আপডেট হচ্ছে</span><span>VERIFIED DETAILS ONLY</span></div>
+
   <p class="rd-kicker">RESEARCH CASE STUDY · BIOMEDICAL SYSTEMS · MATLAB</p>
   <p class="rd-lead">A MATLAB simulation study combining synthetic patient vital-sign generation, monitoring logic and a modeled robotic-arm response within an intelligent patient-monitoring workflow.</p>
 
