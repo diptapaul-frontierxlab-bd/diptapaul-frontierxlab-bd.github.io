@@ -1733,3 +1733,18 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
  .ref-solar-landscape .ref-solar-side{width:46%!important;bottom:52px!important;gap:8px!important}
  .ref-solar-landscape .solar-domain{padding:8px 6px!important}
 }
+
+/* Seamless transparent stage: remove visible frame edges completely */
+.ref-site .ref-solar-landscape,
+.ref-site .ref-solar-landscape .ref-orbit-solar{
+ border:0!important;
+ outline:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ background:transparent!important;
+}
+.ref-site .ref-solar-landscape .ref-orbit-solar{
+ overflow:visible!important;
+}
+.ref-site .ref-solar-landscape .ref-orbit-grid{opacity:.16!important}
+.ref-site .ref-solar-landscape .ref-solar-nebula{opacity:.24!important}
