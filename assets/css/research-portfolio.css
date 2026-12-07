@@ -1748,3 +1748,18 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 }
 .ref-site .ref-solar-landscape .ref-orbit-grid{opacity:.16!important}
 .ref-site .ref-solar-landscape .ref-solar-nebula{opacity:.24!important}
+
+/* Minimal portrait card: no extra labels, slightly smaller portrait */
+.ref-site .ref-profile-card .ref-card-top,
+.ref-site .ref-profile-card .ref-portrait-caption{display:none!important}
+.ref-site .ref-profile-card .ref-portrait-main{
+ width:min(100%,360px)!important;
+ height:clamp(390px,46vw,520px)!important;
+ margin:0 auto!important;
+}
+@media(max-width:767px){
+ .ref-site .ref-profile-card .ref-portrait-main{
+  width:min(100%,330px)!important;
+  height:clamp(360px,112vw,480px)!important;
+ }
+}
