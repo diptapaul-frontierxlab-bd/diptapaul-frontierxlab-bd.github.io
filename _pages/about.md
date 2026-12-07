@@ -1,16 +1,19 @@
 ---
 layout: single
-title: "About Me"
+title: "About"
 permalink: /about/
-author_profile: true
+classes: dp-section-page
+author_profile: false
 ---
 
-I am **Dipta Paul**, an Electrical and Electronic Engineering graduate currently working in an operational and analytical engineering role, with strong research interests in **Machine Learning, Biomedical Engineering, and Intelligent Systems**.
-
-My professional experience involves working with technical systems, operational monitoring, and analytical problem-solving, which has strengthened my ability to translate theoretical knowledge into real-world engineering applications. Alongside my professional role, I remain deeply engaged in academic research focused on data-driven modeling, medical signal analysis, intelligent decision support systems, and interdisciplinary engineering solutions.
-
-I have experience in research documentation, manuscript preparation, and peer review for international journals and conferences. My work reflects a balance between **practical engineering exposure and research-oriented thinking**, enabling me to approach problems from both applied and analytical perspectives.
-
-My long-term goal is to pursue **MSc and PhD studies** in a rigorous academic environment and contribute to impactful research at the intersection of engineering, data science, and healthcare technologies.
-
-This website presents an overview of my academic background, professional experience, research interests, publications, and ongoing scholarly activities.
+<div class="dp-section-shell">
+  <div class="dp-section-index">PORTFOLIO SECTION / 01</div>
+  <h1>About</h1>
+  <p>Academic profile, background and professional identity.</p>
+  <div class="dp-section-rule"><span></span></div>
+  <div class="dp-section-placeholder">
+    <span>CONTENT AREA</span>
+    <strong>About</strong>
+    <small>Section layout is ready · Content will be added next</small>
+  </div>
+</div>
