@@ -60,4 +60,5 @@
 <path d="M790 295 V390 H1060 V410" class="muted"/>
 
 <text x="55" y="530" class="sub">Schematic only: detailed vehicle parameters, fuzzy rules, MPC horizons and solver settings are not specified in the public project record.</text>
+<g aria-label="Animated signal flow"><circle r="5" fill="#d5f78b" opacity=".95"><animateMotion dur="6s" repeatCount="indefinite" path="M260 212 H345 H565 H655 H925 H1010"/></circle><circle r="3" fill="#65d9d2" opacity=".9"><animateMotion dur="6s" begin="2s" repeatCount="indefinite" path="M1082 270 V365 H455 V270"/></circle></g>
 </svg>
