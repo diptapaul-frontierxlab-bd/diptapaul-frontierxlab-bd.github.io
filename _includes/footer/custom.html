@@ -14,33 +14,4 @@
 </script>
 
 
-<!-- Persistent animated dark/light theme switch -->
-<script>
-(function(){
-  var button=document.getElementById('dp-theme-toggle');
-  var root=document.documentElement;
-  if(!button || button.dataset.themeReady) return;
-  button.dataset.themeReady='1';
-  var icon=button.querySelector('.dp-theme-icon');
-  var label=button.querySelector('.dp-theme-label');
-  var meta=document.getElementById('dp-theme-color');
-  function applyTheme(theme,save){
-    var light=theme==='light';
-    root.setAttribute('data-dp-theme',light?'light':'dark');
-    root.style.colorScheme=light?'light':'dark';
-    button.setAttribute('aria-pressed',String(light));
-    button.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
-    button.title=light?'Switch to dark theme':'Switch to light theme';
-    if(icon) icon.textContent=light?'☾':'☼';
-    if(label) label.textContent=light?'Dark':'Light';
-    if(meta) meta.setAttribute('content',light?'#f5f8f4':'#071018');
-    if(save){try{localStorage.setItem('dp-theme',light?'light':'dark');}catch(e){}}
-  }
-  applyTheme(root.getAttribute('data-dp-theme')==='light'?'light':'dark',false);
-  button.addEventListener('click',function(){
-    applyTheme(root.getAttribute('data-dp-theme')==='light'?'dark':'light',true);
-  });
-})();
-</script>
-
 <!-- end custom footer snippets -->
