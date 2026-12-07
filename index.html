@@ -191,7 +191,7 @@ author_profile: false
 <script>
 (function(){
   var root=document.querySelector('.ref-site');
-  if(!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer: fine)').matches) return;
+  if(!root || !window.matchMedia('(pointer: fine)').matches) return;
   var glow=document.querySelector('.ref-cursor-glow');
   var ring=document.querySelector('.ref-cursor-ring');
   var dot=document.querySelector('.ref-cursor-dot');
