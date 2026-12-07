@@ -34,37 +34,61 @@ author_profile: false
   </section>
 
 
-  <section class="ref-constellation-card" aria-label="Dipta Paul professional identity">
+  <section class="ref-constellation-card" aria-label="Dipta Paul professional profile" data-profile-theme="lime">
     <div class="constellation-card-head"><span>PROFESSIONAL IDENTITY</span><span>01 / 04</span></div>
-    <div class="constellation-visual" aria-label="Animated research identity globe">
-      <span class="constellation-role role-one">ELECTRICAL &amp; ELECTRONICS ENGINEER</span>
-      <span class="constellation-role role-two">RESEARCHER</span>
-      <span class="constellation-role role-three">AI &amp; MACHINE LEARNING RESEARCHER</span>
-      <span class="constellation-role role-four">ROBOTICS &amp; INTELLIGENT SYSTEMS</span>
+    <div class="constellation-visual" aria-label="Continuously rotating wireframe globe">
+      <span class="constellation-tag tag-left">ENGINEERING</span><span class="constellation-tag tag-right">RESEARCH &amp; INNOVATION</span>
       <div class="constellation-orbit orbit-one"></div><div class="constellation-orbit orbit-two"></div><div class="constellation-orbit orbit-three"></div>
       <div class="constellation-globe">
-        <svg viewBox="0 0 220 220" role="img" aria-label="Detailed rotating wireframe globe">
-          <defs><radialGradient id="profileGlobe"><stop offset="0" stop-color="#b8f66b" stop-opacity=".16"/><stop offset=".78" stop-color="#65d9d2" stop-opacity=".025"/><stop offset="1" stop-color="#071820" stop-opacity="0"/></radialGradient></defs>
-          <circle cx="110" cy="110" r="91" fill="url(#profileGlobe)" stroke="rgba(184,246,107,.34)" stroke-width=".7"/>
-          <g class="profile-globe-lat">
-            <ellipse cx="110" cy="110" rx="91" ry="12"/><ellipse cx="110" cy="110" rx="91" ry="24"/><ellipse cx="110" cy="110" rx="91" ry="36"/><ellipse cx="110" cy="110" rx="91" ry="48"/><ellipse cx="110" cy="110" rx="91" ry="60"/><ellipse cx="110" cy="110" rx="91" ry="72"/><ellipse cx="110" cy="110" rx="91" ry="82"/>
-            <path d="M19 110H201M24 80Q110 110 196 80M24 140Q110 110 196 140"/>
-          </g>
-          <g class="profile-globe-long">
-            <ellipse cx="110" cy="110" rx="12" ry="91"/><ellipse cx="110" cy="110" rx="24" ry="91"/><ellipse cx="110" cy="110" rx="36" ry="91"/><ellipse cx="110" cy="110" rx="48" ry="91"/><ellipse cx="110" cy="110" rx="60" ry="91"/><ellipse cx="110" cy="110" rx="72" ry="91"/><ellipse cx="110" cy="110" rx="82" ry="91"/>
-          </g>
+        <svg viewBox="0 0 220 220" role="img" aria-label="Rotating wireframe globe">
+          <defs><radialGradient id="profileGlobe"><stop offset="0" stop-color="#b8f66b" stop-opacity=".18"/><stop offset=".78" stop-color="#65d9d2" stop-opacity=".025"/><stop offset="1" stop-color="#071820" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="110" cy="110" r="91" fill="url(#profileGlobe)" stroke="var(--profile-accent)" stroke-opacity=".55" stroke-width=".7"/>
+          <g class="profile-globe-lat"><ellipse cx="110" cy="110" rx="91" ry="12"/><ellipse cx="110" cy="110" rx="91" ry="24"/><ellipse cx="110" cy="110" rx="91" ry="36"/><ellipse cx="110" cy="110" rx="91" ry="48"/><ellipse cx="110" cy="110" rx="91" ry="60"/><ellipse cx="110" cy="110" rx="91" ry="72"/><ellipse cx="110" cy="110" rx="91" ry="82"/><path d="M19 110H201M24 80Q110 110 196 80M24 140Q110 110 196 140"/></g>
+          <g class="profile-globe-long"><ellipse cx="110" cy="110" rx="12" ry="91"/><ellipse cx="110" cy="110" rx="24" ry="91"/><ellipse cx="110" cy="110" rx="36" ry="91"/><ellipse cx="110" cy="110" rx="48" ry="91"/><ellipse cx="110" cy="110" rx="60" ry="91"/><ellipse cx="110" cy="110" rx="72" ry="91"/><ellipse cx="110" cy="110" rx="82" ry="91"/></g>
           <g class="profile-globe-points"><circle cx="52" cy="73" r="2.4"/><circle cx="157" cy="54" r="3"/><circle cx="180" cy="119" r="2.5"/><circle cx="69" cy="159" r="3"/><circle cx="128" cy="184" r="2.5"/><circle cx="96" cy="39" r="2.2"/></g>
         </svg>
-        <div class="constellation-globe-label"><small>ENGINEERING · RESEARCH</small><strong>DIPTA PAUL</strong><span>INTELLIGENT SYSTEMS</span></div>
+        <div class="constellation-globe-label"><small>PROFESSIONAL PROFILE</small><strong>DIPTA PAUL</strong><span>ENGINEERING · RESEARCH</span></div>
       </div>
     </div>
-    <p class="constellation-hint">Electrical engineering · Applied research · Intelligent technologies</p>
-    <div class="constellation-detail">
-      <h3>Engineering knowledge. Research-driven innovation.</h3>
-      <p>Bringing together electrical engineering, scientific research, artificial intelligence and autonomous technologies to develop practical solutions.</p>
+    <p class="constellation-hint">Select a role to explore my professional profile</p>
+    <div class="constellation-tabs" role="group" aria-label="Professional roles">
+      <button type="button" class="active" data-role="engineer" aria-pressed="true"><span>01</span> Electrical &amp; Electronics Engineer</button>
+      <button type="button" data-role="researcher" aria-pressed="false"><span>02</span> Researcher</button>
+      <button type="button" data-role="reviewer" aria-pressed="false"><span>03</span> Academic Reviewer</button>
+      <button type="button" data-role="ai" aria-pressed="false"><span>04</span> AI &amp; Intelligent Systems Researcher</button>
+    </div>
+    <div class="constellation-detail" aria-live="polite">
+      <h3>Electrical &amp; Electronics Engineer</h3>
+      <p>Applying electrical engineering principles to intelligent systems, automation, embedded technologies and real-world engineering challenges.</p>
     </div>
     <div class="constellation-card-footer"><a href="https://sites.google.com/view/dipta-paul/publications?authuser=0" target="_blank" rel="noopener">Explore my research <span>↗</span></a><span class="constellation-arrow">↗</span></div>
   </section>
+  <script>
+  (function(){
+    var card=document.querySelector('.ref-constellation-card');
+    if(!card || card.dataset.rolesReady) return;
+    card.dataset.rolesReady='1';
+    var roles={
+      engineer:{title:'Electrical & Electronics Engineer',text:'Applying electrical engineering principles to intelligent systems, automation, embedded technologies and real-world engineering challenges.',theme:'lime'},
+      researcher:{title:'Researcher',text:'Conducting interdisciplinary research across artificial intelligence, biomedical applications, robotics and data-driven engineering.',theme:'cyan'},
+      reviewer:{title:'Academic Reviewer',text:'Contributing to scholarly quality through critical evaluation of research methodology, technical clarity and scientific contributions.',theme:'violet'},
+      ai:{title:'AI & Intelligent Systems Researcher',text:'Exploring machine learning, explainable AI and intelligent computational approaches for practical engineering applications.',theme:'amber'}
+    };
+    var buttons=card.querySelectorAll('.constellation-tabs button');
+    var heading=card.querySelector('.constellation-detail h3');
+    var paragraph=card.querySelector('.constellation-detail p');
+    buttons.forEach(function(button){
+      button.addEventListener('click',function(){
+        var item=roles[button.dataset.role]; if(!item) return;
+        buttons.forEach(function(b){var active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+        card.dataset.profileTheme=item.theme;
+        heading.textContent=item.title;
+        paragraph.textContent=item.text;
+        card.classList.remove('role-change');void card.offsetWidth;card.classList.add('role-change');
+      });
+    });
+  })();
+  </script>
 
   <section class="ref-section ref-evidence ref-impact" id="evidence">
     <div class="ref-section-head">
