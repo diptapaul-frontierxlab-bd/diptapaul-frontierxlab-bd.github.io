@@ -1,11 +1,15 @@
 main:
-  - title: "Research"
+  - title: "About"
+    url: /#about
+  - title: "Work"
     url: /#research
   - title: "Evidence"
     url: /#evidence
   - title: "Publications"
     url: /#publications
-  - title: "About"
-    url: /#about
+  - title: "Service"
+    url: /#service
+  - title: "Contact"
+    url: /#contact
   - title: "Academic CV ↗"
     url: /cv/
