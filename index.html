@@ -430,16 +430,19 @@ author_profile: false
   var ring=document.querySelector('.ref-cursor-ring');
   var dot=document.querySelector('.ref-cursor-dot');
   if(!glow || !ring || !dot) return;
+  [glow,ring,dot].forEach(function(el){el.style.setProperty('display','block','important');el.style.setProperty('position','fixed','important');el.style.setProperty('pointer-events','none','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');});
+  glow.style.setProperty('z-index','99996','important');ring.style.setProperty('z-index','99998','important');dot.style.setProperty('z-index','99999','important');
   var x=-300,y=-300,rx=-300,ry=-300,raf=0,initialized=false;
   function move(e){
     if(e.pointerType && e.pointerType!=='mouse' && e.pointerType!=='pen') return;
     x=e.clientX;y=e.clientY;
     if(!initialized){rx=x;ry=y;initialized=true;}
     document.documentElement.classList.add('cursor-active');
+    [glow,ring,dot].forEach(function(el){el.style.setProperty('opacity','1','important');el.style.setProperty('visibility','visible','important');});
     glow.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
     dot.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
     if(!raf) raf=requestAnimationFrame(render);
-    var card=e.target.closest('.ref-work,.ref-evidence-card,.ref-profile-card,.ref-service-grid article,.ref-contact');
+    var card=e.target && e.target.closest ? e.target.closest('.ref-work,.ref-evidence-card,.ref-profile-card,.ref-service-grid article,.ref-contact') : null;
     if(card){
       var b=card.getBoundingClientRect();
       card.style.setProperty('--spot-x',(e.clientX-b.left)+'px');
