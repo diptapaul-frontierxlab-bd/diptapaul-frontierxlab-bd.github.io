@@ -416,3 +416,13 @@ html.cursor-click:after{content:"";position:fixed;z-index:9997;left:var(--click-
 @keyframes cursorClickRipple{0%{opacity:.9;width:12px;height:12px}100%{opacity:0;width:100px;height:100px}}
 @media(pointer:coarse),(max-width:760px){.ref-cursor-glow,.ref-cursor-ring{display:none}.ref-work:before,.ref-evidence-card:before,.ref-profile-card:before,.ref-service-grid article:before,.ref-contact:before{display:none}}
 @media(prefers-reduced-motion:reduce){.ref-cursor-glow,.ref-cursor-ring,html.cursor-click:after{display:none!important}}
+
+
+/* High-visibility live cursor aura — follows every fine-pointer movement */
+.ref-cursor-glow,.ref-cursor-ring,.ref-cursor-dot{position:fixed;top:0;left:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.ref-cursor-glow{z-index:9996;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(184,246,107,.19) 0%,rgba(101,217,210,.12) 22%,rgba(101,217,210,.045) 48%,transparent 72%);mix-blend-mode:screen;transition:opacity .18s ease}
+.ref-cursor-ring{z-index:9998;width:54px;height:54px;border:1px solid rgba(184,246,107,.82);border-radius:50%;box-shadow:0 0 22px rgba(184,246,107,.28),0 0 55px rgba(101,217,210,.12),inset 0 0 15px rgba(101,217,210,.12);transition:opacity .18s ease}
+.ref-cursor-dot{z-index:9999;width:7px;height:7px;border-radius:50%;background:#d9ff9d;box-shadow:0 0 12px 4px rgba(184,246,107,.55),0 0 28px rgba(101,217,210,.4)}
+html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cursor-active .ref-cursor-dot{opacity:1}
+@media(pointer:coarse),(max-width:760px){.ref-cursor-glow,.ref-cursor-ring,.ref-cursor-dot{display:none!important}}
+@media(prefers-reduced-motion:reduce){.ref-cursor-glow,.ref-cursor-ring,.ref-cursor-dot{display:none!important}}
