@@ -2192,3 +2192,23 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @media(max-width:800px){.ref-impact .impact-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-dashboard{grid-template-columns:1fr}.impact-year-chart{height:135px}}
 @media(max-width:430px){.impact-dashboard .impact-panel{padding:15px 12px}.impact-year-chart{gap:4px}.impact-year-bars{gap:3px}.impact-year-bar small{font-size:4.7px}.impact-type-content{gap:10px}.impact-donut{width:94px;height:94px;flex-basis:94px}.impact-donut:before{inset:10px}.impact-type-legend>div{font-size:9px;gap:5px}}
 @media(prefers-reduced-motion:reduce){.impact-year-bar i,.impact-donut{animation:none!important}}
+
+
+/* Neural Intelligence Core — animated synaptic network inside the central research nucleus */
+.ref-site .ref-solar-landscape .ref-neural-core{overflow:visible;gap:2px;background:radial-gradient(circle at 38% 27%,rgba(198,255,148,.98) 0%,rgba(105,190,112,.92) 15%,rgba(21,78,66,.98) 48%,#071b21 78%);border:1px solid rgba(205,255,151,.92);box-shadow:0 0 22px rgba(174,255,123,.48),0 0 65px rgba(101,217,210,.22),inset 0 0 28px rgba(209,255,174,.2);animation:neuralCoreBreathe 4.2s ease-in-out infinite}
+.ref-neural-core .neural-mesh{width:66%;height:48%;overflow:visible;filter:drop-shadow(0 0 5px rgba(117,255,223,.55));margin:0 0 1px}
+.ref-neural-core .neural-links{fill:none;stroke:rgba(160,255,221,.56);stroke-width:1.15;stroke-dasharray:3 3;animation:neuralSignal 5s linear infinite}
+.ref-neural-core .neural-nodes circle{fill:#c9ff9c;stroke:#f2ffe2;stroke-width:.7;filter:drop-shadow(0 0 3px #a8ffb4);transform-box:fill-box;transform-origin:center;animation:neuralNodePulse 2.4s ease-in-out infinite}
+.ref-neural-core .neural-nodes circle:nth-child(3n){animation-delay:-.8s;fill:#72f2df}
+.ref-neural-core .neural-nodes circle:nth-child(2n){animation-delay:-1.5s}
+.ref-neural-core strong{font-size:clamp(10px,1.05vw,14px)!important;letter-spacing:.11em!important;color:#f2ffe8!important;line-height:1}
+.ref-neural-core span{font-size:6px!important;letter-spacing:.15em!important;color:#b8f6db!important;white-space:nowrap}
+@keyframes neuralCoreBreathe{0%,100%{filter:brightness(1);box-shadow:0 0 22px rgba(174,255,123,.42),0 0 58px rgba(101,217,210,.2),inset 0 0 28px rgba(209,255,174,.18)}50%{filter:brightness(1.2);box-shadow:0 0 34px rgba(174,255,123,.68),0 0 88px rgba(101,217,210,.32),inset 0 0 38px rgba(209,255,174,.27)}}
+@keyframes neuralSignal{to{stroke-dashoffset:-48}}
+@keyframes neuralNodePulse{0%,100%{opacity:.58;scale:.78}50%{opacity:1;scale:1.35}}
+/* Card eyebrow labels describe each domain's role rather than repeating its name */
+.ref-site .solar-domain small{letter-spacing:.1em}
+.ref-site .solar-domain{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.ref-site .solar-domain:hover{transform:translateY(-5px) scale(1.025);border-color:color-mix(in srgb,var(--domain-color) 75%,white);box-shadow:0 16px 38px rgba(0,0,0,.34),0 0 24px color-mix(in srgb,var(--domain-color) 17%,transparent)}
+@media(max-width:560px){.ref-neural-core .neural-mesh{width:62%;height:42%}.ref-neural-core strong{font-size:9px!important}.ref-neural-core span{font-size:5px!important}}
+@media(prefers-reduced-motion:reduce){.ref-neural-core,.ref-neural-core *{animation:none!important}}
