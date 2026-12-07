@@ -592,3 +592,78 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   .ref-orbit-control.is-spinning .satellite-two{animation:refSatellite 13s linear infinite reverse!important}
   .ref-orbit-control.is-spinning .ref-orbit-core{animation:refCorePulse 4s ease-in-out infinite!important}
 }
+
+
+/* AFMPC visual: top-down autonomous vehicle on a responsive test track */
+.ref-art-control{
+  height:170px;
+  isolation:isolate;
+  border:1px solid rgba(101,217,210,.2);
+  border-radius:9px;
+  background:
+    radial-gradient(ellipse at 50% 54%,rgba(101,217,210,.13),transparent 43%),
+    linear-gradient(180deg,#10242b 0%,#0b1821 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),inset 0 -22px 45px rgba(0,0,0,.17);
+}
+.af-road-grid{
+  position:absolute;inset:0;opacity:.32;pointer-events:none;
+  background-image:linear-gradient(rgba(120,170,160,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,160,.12) 1px,transparent 1px);
+  background-size:27px 27px;
+  mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
+}
+.af-road{
+  position:absolute;inset:0 27%;
+  border-left:1px solid rgba(184,246,107,.42);
+  border-right:1px solid rgba(184,246,107,.42);
+  background:linear-gradient(90deg,rgba(184,246,107,.035),transparent 48%,rgba(184,246,107,.035));
+  transform:perspective(260px) rotateX(13deg) scaleX(.86);
+  transform-origin:center bottom;
+}
+.af-lane{position:absolute;top:0;bottom:0;border-left:1px dashed rgba(101,217,210,.4)}
+.af-lane.lane-left{left:33%}.af-lane.lane-mid{left:50%;border-color:rgba(184,246,107,.65)}.af-lane.lane-right{left:67%}
+.af-road-dash{
+  position:absolute;left:50%;width:3px;height:13px;border-radius:4px;
+  background:#b8f66b;box-shadow:0 0 10px rgba(184,246,107,.6);
+  animation:afDashFlow 2.4s linear infinite;
+}
+.dash-one{top:-14px}.dash-two{top:45%;animation-delay:-.8s}.dash-three{top:82%;animation-delay:-1.6s}
+@keyframes afDashFlow{0%{transform:translate(-50%,-18px);opacity:0}20%{opacity:.9}100%{transform:translate(-50%,36px);opacity:0}}
+.af-car-wrap{
+  position:absolute;left:50%;top:51%;width:104px;height:104px;
+  transform:translate(-50%,-50%);
+  display:grid;place-items:center;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));
+  animation:afCarDrift 4.8s ease-in-out infinite;
+}
+.af-car{width:100%;height:100%;overflow:visible}
+.af-car-label{
+  position:absolute;bottom:3px;left:50%;transform:translateX(-50%);
+  color:#d9f6a7;font:700 7px ui-monospace,monospace;letter-spacing:.17em;
+  text-shadow:0 0 9px rgba(184,246,107,.7);
+}
+@keyframes afCarDrift{0%,100%{transform:translate(-50%,-50%) rotate(-1deg)}50%{transform:translate(calc(-50% + 5px),-50%) rotate(1.4deg)}}
+.af-sensor{
+  position:absolute;top:51%;width:74px;height:74px;border:1px solid rgba(101,217,210,.48);
+  border-radius:50%;transform:translateY(-50%) scale(.55);opacity:0;
+  animation:afSensorPulse 3.2s ease-out infinite;pointer-events:none;
+}
+.sensor-left{left:calc(50% - 92px)}.sensor-right{right:calc(50% - 92px);animation-delay:1.6s}
+@keyframes afSensorPulse{0%{transform:translateY(-50%) scale(.5);opacity:.75}100%{transform:translateY(-50%) scale(1.55);opacity:0}}
+.af-hud,.af-rmse{position:absolute;z-index:2;color:#91b6b5;font:7px ui-monospace,monospace;letter-spacing:.12em}
+.hud-top{top:11px;left:13px;display:flex;align-items:center;gap:7px}
+.hud-top i{width:5px;height:5px;border-radius:50%;background:#b8f66b;box-shadow:0 0 9px #b8f66b}
+.hud-bottom{right:12px;bottom:10px;display:flex;gap:5px}
+.hud-bottom span{padding:4px 6px;border:1px solid rgba(139,171,190,.2);border-radius:3px;background:rgba(5,14,20,.55)}
+.hud-bottom span:first-child{color:#c8f59b;border-color:rgba(184,246,107,.32)}
+.af-rmse{left:13px;bottom:13px;color:#6f8d99;font-size:6px}
+.af-rmse b{margin-left:5px;color:#b8f66b;font-weight:600}
+@media(max-width:620px){
+  .ref-art-control{height:155px}
+  .af-road{inset-inline:24%}
+  .af-car-wrap{width:90px;height:90px}
+  .af-rmse{display:none}
+  .af-hud{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .af-road-dash,.af-car-wrap,.af-sensor{animation:none!important}
+}
