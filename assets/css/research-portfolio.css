@@ -2516,3 +2516,17 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
  html.cursor-active .ref-cursor-ring,
  html.cursor-active .ref-cursor-dot{opacity:1!important;visibility:visible!important}
 }
+
+
+/* Final desktop mouse cursor visibility override */
+@media(hover:hover) and (pointer:fine), (any-hover:hover) and (any-pointer:fine){
+ html .ref-cursor-glow,html .ref-cursor-ring,html .ref-cursor-dot{
+   display:block!important;
+   visibility:visible!important;
+   pointer-events:none!important;
+ }
+ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cursor-active .ref-cursor-dot{
+   opacity:1!important;
+   visibility:visible!important;
+ }
+}
