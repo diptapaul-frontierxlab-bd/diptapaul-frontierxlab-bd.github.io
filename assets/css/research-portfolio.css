@@ -433,3 +433,17 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   .ref-cursor-glow,.ref-cursor-ring,.ref-cursor-dot{display:block!important}
   html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cursor-active .ref-cursor-dot{opacity:1!important}
 }
+
+
+/* Refined pointer + continuously animated orbital profile */
+.ref-cursor-glow{width:480px;height:480px;background:radial-gradient(circle,rgba(184,246,107,.13) 0%,rgba(101,217,210,.07) 25%,rgba(101,217,210,.025) 47%,transparent 70%)}
+.ref-cursor-ring{width:42px;height:42px;border-color:rgba(184,246,107,.68);box-shadow:0 0 16px rgba(184,246,107,.18),inset 0 0 10px rgba(101,217,210,.07)}
+.ref-cursor-dot{width:6px;height:6px;box-shadow:0 0 10px 3px rgba(184,246,107,.48),0 0 22px rgba(101,217,210,.32)}
+.ref-orbit-control.is-spinning .ring-one{animation:refOrbitSpin 9s linear infinite}
+.ref-orbit-control.is-spinning .ring-two{animation:refOrbitSpin 13s linear infinite reverse}
+.ref-orbit-control.is-spinning .ring-three{animation:refOrbitSpin 17s linear infinite}
+.ref-orbit-control.is-spinning .satellite-one{animation:refSatellite 9s linear infinite}
+.ref-orbit-control.is-spinning .satellite-two{animation:refSatellite 13s linear infinite reverse}
+.ref-orbit-control.is-spinning .ref-orbit-core{animation:refCorePulse 4s ease-in-out infinite}
+.ref-orbit-hint{font-size:7px;letter-spacing:.1em}
+@media(pointer:coarse){.ref-cursor-glow,.ref-cursor-ring,.ref-cursor-dot{display:none!important}}
