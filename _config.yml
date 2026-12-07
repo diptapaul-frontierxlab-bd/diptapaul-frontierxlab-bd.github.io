@@ -7,10 +7,10 @@ title_separator: "-"
 description: "Dipta Paul — AI, biomedical intelligence, autonomous systems and engineering research."
 
 # ✅ USER PAGE CONFIG (ROOT URL)
-url: "https://diptapauledu.github.io"
+url: "https://diptapaul-frontierxlab-bd.github.io"
 baseurl: ""
 
-repository: "diptapauledu/diptapauledu.github.io"
+repository: "diptapaul-frontierxlab-bd/diptapaul-frontierxlab-bd.github.io"
 
 # ===============================
 # AUTHOR SETTINGS
@@ -22,7 +22,7 @@ author:
   location: "Bangladesh"
   email: "pauldiptaofficial@gmail.com"
 
-  github: "diptapauledu"
+  github: "diptapaul-frontierxlab-bd"
   linkedin: "https://www.linkedin.com/in/dipta-paul/"
   googlescholar: "https://scholar.google.com/citations?user=BWGkojYAAAAJ&hl=en"
   researchgate: "https://www.researchgate.net/profile/Dipta-Paul-2?ev=hdr_xprf"
