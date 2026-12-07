@@ -2141,3 +2141,20 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 .impact-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 .impact-metric-purple{--metric:#b7a5ff}.impact-metric-cyan{--metric:#68d8e8}
 @media(max-width:800px){.impact-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* ResearchGate-aligned research portfolio refinements */
+.impact-area-list{display:grid;grid-template-columns:1fr 1fr;gap:13px 18px;margin-top:18px}
+.impact-area-list>div{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.impact-area-list>div>i{flex:0 0 7px;width:7px;height:7px;margin-top:5px;border-radius:50%;background:#b8f66b;box-shadow:0 0 12px rgba(184,246,107,.7);animation:impactAreaPulse 2.8s ease-in-out infinite}
+.impact-area-list>div:nth-child(2n)>i{background:#65d9d2;box-shadow:0 0 12px rgba(101,217,210,.65)}
+.impact-area-list b{display:block;color:#eaf4ef;font-size:11px;line-height:1.45}
+.impact-area-list small{display:block;margin-top:3px;color:#91a69a;font-size:9px;line-height:1.5}
+.ref-solar-extra-domains{position:absolute;z-index:5;left:50%;bottom:32px;transform:translateX(-50%);width:min(88%,900px);display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;pointer-events:none}
+.ref-solar-extra-domains span{padding:5px 9px;border:1px solid rgba(115,190,170,.22);border-radius:30px;background:rgba(7,17,22,.68);color:#9bb9b1;font:600 7px/1.2 ui-monospace,monospace;letter-spacing:.035em;backdrop-filter:blur(8px);animation:impactAreaFloat 5s ease-in-out infinite}
+.ref-solar-extra-domains span:nth-child(2n){animation-delay:-1.7s;color:#b8d9a0}
+.ref-solar-extra-domains span:nth-child(3n){animation-delay:-3.1s;color:#9bcbd5}
+@keyframes impactAreaPulse{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes impactAreaFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(max-width:800px){.impact-area-list{grid-template-columns:1fr;gap:11px}.ref-solar-extra-domains{width:94%;bottom:25px;gap:5px}.ref-solar-extra-domains span{font-size:6px;padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){.impact-area-list>div>i,.ref-solar-extra-domains span{animation:none!important}}
