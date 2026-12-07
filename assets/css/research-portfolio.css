@@ -1319,3 +1319,28 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes dp-planet-pulse{from{filter:brightness(.85);scale:.88}to{filter:brightness(1.35);scale:1.18}}
 @keyframes dp-sun-glow{0%,100%{box-shadow:0 0 18px rgba(184,246,107,.24),0 0 45px rgba(101,217,210,.16),inset 0 0 24px rgba(184,246,107,.12)}50%{box-shadow:0 0 28px rgba(184,246,107,.42),0 0 72px rgba(101,217,210,.28),inset 0 0 34px rgba(184,246,107,.22)}}
 @media(max-width:767px){.ref-orbit-solar{min-height:290px}.ref-orbit-track{transform:rotateX(63deg) rotateZ(var(--orbit-angle)) scale(.72)}.ref-orbit-core{width:88px;height:88px}.ref-orbit-core strong{font-size:10px}.ref-orbit-planet b{font-size:7px;padding:4px 6px}}
+
+/* Refined research solar system — clean stage, no duplicate heading */
+.ref-orbit-clean{padding:0!important;margin-top:12px!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.ref-orbit-clean .ref-orbit-solar{min-height:clamp(370px,43vw,510px);border:1px solid rgba(101,217,210,.22);border-radius:22px;background:radial-gradient(ellipse at 50% 48%,rgba(25,87,79,.32),rgba(7,20,27,.98) 68%);box-shadow:0 20px 70px rgba(0,0,0,.32),inset 0 0 55px rgba(101,217,210,.055)}
+.ref-orbit-clean .ref-orbit-grid{background-size:42px 42px;opacity:.8}
+.ref-solar-nebula{position:absolute;inset:10%;border-radius:50%;background:conic-gradient(from 20deg,transparent,rgba(101,217,210,.09),transparent,rgba(184,246,107,.08),transparent);filter:blur(22px);animation:dp-nebula-turn 32s linear infinite}
+.ref-orbit-clean .ref-orbit-track{border:1px solid color-mix(in srgb,var(--planet-color) 72%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--planet-color) 13%,transparent),inset 0 0 10px color-mix(in srgb,var(--planet-color) 10%,transparent)}
+.ref-orbit-clean .ref-track-health{--orbit-w:300px;--orbit-h:128px;--orbit-angle:-22deg;--orbit-time:15s;--planet-color:#b8f66b}
+.ref-orbit-clean .ref-track-robot{--orbit-w:420px;--orbit-h:178px;--orbit-angle:28deg;--orbit-time:21s;--planet-color:#65d9d2}
+.ref-orbit-clean .ref-track-xai{--orbit-w:520px;--orbit-h:224px;--orbit-angle:-48deg;--orbit-time:27s;--planet-color:#a99af2}
+.ref-orbit-clean .ref-track-iot{--orbit-w:365px;--orbit-h:270px;--orbit-angle:68deg;--orbit-time:24s;--planet-color:#ffbd72}
+.ref-orbit-clean .ref-orbit-planet{gap:9px}
+.ref-orbit-clean .ref-orbit-planet b{font-size:8px;letter-spacing:.13em;padding:6px 10px;background:rgba(4,14,20,.94);backdrop-filter:blur(8px);box-shadow:0 0 18px color-mix(in srgb,var(--planet-color) 17%,transparent)}
+.ref-orbit-clean .ref-planet-dot{flex-basis:19px;width:19px;height:19px;border:1px solid rgba(255,255,255,.7);background:radial-gradient(circle at 30% 25%,#fff 0%,var(--planet-color) 24%,color-mix(in srgb,var(--planet-color) 35%,#07151c) 78%);box-shadow:0 0 13px 5px color-mix(in srgb,var(--planet-color) 58%,transparent),0 0 34px color-mix(in srgb,var(--planet-color) 35%,transparent)}
+.ref-orbit-clean .ref-orbit-core{width:132px;height:132px;border:1px solid rgba(206,255,137,.88);background:radial-gradient(circle at 34% 27%,#d9ff9c 0%,#8bc95b 8%,rgba(37,103,68,.96) 28%,rgba(7,32,35,.98) 72%);box-shadow:0 0 18px rgba(184,246,107,.6),0 0 58px rgba(184,246,107,.3),0 0 115px rgba(101,217,210,.18),inset -12px -15px 28px rgba(0,0,0,.4);animation:dp-sun-glow 3.2s ease-in-out infinite}
+.ref-orbit-clean .ref-orbit-core strong{font-size:34px;letter-spacing:.02em;color:#efffd0;text-shadow:0 0 18px rgba(184,246,107,.9)}
+.ref-orbit-clean .ref-orbit-core span{color:#c1e9ce;font-size:8px;letter-spacing:.2em}
+.ref-solar-corona{position:absolute;z-index:3;width:168px;height:168px;border:1px solid rgba(184,246,107,.24);border-radius:50%;box-shadow:0 0 35px rgba(184,246,107,.11),inset 0 0 35px rgba(184,246,107,.08);animation:dp-corona 7s ease-in-out infinite}
+.ref-solar-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#e9ffd0;box-shadow:0 0 9px 3px rgba(184,246,107,.6);animation:dp-star-twinkle 3s ease-in-out infinite}
+.ref-solar-star.star-one{left:18%;top:28%}.ref-solar-star.star-two{right:17%;top:34%;animation-delay:1s}.ref-solar-star.star-three{left:27%;bottom:20%;animation-delay:2s}
+.ref-solar-caption{position:absolute;bottom:18px;color:#7daaa7;font:700 8px ui-monospace,monospace;letter-spacing:.22em;text-align:center}
+@keyframes dp-nebula-turn{to{transform:rotate(360deg)}}
+@keyframes dp-corona{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.07);opacity:1}}
+@keyframes dp-star-twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.6)}}
+@media(max-width:767px){.ref-orbit-clean{margin:8px 14px 44px!important}.ref-orbit-clean .ref-orbit-solar{min-height:340px}.ref-orbit-clean .ref-orbit-track{transform:rotateX(63deg) rotateZ(var(--orbit-angle)) scale(.68)}.ref-orbit-clean .ref-orbit-core{width:100px;height:100px}.ref-orbit-clean .ref-orbit-core strong{font-size:28px}.ref-solar-corona{width:130px;height:130px}.ref-solar-caption{font-size:6px;letter-spacing:.14em}}
