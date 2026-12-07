@@ -2378,3 +2378,14 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   .ref-site .impact-radar-sweep{animation:impactSweep 8s linear infinite!important}
   .ref-site .impact-area-list>div>i{animation:impactAreaPulse 2.8s ease-in-out infinite!important}
 }
+
+
+/* Compact DP monogram + Paul wordmark in the global navigation */
+.masthead__menu-item--lg a{display:inline-flex!important;align-items:center;gap:11px;letter-spacing:.16em!important}
+.masthead__menu-item--lg a:before{display:none!important;content:none!important}
+.dp-nav-mark{position:relative;display:inline-grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;color:#eaffd7;background:linear-gradient(145deg,#18352f,#07131a);border:1px solid rgba(184,246,107,.48);font:900 14px/1 Inter,system-ui,sans-serif;letter-spacing:-.09em;text-shadow:0 0 12px rgba(184,246,107,.5);box-shadow:0 0 0 1px rgba(101,217,210,.07),0 0 18px rgba(184,246,107,.09);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease,filter .35s ease}
+.dp-nav-mark:before{content:"";position:absolute;inset:4px;border:1px solid rgba(101,217,210,.22);border-radius:7px;pointer-events:none}
+.dp-nav-word{color:#eaf2f3;font-weight:850;letter-spacing:.13em}
+.masthead__menu-item--lg a:hover .dp-nav-mark,.masthead__menu-item--lg a:focus-visible .dp-nav-mark{transform:translateY(-2px) rotate(-4deg) scale(1.07);border-color:#b8f66b;filter:brightness(1.2);box-shadow:0 0 0 4px rgba(184,246,107,.07),0 0 16px rgba(184,246,107,.42),0 0 34px rgba(101,217,210,.2)}
+.masthead__menu-item--lg a:hover .dp-nav-word,.masthead__menu-item--lg a:focus-visible .dp-nav-word{color:#b8f66b;text-shadow:0 0 18px rgba(184,246,107,.24)}
+@media(max-width:600px){.dp-nav-mark{width:31px;height:31px;flex-basis:31px}.masthead__menu-item--lg a{gap:9px}}
