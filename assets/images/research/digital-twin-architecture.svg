@@ -46,4 +46,5 @@
 
 <text x="55" y="645" class="sub">* Details such as preprocessing, feature definitions, RL algorithm, state/action/reward and the 96% calculation require confirmation from the original experiment.</text>
 <text x="55" y="675" class="sub">Schematic only — not a measured traffic-network topology or deployment diagram.</text>
+<g aria-label="Animated data flow"><circle r="5" fill="#d5f78b" opacity=".95"><animateMotion dur="8s" repeatCount="indefinite" path="M300 222 H365 H595 H665 H940 H1010"/></circle><circle r="4" fill="#65d9d2" opacity=".95"><animateMotion dur="9s" begin="1.5s" repeatCount="indefinite" path="M1170 320 V375 H802 V430 H940 H1010"/></circle><circle r="3" fill="#d5f78b" opacity=".8"><animateMotion dur="8s" begin="3s" repeatCount="indefinite" path="M940 507 H1010"/></circle></g>
 </svg>
