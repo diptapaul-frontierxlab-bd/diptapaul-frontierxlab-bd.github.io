@@ -2504,3 +2504,15 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
  .ref-site .ref-hero,.ref-site .ref-hero:before,.ref-site .ref-hero:after,.ref-site .ref-hero-copy:before{animation:none!important}
  .ref-site .ref-profile-card,.ref-site .ref-portrait-main img,.masthead__menu-item--lg a{transition:none!important}
 }
+
+
+/* Hybrid PC/laptop fix: enable the custom pointer when ANY attached device has a fine pointer */
+@media(any-pointer:fine){
+ .ref-cursor-glow,.ref-cursor-ring,.ref-cursor-dot{
+   display:block!important;
+   visibility:visible!important;
+ }
+ html.cursor-active .ref-cursor-glow,
+ html.cursor-active .ref-cursor-ring,
+ html.cursor-active .ref-cursor-dot{opacity:1!important;visibility:visible!important}
+}
