@@ -879,3 +879,44 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @media(prefers-reduced-motion:reduce){
   .ts-blocks,.ts-windows,.ts-lanes path,.ts-turn-arrows path,.ts-controller-spin,.ts-green,.ts-east,.ts-west,.ts-south,.ts-north,.ts-radar,.ts-pedestrians{animation-play-state:running!important}
 }
+
+
+/* Smart intersection finishing fix: keep the controller compact and motion visibly active */
+.twin-traffic-system .ts-controller>circle:nth-of-type(2){
+  fill:#183b3d!important;
+  stroke:#b8f66b!important;
+}
+.twin-traffic-system .ts-controller>circle:first-of-type{
+  fill:#0a1a23!important;
+}
+.twin-traffic-system .ts-controller>circle:last-of-type{
+  fill:#e5ffac!important;
+}
+.twin-traffic-system .ts-radar,
+.twin-traffic-system .ts-radar-two{fill:none!important}
+.twin-traffic-system .ts-signals circle{fill:#ff697d}
+.twin-traffic-system .ts-signals circle:nth-of-type(2){fill:#f4c96b}
+.twin-traffic-system .ts-signals .ts-green{fill:#b8f66b!important}
+.twin-traffic-system .ts-vehicles .ts-car{will-change:transform,opacity}
+.twin-traffic-system .ts-radar{will-change:transform,opacity}
+.twin-traffic-system .ts-controller-spin{will-change:transform}
+
+/* Explicitly re-enable each traffic animation against the site's global reduced-motion reset */
+@media(prefers-reduced-motion:reduce){
+  .twin-traffic-system .ts-blocks{animation:tsCityPulse 6s ease-in-out infinite!important}
+  .twin-traffic-system .ts-windows{animation:tsWindowPulse 3s steps(2,end) infinite!important}
+  .twin-traffic-system .ts-lanes path{animation:tsLaneDash 2.2s linear infinite!important}
+  .twin-traffic-system .ts-turn-arrows path{animation:tsArrowDraw 3.5s ease-in-out infinite!important}
+  .twin-traffic-system .ts-turn-arrows path:nth-child(2){animation-delay:.8s!important}
+  .twin-traffic-system .ts-turn-arrows path:nth-child(3){animation-delay:1.6s!important}
+  .twin-traffic-system .ts-turn-arrows path:nth-child(4){animation-delay:2.4s!important}
+  .twin-traffic-system .ts-controller-spin{animation:tsSpin 12s linear infinite!important}
+  .twin-traffic-system .ts-green{animation:tsSignalGreen 1.8s ease-in-out infinite!important}
+  .twin-traffic-system .ts-east{animation:tsDriveEast 5s linear infinite!important}
+  .twin-traffic-system .ts-west{animation:tsDriveWest 5.8s linear infinite!important}
+  .twin-traffic-system .ts-south{animation:tsDriveSouth 6.2s linear infinite!important}
+  .twin-traffic-system .ts-north{animation:tsDriveNorth 5.4s linear infinite!important}
+  .twin-traffic-system .ts-radar{animation:tsRadar 3s ease-out infinite!important}
+  .twin-traffic-system .ts-radar-two{animation:tsRadar 3s ease-out 1.5s infinite!important}
+  .twin-traffic-system .ts-pedestrians{animation:tsPedestrian 4s ease-in-out infinite!important}
+}
