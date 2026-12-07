@@ -31,11 +31,11 @@ author_profile: false
           </article>
           <article>
             <time>2017</time>
-            <div><h3>Higher Secondary Certificate (HSC)</h3><p>Raypura College</p><p>GPA: <strong>4.00 / 5.00</strong></p></div>
+            <div><h3>Higher Secondary Certificate (HSC)</h3><p>Raypura College</p></div>
           </article>
           <article>
             <time>2015</time>
-            <div><h3>Secondary School Certificate (SSC)</h3><p>Sirajnagar MA Pilot High School</p><p>GPA: <strong>4.89 / 5.00</strong></p></div>
+            <div><h3>Secondary School Certificate (SSC)</h3><p>Sirajnagar MA Pilot High School</p></div>
           </article>
         </div>
       </section>
@@ -51,8 +51,20 @@ author_profile: false
         </ul>
       </section>
 
-      <section class="dp-about-card">
-        <h2>Technical Skills</h2>
+      <section class="dp-about-card dp-about-priority">
+        <h2>Technical Skills &amp; AI Engineering Stack</h2>
+        <div class="dp-about-featured-skill">
+          <span class="dp-about-priority-label">PRIORITY SKILL / 01</span>
+          <h3>RAG — Retrieval-Augmented Generation</h3>
+          <p>Building AI systems that retrieve relevant information from PDFs, research papers, databases and documents, then generate context-aware answers grounded in the retrieved sources.</p>
+          <span class="dp-about-usecase">Applications: Research Paper Assistant · Biomedical AI Assistant · Document Intelligence</span>
+        </div>
+        <div class="dp-about-tool-grid">
+          <article><span>02</span><div><h3>Vector Database · Pinecone</h3><p>Storing and searching numerical text embeddings for semantic retrieval across large document collections.</p></div></article>
+          <article><span>03</span><div><h3>LangChain</h3><p>Connecting language models, prompts, retrieval components, tools and external APIs to build AI applications.</p></div></article>
+          <article><span>04</span><div><h3>LangGraph</h3><p>Designing multi-step AI-agent workflows and coordinated, stateful processing pipelines.</p></div></article>
+          <article><span>05</span><div><h3>AWS Bedrock</h3><p>Working with managed foundation models and cloud services for generative AI application development.</p></div></article>
+        </div>
         <div class="dp-about-skills">
           <div><strong>Programming</strong><span>Python, MATLAB, C, C++</span></div>
           <div><strong>AI &amp; Data Science</strong><span>Machine Learning, Deep Learning, Computer Vision, OpenCV, PyTorch, TensorFlow, Keras, NumPy, Pandas, Scikit-learn</span></div>
