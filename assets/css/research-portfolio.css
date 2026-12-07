@@ -667,3 +667,38 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @media(prefers-reduced-motion:reduce){
   .af-road-dash,.af-car-wrap,.af-sensor{animation:none!important}
 }
+
+
+/* Continuous, no-click autonomous driving loop */
+.af-road:after{
+  content:"";position:absolute;inset:-35% -8%;pointer-events:none;
+  background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(101,217,210,.18) 26px 28px,transparent 29px 56px);
+  opacity:.55;animation:afRoadFlow 1.45s linear infinite;
+}
+@keyframes afRoadFlow{from{background-position:0 0}to{background-position:0 56px}}
+.af-car-wrap{animation:afCarDrive 3.6s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes afCarDrive{
+  0%,100%{transform:translate(-50%,-48%) rotate(-1.8deg)}
+  25%{transform:translate(calc(-50% - 3px),-52%) rotate(-.5deg)}
+  50%{transform:translate(-50%,-56%) rotate(1.6deg)}
+  75%{transform:translate(calc(-50% + 3px),-52%) rotate(.4deg)}
+}
+.af-car-wrap:before{
+  content:"";position:absolute;z-index:-1;left:50%;top:8%;width:82%;height:90%;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse,rgba(184,246,107,.2),transparent 68%);
+  filter:blur(9px);animation:afCarGlow 2.2s ease-in-out infinite;
+}
+@keyframes afCarGlow{0%,100%{opacity:.35;transform:translateX(-50%) scale(.85)}50%{opacity:.85;transform:translateX(-50%) scale(1.12)}}
+.af-road-dash{animation-duration:1.55s!important}
+.af-road-dash.dash-two{animation-delay:-.52s!important}
+.af-road-dash.dash-three{animation-delay:-1.04s!important}
+@media(prefers-reduced-motion:reduce){
+  .af-road:after{animation:afRoadFlow 1.45s linear infinite!important}
+  .af-car-wrap{animation:afCarDrive 3.6s ease-in-out infinite!important}
+  .af-car-wrap:before{animation:afCarGlow 2.2s ease-in-out infinite!important}
+  .af-road-dash{animation:afDashFlow 1.55s linear infinite!important}
+  .af-road-dash.dash-two{animation-delay:-.52s!important}
+  .af-road-dash.dash-three{animation-delay:-1.04s!important}
+  .af-sensor{animation:afSensorPulse 3.2s ease-out infinite!important}
+}
