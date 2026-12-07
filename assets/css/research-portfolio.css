@@ -1128,3 +1128,89 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   .dp-section-shell>p{font-size:14px}
   .dp-section-placeholder{min-height:180px;padding:20px}
 }
+
+
+/* Correct the actual Minimal Mistakes author/sidebar drawer on mobile */
+@media(max-width:767px){
+  .sidebar{
+    position:fixed!important;inset:0 auto 0 0!important;
+    z-index:10050!important;width:min(84vw,310px)!important;
+    max-width:310px!important;height:100vh!important;height:100dvh!important;
+    max-height:100vh!important;max-height:100dvh!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    box-sizing:border-box!important;
+    padding:20px 18px 28px!important;margin:0!important;
+    background:linear-gradient(165deg,#14251f 0%,#0b1715 58%,#08121a 100%)!important;
+    border-right:1px solid rgba(120,215,168,.35)!important;
+    box-shadow:22px 0 70px rgba(0,0,0,.48)!important;
+    scrollbar-width:thin;scrollbar-color:rgba(120,215,168,.45) transparent;
+  }
+  .sidebar .author__avatar{
+    float:left!important;width:56px!important;height:56px!important;
+    margin:0 13px 0 0!important;
+  }
+  .sidebar .author__avatar img{
+    width:56px!important;height:56px!important;max-width:56px!important;
+    object-fit:cover!important;border-radius:50%!important;
+    border:1px solid rgba(120,215,168,.55)!important;
+  }
+  .sidebar .author__content{
+    display:block!important;min-height:62px!important;
+    padding:0 0 14px!important;margin:0 0 14px!important;
+    border-bottom:1px solid rgba(160,190,175,.17)!important;
+  }
+  .sidebar .author__name{
+    margin:0 0 5px!important;color:#edf5ef!important;
+    font:700 16px/1.2 Georgia,serif!important;
+  }
+  .sidebar .author__bio{
+    margin:0!important;color:#9aafa4!important;
+    font-size:12px!important;line-height:1.5!important;
+  }
+  .sidebar .author__urls-wrapper{clear:both!important}
+  .sidebar .author__urls{display:none!important}
+  .sidebar .nav__list{clear:both!important;margin:0!important;padding:0!important}
+  .sidebar .nav__list ul{
+    margin:0!important;padding:0!important;list-style:none!important;
+  }
+  .sidebar .nav__list li{
+    display:block!important;margin:2px 0!important;padding:0!important;
+    list-style:none!important;border:0!important;
+  }
+  .sidebar .nav__list li:before,
+  .sidebar .nav__list li:after{display:none!important;content:none!important}
+  .sidebar .nav__list a{
+    display:flex!important;align-items:center!important;
+    min-height:46px!important;width:100%!important;
+    margin:0!important;padding:0 12px!important;
+    border:1px solid transparent!important;border-radius:7px!important;
+    color:#d3dfd8!important;background:transparent!important;
+    font-size:14px!important;font-weight:650!important;
+    line-height:1.35!important;text-decoration:none!important;
+  }
+  .sidebar .nav__list a:before{
+    content:""!important;display:block!important;flex:0 0 5px!important;
+    width:5px!important;height:5px!important;margin-right:13px!important;
+    border-radius:50%!important;background:#496452!important;
+  }
+  .sidebar .nav__list a:hover,
+  .sidebar .nav__list a:focus,
+  .sidebar .nav__list a.active{
+    color:#8bd9ad!important;
+    border-color:rgba(120,215,168,.24)!important;
+    background:linear-gradient(90deg,rgba(120,215,168,.14),rgba(120,215,168,.025))!important;
+  }
+  .sidebar .nav__list a:hover:before,
+  .sidebar .nav__list a.active:before{
+    background:#78d7a8!important;box-shadow:0 0 10px rgba(120,215,168,.8);
+  }
+  .sidebar .btn{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-height:46px!important;margin:16px 0 0!important;
+    border:1px solid rgba(120,215,168,.35)!important;border-radius:7px!important;
+    color:#d6f3df!important;
+    background:linear-gradient(100deg,rgba(120,215,168,.2),rgba(184,246,107,.12))!important;
+  }
+  .sidebar::-webkit-scrollbar{width:4px}
+  .sidebar::-webkit-scrollbar-thumb{background:rgba(120,215,168,.4);border-radius:8px}
+}
