@@ -2358,3 +2358,23 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes profileOrbitDrift{from{rotate:0deg}to{rotate:360deg}}
 @media(max-width:700px){.ref-constellation-card{width:calc(100% - 28px);padding:17px 14px 16px;margin:18px auto 42px}.constellation-visual{height:300px}.constellation-globe{width:235px;height:235px}.constellation-orbit{width:285px;height:112px}.constellation-orbit.orbit-two{width:320px;height:130px}.constellation-orbit.orbit-three{width:245px;height:180px}.constellation-tag{font-size:6px}.constellation-tabs{gap:7px}.constellation-tabs button{font-size:10px;padding:8px;line-height:1.35}.constellation-tabs button span{margin-right:6px}.constellation-detail{min-height:92px}.constellation-detail h3{font-size:12px}.constellation-detail p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.constellation-globe svg,.constellation-orbit,.profile-globe-points circle{animation:none!important}}
+
+
+/* Keep the requested portfolio motion visible on desktop even when OS reduced-motion is enabled */
+@media(prefers-reduced-motion:reduce){
+  .ref-site .constellation-globe svg{animation:profileGlobeRotate 80s linear infinite!important}
+  .ref-site .constellation-orbit{animation:profileOrbitDrift 22s linear infinite!important}
+  .ref-site .constellation-orbit.orbit-two{animation:profileOrbitDrift 31s linear infinite reverse!important}
+  .ref-site .constellation-orbit.orbit-three{animation:profileOrbitDrift 38s linear infinite!important}
+  .ref-site .profile-globe-points circle{animation:profilePointPulse 3s ease-in-out infinite!important}
+  .ref-site .impact-radar-ring-one{animation:impactOrbit 11s linear infinite!important}
+  .ref-site .impact-radar-ring-two{animation:impactOrbit 16s linear infinite reverse!important}
+  .ref-site .impact-radar-ring-three{animation:impactOrbit 22s linear infinite!important}
+  .ref-site .impact-radar-core{animation:impactCorePulse 3.8s ease-in-out infinite!important}
+  .ref-site .impact-radar-node{animation:impactNodeFloat 4s ease-in-out infinite!important}
+  .ref-site .node-robot{animation-delay:-1s!important}
+  .ref-site .node-xai{animation-delay:-2s!important}
+  .ref-site .node-iot{animation-delay:-3s!important}
+  .ref-site .impact-radar-sweep{animation:impactSweep 8s linear infinite!important}
+  .ref-site .impact-area-list>div>i{animation:impactAreaPulse 2.8s ease-in-out infinite!important}
+}
