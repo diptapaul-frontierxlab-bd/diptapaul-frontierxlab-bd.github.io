@@ -152,45 +152,79 @@ author_profile: false
       </article>
       <article class="ref-work">
         <div class="ref-work-top"><span>STUDY / 02</span><small>Digital twin · XAI</small></div>
-        <div class="ref-art ref-art-twin">
-          <div class="ref-grid-art"></div>
-          <div class="twin-hud twin-hud-top"><i></i> DIGITAL TWIN · LIVE CITY MODEL <b>SYNC 98.4%</b></div>
-          <svg class="twin-visual" viewBox="0 0 520 170" role="img" aria-label="Animated digital twin urban traffic network with live traffic prediction and adaptive signal control">
+        <div class="ref-art ref-art-twin twin-traffic-system">
+          <div class="twin-grid-overlay"></div>
+          <div class="twin-hud twin-hud-top"><i></i> DIGITAL TWIN · LIVE INTERSECTION <b>AI CONTROL ONLINE</b></div>
+          <svg class="twin-visual twin-intersection" viewBox="0 0 520 220" role="img" aria-label="Detailed animated four-way smart traffic intersection with moving cars, pedestrian crossings, lane markings, traffic lights, sensor detection zones and adaptive signal control">
             <defs>
-              <linearGradient id="twinRoad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#65d9d2" stop-opacity="0"/><stop offset=".5" stop-color="#65d9d2" stop-opacity=".55"/><stop offset="1" stop-color="#b8f66b" stop-opacity="0"/></linearGradient>
-              <linearGradient id="twinCurve" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#65d9d2"/><stop offset=".55" stop-color="#b8f66b"/><stop offset="1" stop-color="#e2ff9b"/></linearGradient>
-              <filter id="twinGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <linearGradient id="tsRoad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#253d48"/><stop offset=".5" stop-color="#172b36"/><stop offset="1" stop-color="#203943"/></linearGradient>
+              <linearGradient id="tsGlow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#65d9d2"/><stop offset=".5" stop-color="#b8f66b"/><stop offset="1" stop-color="#65d9d2"/></linearGradient>
+              <filter id="tsNeon"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             </defs>
-            <g class="twin-city" fill="#17313a" stroke="#4b8790" stroke-opacity=".5">
-              <path d="M20 112V76h20V55h23v57Z"/><path d="M75 112V68h17V40h25v72Z"/><path d="M130 112V81h20V58h25v54Z"/>
-              <path d="M346 112V72h19V48h28v64Z"/><path d="M407 112V61h18V35h29v77Z"/><path d="M467 112V80h18V58h20v54Z"/>
+            <!-- city blocks around the junction -->
+            <g class="ts-blocks" fill="#18313b" stroke="#47727a" stroke-opacity=".55" stroke-width="1">
+              <path d="M8 37V12H70V37H91V71H8Z"/><path d="M108 12H190V37H211V71H108Z"/>
+              <path d="M310 12H392V37H412V71H310Z"/><path d="M432 12H512V71H432V37H412V12Z"/>
+              <path d="M8 150H91V181H70V207H8Z"/><path d="M108 150H211V181H190V207H108Z"/>
+              <path d="M310 150H412V181H392V207H310Z"/><path d="M432 150H512V207H432V181H412V150Z"/>
             </g>
-            <g class="twin-windows" fill="#b8f66b" opacity=".55">
-              <path d="M82 76h5v5h-5zm0 12h5v5h-5zm18-37h5v5h-5zm0 13h5v5h-5zm270-1h5v5h-5zm0 13h5v5h-5zm35-13h5v5h-5zm0 13h5v5h-5z"/>
+            <g class="ts-windows" fill="#b8f66b" opacity=".45">
+              <path d="M18 20h8v6h-8zm16 0h8v6h-8zm16 0h8v6h-8zm70 0h8v6h-8zm16 0h8v6h-8zm16 0h8v6h-8zm174 0h8v6h-8zm16 0h8v6h-8zm16 0h8v6h-8zm80 0h8v6h-8zm16 0h8v6h-8zm16 0h8v6h-8zM18 185h8v6h-8zm16 0h8v6h-8zm80 0h8v6h-8zm16 0h8v6h-8zm190 0h8v6h-8zm16 0h8v6h-8zm80 0h8v6h-8zm16 0h8v6h-8z"/>
             </g>
-            <g class="twin-roads" fill="none" stroke="url(#twinRoad)" stroke-width="2">
-              <path d="M0 121H520"/><path d="M0 139H520"/><path d="M65 42V150M145 25V150M260 20V150M380 24V150M458 30V150"/>
+            <!-- four-way asphalt roads -->
+            <path d="M0 76H520V145H0Z" fill="url(#tsRoad)"/>
+            <path d="M218 0H302V220H218Z" fill="url(#tsRoad)"/>
+            <!-- road shoulders -->
+            <path d="M0 76H520M0 145H520M218 0V220M302 0V220" stroke="#6f9ba0" stroke-opacity=".45" stroke-width="1.5" fill="none"/>
+            <!-- lane separators and stop lines -->
+            <g class="ts-lanes" stroke="#a9c4bd" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="9 8" fill="none">
+              <path d="M0 110H218M302 110H520M260 0V76M260 145V220"/>
             </g>
-            <g class="twin-lanes" fill="none" stroke="#65d9d2" stroke-opacity=".38" stroke-dasharray="5 8">
-              <path d="M0 130H520"/><path d="M260 18V153"/>
+            <g stroke="#d8e9d9" stroke-width="2" opacity=".8">
+              <path d="M199 77V145M321 77V145M219 58H301M219 163H301"/>
             </g>
-            <path class="twin-prediction" d="M12 119 C70 117 80 87 128 91 S193 133 244 94 S308 48 348 65 S415 87 508 24" fill="none" stroke="url(#twinCurve)" stroke-width="3.5" stroke-linecap="round" filter="url(#twinGlow)"/>
-            <path class="twin-prediction-shadow" d="M12 119 C70 117 80 87 128 91 S193 133 244 94 S308 48 348 65 S415 87 508 24" fill="none" stroke="#65d9d2" stroke-width="10" opacity=".08"/>
-            <g class="twin-nodes" filter="url(#twinGlow)">
-              <circle cx="128" cy="91" r="4" fill="#65d9d2"/><circle cx="244" cy="94" r="4" fill="#65d9d2"/><circle cx="348" cy="65" r="5" fill="#b8f66b"/><circle cx="508" cy="24" r="4" fill="#b8f66b"/>
+            <!-- zebra crossings on all approaches -->
+            <g class="ts-crosswalks" fill="#d9e9e3" opacity=".8">
+              <path d="M188 78h5v66h-5zm9 0h5v66h-5zm9 0h5v66h-5zm9 0h5v66h-5zM310 78h5v66h-5zm9 0h5v66h-5zm9 0h5v66h-5zm9 0h5v66h-5z"/>
+              <path d="M219 47h82v5h-82zm0 9h82v5h-82zm0 9h82v5h-82zm0 104h82v5h-82zm0 9h82v5h-82zm0 9h82v5h-82z"/>
             </g>
-            <circle class="twin-scan" cx="348" cy="65" r="13" fill="none" stroke="#b8f66b" stroke-width="1.4"/>
-            <g class="twin-signal" transform="translate(260 21)">
-              <rect x="-7" y="-12" width="14" height="31" rx="5" fill="#0a1820" stroke="#65d9d2" stroke-opacity=".7"/>
-              <circle cy="-5" r="3" fill="#ff697d"/><circle cy="3" r="3" fill="#f4c96b"/><circle cy="11" r="3" fill="#b8f66b" class="twin-green"/>
+            <!-- turning guide arrows -->
+            <g class="ts-turn-arrows" fill="none" stroke="#b8f66b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+              <path d="M145 92h28l-7-6m7 6-7 6M375 128h-28l7-6m-7 6 7 6M240 32v27l-6-7m6 7 6-7M280 188v-27l-6 7m6-7 6 7"/>
             </g>
-            <g class="twin-cars">
-              <rect x="50" y="124" width="18" height="7" rx="3.5" fill="#b8f66b"/><rect x="160" y="124" width="18" height="7" rx="3.5" fill="#65d9d2"/>
-              <rect x="388" y="124" width="18" height="7" rx="3.5" fill="#b8f66b"/><rect x="455" y="124" width="18" height="7" rx="3.5" fill="#65d9d2"/>
+            <!-- adaptive signal controller at junction centre -->
+            <g class="ts-controller" transform="translate(260 110)">
+              <circle r="28" fill="#0a1a23" stroke="#65d9d2" stroke-opacity=".55"/>
+              <circle r="21" fill="none" stroke="#b8f66b" stroke-opacity=".3" stroke-dasharray="3 4" class="ts-controller-spin"/>
+              <circle r="12" fill="#183b3d" stroke="#b8f66b" stroke-width="1.2"/>
+              <path d="M-5 0h10M0 -5v10" stroke="#b8f66b" stroke-width="1.5"/>
+              <circle r="3" fill="#e5ffac" filter="url(#tsNeon)"/>
+            </g>
+            <!-- traffic light units -->
+            <g class="ts-signals">
+              <g transform="translate(179 67)"><rect x="-5" y="-13" width="10" height="23" rx="4" fill="#08151d" stroke="#65d9d2"/><circle cy="-7" r="2.4" fill="#ff6477"/><circle cy="0" r="2.4" fill="#edc76d"/><circle cy="7" r="2.4" fill="#b8f66b" class="ts-green"/></g>
+              <g transform="translate(341 153)"><rect x="-5" y="-13" width="10" height="23" rx="4" fill="#08151d" stroke="#65d9d2"/><circle cy="-7" r="2.4" fill="#ff6477"/><circle cy="0" r="2.4" fill="#edc76d"/><circle cy="7" r="2.4" fill="#b8f66b" class="ts-green"/></g>
+              <g transform="translate(211 46) rotate(-90)"><rect x="-5" y="-13" width="10" height="23" rx="4" fill="#08151d" stroke="#65d9d2"/><circle cy="-7" r="2.4" fill="#ff6477"/><circle cy="0" r="2.4" fill="#edc76d"/><circle cy="7" r="2.4" fill="#b8f66b" class="ts-green"/></g>
+              <g transform="translate(309 174) rotate(90)"><rect x="-5" y="-13" width="10" height="23" rx="4" fill="#08151d" stroke="#65d9d2"/><circle cy="-7" r="2.4" fill="#ff6477"/><circle cy="0" r="2.4" fill="#edc76d"/><circle cy="7" r="2.4" fill="#b8f66b" class="ts-green"/></g>
+            </g>
+            <!-- moving vehicles on all four approaches -->
+            <g class="ts-vehicles">
+              <g class="ts-car ts-east" transform="translate(-45 91)"><rect width="25" height="11" rx="3.5" fill="#b8f66b" stroke="#edffd0"/><rect x="5" y="2" width="12" height="7" rx="2" fill="#173e4b"/><circle cx="5" cy="11" r="1.5" fill="#09141a"/><circle cx="20" cy="11" r="1.5" fill="#09141a"/></g>
+              <g class="ts-car ts-west" transform="translate(540 119)"><rect width="25" height="11" rx="3.5" fill="#65d9d2" stroke="#d4fff7"/><rect x="7" y="2" width="12" height="7" rx="2" fill="#173e4b"/></g>
+              <g class="ts-car ts-south" transform="translate(238 -25)"><rect width="11" height="25" rx="3.5" fill="#ffad65" stroke="#ffe1bd"/><rect x="2" y="6" width="7" height="12" rx="2" fill="#173e4b"/></g>
+              <g class="ts-car ts-north" transform="translate(271 230)"><rect width="11" height="25" rx="3.5" fill="#b8f66b" stroke="#edffd0"/><rect x="2" y="6" width="7" height="12" rx="2" fill="#173e4b"/></g>
+            </g>
+            <!-- detection / connected vehicle radar -->
+            <circle class="ts-radar" cx="260" cy="110" r="39" fill="none" stroke="#65d9d2" stroke-width="1.2" stroke-dasharray="4 5"/>
+            <circle class="ts-radar ts-radar-two" cx="260" cy="110" r="54" fill="none" stroke="#b8f66b" stroke-width="1" stroke-dasharray="2 7"/>
+            <!-- pedestrian icons waiting at crossing -->
+            <g class="ts-pedestrians" fill="#d8f3e6">
+              <circle cx="170" cy="57" r="3"/><path d="M168 61h4l2 8h-2l-2-5-2 5h-2z"/>
+              <circle cx="350" cy="164" r="3"/><path d="M348 168h4l2 8h-2l-2-5-2 5h-2z"/>
             </g>
           </svg>
-          <div class="twin-hud twin-hud-bottom"><span>TRAFFIC FLOW <b>OPTIMIZED</b></span><span>AI PREDICTION <b>ACTIVE</b></span><span>SHAP <b>EXPLAINABLE</b></span></div>
-          <span class="twin-caption">URBAN MOBILITY INTELLIGENCE · XGBOOST + SHAP + RL</span>
+          <div class="twin-hud twin-hud-bottom"><span>VEHICLES <b>04 MOVING</b></span><span>JUNCTION <b>ADAPTIVE</b></span><span>PEDESTRIAN <b>DETECTED</b></span></div>
+          <span class="twin-caption">XGBOOST PREDICTION · SHAP EXPLANATION · RL SIGNAL CONTROL</span>
         </div>
         <div class="ref-work-kicker">URBAN MOBILITY · EXPLAINABLE AI</div>
         <h3>Cognitive digital twin for interpretable urban mobility intelligence.</h3>
