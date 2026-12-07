@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<title id="title">AFMPC autonomous lane-keeping workflow</title>
+<desc id="desc">Conceptual workflow showing road condition and lane reference entering a vehicle simulation, tracking error feeding an adaptive fuzzy model predictive controller, steering command returning to vehicle dynamics, and PID and MPC used as comparison controllers.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d32"/><stop offset="1" stop-color="#172b43"/></linearGradient>
+  <linearGradient id="ctrl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f169"/><stop offset="1" stop-color="#9bcf48"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#c8f169"/></marker>
+  <marker id="mutedArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#8da3bb"/></marker>
+  <style>
+    .h{font:700 25px Arial,sans-serif;fill:#f4f7fb}.sub{font:400 16px Arial,sans-serif;fill:#b9c7d8}
+    .box{fill:#203751;stroke:#54708d;stroke-width:2}.ctrl{fill:url(#ctrl);stroke:#e1f7b4;stroke-width:2}
+    .txt{font:700 19px Arial,sans-serif;fill:#f5f8fc;text-anchor:middle}.small{font:400 15px Arial,sans-serif;fill:#d0dbea;text-anchor:middle}
+    .dark{font:700 20px Arial,sans-serif;fill:#182638;text-anchor:middle}.darksmall{font:400 15px Arial,sans-serif;fill:#26394c;text-anchor:middle}
+    .line{fill:none;stroke:#c8f169;stroke-width:4;marker-end:url(#arrow)}.muted{fill:none;stroke:#8da3bb;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#mutedArrow)}
+  </style>
+</defs>
+<rect width="1200" height="560" rx="24" fill="url(#bg)"/>
+<text x="54" y="55" class="h">Adaptive Fuzzy MPC for Autonomous Lane Keeping</text>
+<text x="54" y="84" class="sub">Conceptual methodology schematic · simulation-level workflow</text>
+
+<rect x="55" y="155" width="205" height="115" rx="16" class="box"/>
+<text x="157" y="195" class="txt">Driving scenario</text>
+<text x="157" y="224" class="small">Lane reference</text>
+<text x="157" y="247" class="small">Dry · Wet · Slippery</text>
+
+<rect x="345" y="155" width="220" height="115" rx="16" class="box"/>
+<text x="455" y="195" class="txt">Vehicle simulation</text>
+<text x="455" y="224" class="small">Vehicle / lane model</text>
+<text x="455" y="247" class="small">Lateral response</text>
+
+<rect x="655" y="130" width="270" height="165" rx="18" class="ctrl"/>
+<text x="790" y="172" class="dark">AFMPC controller</text>
+<text x="790" y="208" class="darksmall">Model predictive control</text>
+<text x="790" y="235" class="darksmall">Fuzzy adaptation layer</text>
+<text x="790" y="262" class="darksmall">Steering command</text>
+
+<rect x="1010" y="155" width="145" height="115" rx="16" class="box"/>
+<text x="1082" y="195" class="txt">Vehicle</text>
+<text x="1082" y="224" class="small">Steering</text>
+<text x="1082" y="247" class="small">response</text>
+
+<path d="M260 212 H345" class="line"/>
+<path d="M565 212 H655" class="line"/>
+<path d="M925 212 H1010" class="line"/>
+
+<path d="M1082 270 V365 H455 V270" class="muted"/>
+<text x="770" y="353" class="sub" text-anchor="middle">Feedback: simulated vehicle response</text>
+
+<rect x="345" y="410" width="220" height="82" rx="14" class="box"/>
+<text x="455" y="445" class="txt">PID baseline</text>
+<text x="455" y="470" class="small">Comparative evaluation</text>
+<rect x="655" y="410" width="220" height="82" rx="14" class="box"/>
+<text x="765" y="445" class="txt">MPC baseline</text>
+<text x="765" y="470" class="small">Comparative evaluation</text>
+<rect x="965" y="410" width="190" height="82" rx="14" class="box"/>
+<text x="1060" y="445" class="txt">RMSE analysis</text>
+<text x="1060" y="470" class="small">Controller comparison</text>
+<path d="M565 451 H655" class="muted"/>
+<path d="M875 451 H965" class="muted"/>
+<path d="M790 295 V390 H1060 V410" class="muted"/>
+
+<text x="55" y="530" class="sub">Schematic only: detailed vehicle parameters, fuzzy rules, MPC horizons and solver settings are not specified in the public project record.</text>
+</svg>
