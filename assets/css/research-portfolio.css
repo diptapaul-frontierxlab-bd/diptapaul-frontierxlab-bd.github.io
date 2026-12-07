@@ -1296,3 +1296,26 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   .ref-orbit-ring.orbit-c{animation:dp-orbit-c-live 14s linear infinite!important}
   .ref-orbit-ring i{animation:ref-orbit-node 2.2s ease-in-out infinite,ref-orbit-color 6s linear infinite!important}
 }
+
+/* Solar-system research visualization: four independently orbiting domains */
+.ref-orbit-section{margin-bottom:64px}
+.ref-orbit-heading{color:#8bb6b3}
+.ref-orbit-solar{min-height:clamp(300px,39vw,410px);perspective:1000px;background:radial-gradient(ellipse at 50% 48%,rgba(24,82,78,.34),rgba(5,17,24,.94) 70%)}
+.ref-orbit-solar .ref-orbit-grid{opacity:.65}
+.ref-orbit-track{--orbit-w:300px;--orbit-h:116px;--orbit-angle:0deg;--orbit-time:16s;--planet-color:#b8f66b;position:absolute;left:50%;top:50%;width:var(--orbit-w);height:var(--orbit-h);margin-left:calc(var(--orbit-w)/-2);margin-top:calc(var(--orbit-h)/-2);border:1px solid color-mix(in srgb,var(--planet-color) 55%,transparent);border-radius:50%;transform-style:preserve-3d;transform:rotateX(63deg) rotateZ(var(--orbit-angle));animation:dp-domain-orbit var(--orbit-time) linear infinite}
+.ref-orbit-planet{position:absolute;left:50%;top:-10px;display:flex;align-items:center;gap:8px;white-space:nowrap;transform:translateX(-50%) rotateZ(calc(-1 * var(--orbit-angle))) rotateX(-63deg);animation:dp-domain-counter var(--orbit-time) linear infinite}
+.ref-planet-dot{display:block;flex:0 0 15px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,var(--planet-color) 32%,color-mix(in srgb,var(--planet-color) 48%,#10202a) 100%);box-shadow:0 0 10px 3px color-mix(in srgb,var(--planet-color) 68%,transparent),0 0 26px color-mix(in srgb,var(--planet-color) 45%,transparent);animation:dp-planet-pulse 2.4s ease-in-out infinite alternate}
+.ref-orbit-planet b{padding:5px 8px;border:1px solid color-mix(in srgb,var(--planet-color) 40%,transparent);border-radius:999px;background:rgba(5,16,22,.88);color:var(--planet-color);font:700 8px ui-monospace,monospace;letter-spacing:.12em;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.ref-track-health{--orbit-w:270px;--orbit-h:112px;--orbit-angle:-18deg;--orbit-time:13s;--planet-color:#b8f66b}
+.ref-track-robot{--orbit-w:365px;--orbit-h:154px;--orbit-angle:36deg;--orbit-time:19s;--planet-color:#65d9d2;animation-direction:reverse}
+.ref-track-xai{--orbit-w:440px;--orbit-h:190px;--orbit-angle:-42deg;--orbit-time:24s;--planet-color:#b39aff}
+.ref-track-iot{--orbit-w:335px;--orbit-h:238px;--orbit-angle:72deg;--orbit-time:21s;--planet-color:#ffbd72;animation-direction:reverse}
+.ref-track-robot .ref-orbit-planet,.ref-track-iot .ref-orbit-planet{animation-direction:reverse}
+.ref-orbit-core{z-index:4;width:112px;height:112px;border-color:rgba(184,246,107,.7);background:radial-gradient(circle at 35% 30%,rgba(184,246,107,.38),rgba(13,42,39,.96) 62%,#08151b 100%);box-shadow:0 0 18px rgba(184,246,107,.28),0 0 55px rgba(101,217,210,.22),inset 0 0 28px rgba(184,246,107,.16);animation:dp-sun-glow 3.6s ease-in-out infinite}
+.ref-orbit-core strong{font-size:12px;letter-spacing:.08em;color:#e4ffb0}
+.ref-orbit-core span{margin-top:5px;font-size:7px;letter-spacing:.2em}
+@keyframes dp-domain-orbit{from{transform:rotateX(63deg) rotateZ(0deg) rotateZ(var(--orbit-angle))}to{transform:rotateX(63deg) rotateZ(360deg) rotateZ(var(--orbit-angle))}}
+@keyframes dp-domain-counter{from{transform:translateX(-50%) rotateZ(calc(-1 * var(--orbit-angle))) rotateX(-63deg) rotateZ(0deg)}to{transform:translateX(-50%) rotateZ(calc(-1 * var(--orbit-angle))) rotateX(-63deg) rotateZ(-360deg)}}
+@keyframes dp-planet-pulse{from{filter:brightness(.85);scale:.88}to{filter:brightness(1.35);scale:1.18}}
+@keyframes dp-sun-glow{0%,100%{box-shadow:0 0 18px rgba(184,246,107,.24),0 0 45px rgba(101,217,210,.16),inset 0 0 24px rgba(184,246,107,.12)}50%{box-shadow:0 0 28px rgba(184,246,107,.42),0 0 72px rgba(101,217,210,.28),inset 0 0 34px rgba(184,246,107,.22)}}
+@media(max-width:767px){.ref-orbit-solar{min-height:290px}.ref-orbit-track{transform:rotateX(63deg) rotateZ(var(--orbit-angle)) scale(.72)}.ref-orbit-core{width:88px;height:88px}.ref-orbit-core strong{font-size:10px}.ref-orbit-planet b{font-size:7px;padding:4px 6px}}
