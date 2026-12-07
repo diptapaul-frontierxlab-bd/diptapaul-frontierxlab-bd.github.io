@@ -2,9 +2,9 @@
 # BASIC SITE SETTINGS
 # ===============================
 locale: "en-US"
-title: "Dipta Paul"
+title: "Dipta Paul | AI & Engineering Research"
 title_separator: "-"
-description: "Academic portfolio of Dipta Paul"
+description: "Dipta Paul — AI, biomedical intelligence, autonomous systems and engineering research."
 
 # ✅ USER PAGE CONFIG (ROOT URL)
 url: "https://diptapauledu.github.io"
