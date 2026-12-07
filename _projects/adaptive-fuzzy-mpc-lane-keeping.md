@@ -9,6 +9,11 @@ author_profile: false
   <p class="rd-kicker">RESEARCH CASE STUDY · AUTONOMOUS SYSTEMS · MATLAB / SIMULINK</p>
   <p class="rd-lead">A simulation study of adaptive fuzzy model predictive control (AFMPC) for autonomous lane keeping, with evaluation across changing road-friction conditions and comparison against conventional PID and MPC controllers.</p>
 
+  <figure class="rd-figure">
+    <img src="{{ '/assets/images/research/afmpc-workflow.svg' | relative_url }}" alt="Conceptual AFMPC lane-keeping workflow showing scenario inputs, vehicle simulation, adaptive fuzzy MPC, steering response, feedback and baseline comparison." loading="lazy">
+    <figcaption>Figure 1. Conceptual AFMPC methodology and evaluation workflow. This schematic summarizes the documented project components; it is not a measured simulation output.</figcaption>
+  </figure>
+
   <div class="rd-tags"><span>Adaptive control</span><span>Fuzzy logic</span><span>Model predictive control</span><span>Vehicle dynamics</span></div>
 
   ## 1. Research objective
