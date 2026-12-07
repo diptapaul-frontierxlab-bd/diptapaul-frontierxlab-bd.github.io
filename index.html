@@ -425,13 +425,14 @@ author_profile: false
 <script>
 (function(){
   var root=document.querySelector('.ref-site');
-  if(!root || !window.matchMedia('(pointer: fine)').matches) return;
+  if(!root || !(window.matchMedia('(any-pointer: fine)').matches || window.matchMedia('(pointer: fine)').matches)) return;
   var glow=document.querySelector('.ref-cursor-glow');
   var ring=document.querySelector('.ref-cursor-ring');
   var dot=document.querySelector('.ref-cursor-dot');
   if(!glow || !ring || !dot) return;
   var x=-300,y=-300,rx=-300,ry=-300,raf=0,initialized=false;
   function move(e){
+    if(e.pointerType && e.pointerType!=='mouse' && e.pointerType!=='pen') return;
     x=e.clientX;y=e.clientY;
     if(!initialized){rx=x;ry=y;initialized=true;}
     document.documentElement.classList.add('cursor-active');
