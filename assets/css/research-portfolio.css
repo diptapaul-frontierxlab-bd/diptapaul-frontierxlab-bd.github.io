@@ -1377,3 +1377,74 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   .ref-site .ref-orbit-clean .ref-solar-nebula{animation:dp-nebula-turn 32s linear infinite!important}
   .ref-site .ref-orbit-clean .ref-solar-corona{animation:dp-corona 7s ease-in-out infinite!important}
 }
+
+/* Wide cinematic solar-system panel with readable research-domain labels */
+.ref-site .ref-orbit-section.ref-orbit-clean{
+  width:min(1440px,calc(100% - 36px))!important;
+  max-width:1440px!important;
+  margin:26px auto 76px!important;
+}
+.ref-site .ref-orbit-clean .ref-orbit-solar{
+  width:100%;
+  min-height:clamp(480px,52vw,680px)!important;
+  aspect-ratio:16/9;
+  border-radius:26px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(36,112,99,.30),transparent 42%),
+    radial-gradient(ellipse at 50% 50%,rgba(13,35,46,.72),rgba(4,13,20,.99) 78%);
+  box-shadow:0 28px 100px rgba(0,0,0,.42),inset 0 0 90px rgba(101,217,210,.075);
+}
+.ref-site .ref-orbit-clean .ref-orbit-grid{background-size:48px 48px!important;opacity:.55}
+.ref-site .ref-orbit-clean .ref-track-health{--orbit-w:390px;--orbit-h:166px;--orbit-angle:-22deg;--orbit-time:18s}
+.ref-site .ref-orbit-clean .ref-track-robot{--orbit-w:540px;--orbit-h:226px;--orbit-angle:28deg;--orbit-time:24s}
+.ref-site .ref-orbit-clean .ref-track-xai{--orbit-w:690px;--orbit-h:290px;--orbit-angle:-48deg;--orbit-time:31s}
+.ref-site .ref-orbit-clean .ref-track-iot{--orbit-w:500px;--orbit-h:360px;--orbit-angle:68deg;--orbit-time:27s}
+.ref-site .ref-orbit-clean .ref-orbit-planet{
+  top:-13px;
+  gap:11px;
+}
+.ref-site .ref-orbit-clean .ref-orbit-planet b{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:8px 14px;
+  border-width:1px;
+  border-radius:999px;
+  color:#f4fbff;
+  font:800 10px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.10em;
+  text-shadow:0 1px 8px rgba(0,0,0,.9);
+  background:linear-gradient(135deg,rgba(5,18,27,.97),rgba(11,35,42,.94));
+  box-shadow:0 0 0 1px rgba(255,255,255,.045),0 8px 24px rgba(0,0,0,.4),0 0 24px color-mix(in srgb,var(--planet-color) 24%,transparent);
+  white-space:nowrap;
+}
+.ref-site .ref-orbit-clean .ref-planet-dot{flex-basis:22px;width:22px;height:22px}
+.ref-site .ref-orbit-clean .ref-orbit-core{width:158px;height:158px}
+.ref-site .ref-orbit-clean .ref-orbit-core strong{font-size:42px}
+.ref-site .ref-orbit-clean .ref-orbit-core span{font-size:9px;letter-spacing:.22em}
+.ref-site .ref-orbit-clean .ref-solar-corona{width:205px;height:205px}
+.ref-site .ref-orbit-clean .ref-solar-caption{bottom:25px;font-size:9px;letter-spacing:.26em;color:#a5cfca}
+@media(max-width:900px){
+  .ref-site .ref-orbit-clean .ref-orbit-solar{min-height:500px!important;aspect-ratio:auto}
+  .ref-site .ref-orbit-clean .ref-track-health{--orbit-w:300px;--orbit-h:128px}
+  .ref-site .ref-orbit-clean .ref-track-robot{--orbit-w:410px;--orbit-h:172px}
+  .ref-site .ref-orbit-clean .ref-track-xai{--orbit-w:500px;--orbit-h:210px}
+  .ref-site .ref-orbit-clean .ref-track-iot{--orbit-w:360px;--orbit-h:260px}
+  .ref-site .ref-orbit-clean .ref-orbit-planet b{font-size:9px;padding:7px 10px;min-height:30px}
+}
+@media(max-width:600px){
+  .ref-site .ref-orbit-section.ref-orbit-clean{width:calc(100% - 24px)!important;margin:12px auto 48px!important}
+  .ref-site .ref-orbit-clean .ref-orbit-solar{min-height:410px!important;border-radius:16px}
+  .ref-site .ref-orbit-clean .ref-track-health{--orbit-w:220px;--orbit-h:94px}
+  .ref-site .ref-orbit-clean .ref-track-robot{--orbit-w:290px;--orbit-h:122px}
+  .ref-site .ref-orbit-clean .ref-track-xai{--orbit-w:350px;--orbit-h:146px}
+  .ref-site .ref-orbit-clean .ref-track-iot{--orbit-w:250px;--orbit-h:180px}
+  .ref-site .ref-orbit-clean .ref-orbit-planet{gap:5px}
+  .ref-site .ref-orbit-clean .ref-orbit-planet b{font-size:7px;letter-spacing:.04em;padding:5px 7px;min-height:25px}
+  .ref-site .ref-orbit-clean .ref-planet-dot{flex-basis:13px;width:13px;height:13px}
+  .ref-site .ref-orbit-clean .ref-orbit-core{width:104px;height:104px}
+  .ref-site .ref-orbit-clean .ref-orbit-core strong{font-size:30px}
+  .ref-site .ref-orbit-clean .ref-solar-corona{width:140px;height:140px}
+  .ref-site .ref-orbit-clean .ref-solar-caption{font-size:6px;letter-spacing:.1em;bottom:14px}
+}
