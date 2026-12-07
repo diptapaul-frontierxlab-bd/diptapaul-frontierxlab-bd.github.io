@@ -447,3 +447,13 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 .ref-orbit-control.is-spinning .ref-orbit-core{animation:refCorePulse 4s ease-in-out infinite}
 .ref-orbit-hint{font-size:7px;letter-spacing:.1em}
 @media(pointer:coarse){.ref-cursor-glow,.ref-cursor-ring,.ref-cursor-dot{display:none!important}}
+
+
+/* Hero alignment refinement: bring the introduction closer to the profile panel */
+@media(min-width:851px){
+  .ref-hero{align-items:start}
+  .ref-hero-copy{padding-top:42px;min-width:0}
+}
+@media(min-width:851px) and (max-height:760px){
+  .ref-hero-copy{padding-top:28px}
+}
