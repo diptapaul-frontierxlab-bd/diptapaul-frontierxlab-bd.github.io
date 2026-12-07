@@ -3290,3 +3290,48 @@ body:has(.dp-site) .ref-site .ref-hero{
   .dp-nav-links{gap:2px!important;column-gap:2px!important}
   .dp-nav-links>li>a{padding:8px 2px!important;font-size:10px!important}
 }
+
+
+/* NAVBAR VERTICAL ALIGNMENT — remove blank space ABOVE each navigation tab */
+body:has(.dp-site) .masthead{height:56px!important;min-height:56px!important;padding:0!important;margin:0!important}
+body:has(.dp-site) .masthead__inner-wrap{
+  height:56px!important;min-height:56px!important;padding:0!important;margin:0 auto!important;
+  display:flex!important;align-items:flex-start!important
+}
+body:has(.dp-site) .masthead__menu,
+body:has(.dp-site) .dp-masthead-menu,
+body:has(.dp-site) .dp-nav-static{
+  height:56px!important;min-height:56px!important;margin:0!important;padding:0!important;
+  display:flex!important;align-items:flex-start!important
+}
+body:has(.dp-site) .dp-nav-links{
+  height:56px!important;min-height:56px!important;margin:0!important;padding:5px 0 0!important;
+  display:flex!important;align-items:flex-start!important
+}
+body:has(.dp-site) .dp-nav-links>li{
+  height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
+  display:flex!important;align-items:flex-start!important
+}
+body:has(.dp-site) .dp-nav-links>li>a{
+  margin:0!important;padding:5px 3px 7px!important;line-height:1.2!important;
+  align-self:flex-start!important
+}
+body:has(.dp-site) .dp-nav-links>li.masthead__menu-item--lg>a{
+  padding:0 10px 0 0!important;min-height:34px!important;
+  display:inline-flex!important;align-items:center!important
+}
+body:has(.dp-site) .dp-nav-mark{width:28px!important;height:28px!important}
+@media(max-width:850px){
+ body:has(.dp-site) .masthead,body:has(.dp-site) .masthead__inner-wrap,
+ body:has(.dp-site) .masthead__menu,body:has(.dp-site) .dp-masthead-menu,
+ body:has(.dp-site) .dp-nav-static{height:52px!important;min-height:52px!important}
+ body:has(.dp-site) .dp-nav-links{height:52px!important;min-height:52px!important;padding-top:4px!important}
+ body:has(.dp-site) .dp-nav-links>li>a{padding:5px 3px 6px!important}
+}
+@media(max-width:520px){
+ body:has(.dp-site) .masthead,body:has(.dp-site) .masthead__inner-wrap,
+ body:has(.dp-site) .masthead__menu,body:has(.dp-site) .dp-masthead-menu,
+ body:has(.dp-site) .dp-nav-static{height:48px!important;min-height:48px!important}
+ body:has(.dp-site) .dp-nav-links{height:48px!important;min-height:48px!important;padding-top:3px!important}
+ body:has(.dp-site) .dp-nav-links>li>a{padding:4px 2px 5px!important;font-size:10px!important}
+}
