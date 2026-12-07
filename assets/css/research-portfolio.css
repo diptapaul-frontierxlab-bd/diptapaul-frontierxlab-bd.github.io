@@ -2135,3 +2135,9 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @media(max-width:800px){.impact-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-visual-grid{grid-template-columns:1fr}.impact-radar{max-width:360px}}
 @media(max-width:520px){.ref-site .ref-impact{padding-top:36px!important}.ref-impact .ref-section-head{align-items:flex-start;gap:14px;flex-direction:column}.impact-metrics{gap:9px}.impact-metric{min-height:118px;padding:15px 13px}.impact-metric strong{font-size:29px}.impact-metric .impact-label{font-size:8px}.impact-metric small{font-size:9px}.impact-panel{padding:17px 14px}.impact-panel h3{font-size:14px}.impact-radar{height:170px}.impact-radar-ring-three{--ring-w:285px;--ring-h:130px}.impact-radar-node{font-size:6px;padding:4px 6px}.impact-domain-caption{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.impact-metric,.impact-bar-track i,.impact-radar-ring,.impact-radar-core,.impact-radar-node,.impact-radar-sweep,.impact-panel:after{animation:none!important;transition:none!important}}
+
+
+/* Six-card research impact metric layout */
+.impact-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.impact-metric-purple{--metric:#b7a5ff}.impact-metric-cyan{--metric:#68d8e8}
+@media(max-width:800px){.impact-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
