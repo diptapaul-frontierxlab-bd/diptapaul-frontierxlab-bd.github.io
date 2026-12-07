@@ -1955,3 +1955,27 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @media(prefers-reduced-motion:reduce){
  .ref-site .ref-quick-btn,.ref-site .ref-quick-btn:before{animation:none!important}
 }
+
+/* Tighten the hero-to-solar-system and solar-system-to-next-section spacing */
+.ref-site .ref-hero{
+ min-height:0!important;
+ margin-bottom:0!important;
+ padding-bottom:clamp(12px,2vw,26px)!important;
+}
+.ref-site .ref-solar-landscape{
+ margin-top:0!important;
+ margin-bottom:clamp(22px,3vw,38px)!important;
+}
+.ref-site .ref-solar-landscape .ref-orbit-solar{
+ min-height:clamp(340px,39vw,500px)!important;
+ aspect-ratio:16/9!important;
+}
+.ref-site .ref-solar-landscape .ref-solar-caption{bottom:10px!important}
+@media(max-width:767px){
+ .ref-site .ref-hero{padding-bottom:10px!important}
+ .ref-site .ref-solar-landscape{margin-bottom:22px!important}
+ .ref-site .ref-solar-landscape .ref-orbit-solar{
+  min-height:340px!important;
+  aspect-ratio:auto!important;
+ }
+}
