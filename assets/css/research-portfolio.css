@@ -2720,3 +2720,50 @@ html[data-dp-theme="light"] .greedy-nav .hidden-links > li#theme-toggle .dp-them
   .greedy-nav .visible-links > li#theme-toggle .dp-theme-toggle,
   .greedy-nav .hidden-links > li#theme-toggle .dp-theme-toggle{height:34px!important;min-height:34px!important}
 }
+
+
+/* Static horizontal navigation: prevent greedy-nav from hiding desktop links */
+.dp-nav-static{
+  display:flex!important;align-items:center!important;width:100%!important;
+  min-width:0!important;overflow:visible!important;
+}
+.dp-nav-static>button,
+.dp-nav-static>.navicon,
+.dp-nav-static>.hidden-links{display:none!important}
+.dp-nav-static>.visible-links{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:1 1 auto!important;gap:clamp(2px,.35vw,7px)!important;
+  width:100%!important;min-width:0!important;overflow:visible!important;
+  margin:0!important;padding:0!important;list-style:none!important;
+  flex-wrap:nowrap!important;
+}
+.dp-nav-static>.visible-links>li{
+  display:flex!important;align-items:center!important;flex:0 0 auto!important;
+  float:none!important;position:relative!important;visibility:visible!important;
+  opacity:1!important;margin:0!important;padding:0!important;
+}
+.dp-nav-static>.visible-links>li>a{
+  display:inline-flex!important;align-items:center!important;white-space:nowrap!important;
+  padding:9px clamp(6px,.7vw,12px)!important;font-size:11px!important;
+  line-height:1.2!important;color:#d8e1e5!important;
+}
+.dp-nav-static>.visible-links>li.masthead__menu-item--lg{margin-right:clamp(14px,2vw,30px)!important}
+.dp-nav-static>.visible-links>li#theme-toggle{
+  margin-left:auto!important;padding-left:clamp(12px,2vw,28px)!important;
+}
+.dp-nav-static .dp-theme-toggle{white-space:nowrap!important}
+@media(max-width:1050px){
+ .dp-nav-static>.visible-links{gap:0!important}
+ .dp-nav-static>.visible-links>li>a{padding:8px 6px!important;font-size:10px!important}
+ .dp-nav-static>.visible-links>li.masthead__menu-item--lg{margin-right:8px!important}
+ .dp-nav-static>.visible-links>li#theme-toggle{padding-left:8px!important}
+}
+@media(max-width:760px){
+ .dp-nav-static>.visible-links{
+   overflow-x:auto!important;overflow-y:hidden!important;
+   scrollbar-width:none!important;-webkit-overflow-scrolling:touch;
+ }
+ .dp-nav-static>.visible-links::-webkit-scrollbar{display:none}
+ .dp-nav-static>.visible-links>li>a{padding:8px 9px!important;font-size:11px!important}
+ .dp-nav-static>.visible-links>li#theme-toggle{margin-left:8px!important}
+}
