@@ -425,7 +425,7 @@ author_profile: false
 <script>
 (function(){
   var root=document.querySelector('.ref-site');
-  if(!root || !(window.matchMedia('(any-pointer: fine)').matches || window.matchMedia('(pointer: fine)').matches)) return;
+  if(!root) return;
   var glow=document.querySelector('.ref-cursor-glow');
   var ring=document.querySelector('.ref-cursor-ring');
   var dot=document.querySelector('.ref-cursor-dot');
@@ -454,6 +454,7 @@ author_profile: false
     if(Math.abs(x-rx)+Math.abs(y-ry)>.25) raf=requestAnimationFrame(render);
   }
   document.addEventListener('pointermove',move,{passive:true});
+  document.addEventListener('mousemove',function(e){move(e);},{passive:true});
   document.addEventListener('pointerdown',function(e){
     document.documentElement.style.setProperty('--click-x',e.clientX+'px');
     document.documentElement.style.setProperty('--click-y',e.clientY+'px');
