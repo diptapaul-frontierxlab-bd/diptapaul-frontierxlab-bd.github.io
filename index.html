@@ -70,7 +70,31 @@ author_profile: false
     <div class="ref-work-grid">
       <article class="ref-work">
         <div class="ref-work-top"><span>STUDY / 01</span><small>Autonomous systems</small></div>
-        <div class="ref-art ref-art-control"><div class="ref-road"><i></i><i></i><i></i></div><b>AFMPC</b><span>DRY · WET · SLIPPERY</span></div>
+        <div class="ref-art ref-art-control">
+          <div class="af-road-grid"></div>
+          <div class="af-road">
+            <i class="af-lane lane-left"></i><i class="af-lane lane-mid"></i><i class="af-lane lane-right"></i>
+            <div class="af-road-dash dash-one"></div><div class="af-road-dash dash-two"></div><div class="af-road-dash dash-three"></div>
+          </div>
+          <div class="af-sensor sensor-left"></div><div class="af-sensor sensor-right"></div>
+          <div class="af-car-wrap">
+            <svg class="af-car" viewBox="0 0 180 104" role="img" aria-label="Autonomous vehicle viewed from above">
+              <defs><linearGradient id="afCarBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f6a7"/><stop offset=".55" stop-color="#8fcf72"/><stop offset="1" stop-color="#477d70"/></linearGradient><linearGradient id="afGlass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#163d49"/><stop offset="1" stop-color="#081923"/></linearGradient></defs>
+              <path d="M54 8 Q90 -2 126 8 L143 25 Q151 34 154 48 L160 83 Q161 94 149 96 L31 96 Q19 94 20 83 L26 48 Q29 34 37 25Z" fill="url(#afCarBody)" stroke="#d9f6a7" stroke-width="2"/>
+              <path d="M52 17 Q90 8 128 17 L139 34 L41 34Z" fill="url(#afGlass)" stroke="#b8f66b" stroke-opacity=".55"/>
+              <path d="M40 42 Q90 37 140 42 L145 70 Q90 78 35 70Z" fill="url(#afGlass)" stroke="#65d9d2" stroke-opacity=".5"/>
+              <path d="M32 79 Q90 86 148 79 L150 89 Q90 98 30 89Z" fill="#203b3d" stroke="#b8f66b" stroke-opacity=".6"/>
+              <path d="M20 39 L30 40 L27 59 L17 57Z M150 40 L160 39 L163 57 L153 59Z" fill="#101a20"/>
+              <path d="M25 16 L39 18 L35 29 L23 27Z M141 18 L155 16 L157 27 L145 29Z" fill="#101a20"/>
+              <path d="M45 7 L60 5 M120 5 L135 7" stroke="#efffcf" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="90" cy="49" r="4" fill="#b8f66b"/><circle cx="90" cy="49" r="10" fill="none" stroke="#b8f66b" stroke-opacity=".55"/>
+            </svg>
+            <span class="af-car-label">AFMPC</span>
+          </div>
+          <div class="af-hud hud-top"><i></i> AUTONOMOUS LANE KEEPING</div>
+          <div class="af-hud hud-bottom"><span>DRY</span><span>WET</span><span>LOW FRICTION</span></div>
+          <div class="af-rmse">STEERING CONTROL <b>ACTIVE</b></div>
+        </div>
         <div class="ref-work-kicker">ADAPTIVE CONTROL · MATLAB / SIMULINK</div>
         <h3>Adaptive fuzzy model predictive control for autonomous lane keeping.</h3>
         <p>Controller evaluation across varying road-friction conditions, comparing adaptive fuzzy MPC with conventional MPC and PID approaches.</p>
