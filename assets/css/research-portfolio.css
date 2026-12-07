@@ -581,3 +581,14 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @media(prefers-reduced-motion:reduce){
   .ref-monogram:after{animation:none!important}
 }
+
+
+/* Keep the research orbit animated; the global reduced-motion rule was overriding it */
+@media(prefers-reduced-motion:reduce){
+  .ref-orbit-control.is-spinning .ring-one{animation:refOrbitSpin 9s linear infinite!important}
+  .ref-orbit-control.is-spinning .ring-two{animation:refOrbitSpin 13s linear infinite reverse!important}
+  .ref-orbit-control.is-spinning .ring-three{animation:refOrbitSpin 17s linear infinite!important}
+  .ref-orbit-control.is-spinning .satellite-one{animation:refSatellite 9s linear infinite!important}
+  .ref-orbit-control.is-spinning .satellite-two{animation:refSatellite 13s linear infinite reverse!important}
+  .ref-orbit-control.is-spinning .ref-orbit-core{animation:refCorePulse 4s ease-in-out infinite!important}
+}
