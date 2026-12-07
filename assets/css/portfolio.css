@@ -4,3 +4,31 @@
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:36px;padding-top:55px}.constellation{max-width:620px}.stats{grid-template-columns:repeat(2,1fr)}.research-areas{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-intro{margin-top:12px}.navlinks{gap:15px}}
 @media(max-width:600px){.wrap{width:min(100% - 32px,var(--max))}.topbar{height:64px}.menu{display:block}.navlinks{display:none;position:absolute;top:63px;left:0;right:0;padding:18px 22px;background:#09121a;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.hero{min-height:auto;padding:48px 0 65px}h1{font-size:clamp(44px,13vw,64px)}.lead{font-size:14px}.socials{flex-wrap:wrap}.constellation{padding:15px}.section{padding:62px 0}.grid,.about-grid{grid-template-columns:1fr}.research-areas{grid-template-columns:1fr}.contact{padding:25px;display:block}.contact .btn{margin-top:12px}.footer{display:block}.footer span{display:block;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+
+/* Motion layer: subtle, purposeful, and performance-conscious */
+.orbit{transform-box:fill-box;transform-origin:center;animation:orbit-drift 34s linear infinite}
+.orb .orbit:nth-child(2){animation-duration:46s;animation-direction:reverse}
+.orb .orbit:nth-child(3){animation-duration:58s}
+.glow{animation:star-pulse 2.8s ease-in-out infinite alternate}
+.constellation{animation:panel-float 7s ease-in-out infinite;transform-style:preserve-3d;transition:transform .25s ease,border-color .3s,box-shadow .3s}
+.constellation:hover{border-color:#597b51;box-shadow:0 28px 90px #0007,0 0 35px #b9ed6610}
+.pulse{animation:pulse-ring 2.2s ease-out infinite}
+.btn{transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.btn:hover{box-shadow:0 8px 26px #c4f56b20}
+.project-art svg{overflow:visible}
+.project-art svg path,.project-art svg circle,.project-art svg rect{stroke-dasharray:420;stroke-dashoffset:420;animation:draw-line 2.4s ease forwards}
+.project-art svg circle{animation-delay:.35s}
+.project-art svg rect{animation-delay:.15s}
+.project:hover .project-art{background:radial-gradient(ellipse,#203a36,#101c27 72%)}
+.stat b{display:inline-block;transition:color .25s}
+.stat:hover b{color:#e0ff9f;text-shadow:0 0 22px #c4f56b45}
+.evidence-tab{transition:background .2s,border-color .2s,transform .2s}
+.evidence-tab:hover{transform:translateY(-2px);border-color:#779b60}
+.reveal{will-change:opacity,transform}
+@keyframes orbit-drift{to{transform:rotate(360deg)}}
+@keyframes star-pulse{from{opacity:.65;filter:drop-shadow(0 0 3px #b9f76c)}to{opacity:1;filter:drop-shadow(0 0 13px #b9f76c)}}
+@keyframes panel-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 #c4f56b70}70%{box-shadow:0 0 0 8px #c4f56b00}100%{box-shadow:0 0 0 0 #c4f56b00}}
+@keyframes draw-line{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.orbit,.glow,.constellation,.pulse,.project-art svg path,.project-art svg circle,.project-art svg rect{animation:none!important;stroke-dashoffset:0!important}.constellation{translate:none}}
