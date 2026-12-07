@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
+<title id="title">Cognitive Digital Twin framework for urban mobility</title>
+<desc id="desc">Conceptual architecture connecting six transportation features and 48,128 samples to data preparation, XGBoost traffic prediction, SHAP interpretation, reinforcement learning adaptive signal control, and evaluation.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101d32"/><stop offset="1" stop-color="#1b3048"/></linearGradient>
+ <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5f78b"/><stop offset="1" stop-color="#a8d95b"/></linearGradient>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c8f169"/></marker>
+ <style>
+ .head{font:700 27px Arial;fill:#f4f7fb}.sub{font:16px Arial;fill:#bdcbd9}.box{fill:#203751;stroke:#58738e;stroke-width:2}.hi{fill:url(#lime);stroke:#e4f7c2;stroke-width:2}.t{font:700 20px Arial;fill:#f4f7fb;text-anchor:middle}.s{font:15px Arial;fill:#d0dbea;text-anchor:middle}.dt{font:700 21px Arial;fill:#1b2b3c;text-anchor:middle}.ds{font:15px Arial;fill:#304356;text-anchor:middle}.line{fill:none;stroke:#c8f169;stroke-width:4;marker-end:url(#arr)}.dash{fill:none;stroke:#90a7bf;stroke-width:3;stroke-dasharray:9 8;marker-end:url(#arr)}
+ </style>
+</defs>
+<rect width="1400" height="720" rx="24" fill="url(#bg)"/>
+<text x="55" y="58" class="head">Cognitive Digital Twin Framework for Urban Mobility Intelligence</text>
+<text x="55" y="88" class="sub">Conceptual system architecture · based on documented project components</text>
+
+<rect x="55" y="155" width="245" height="135" rx="18" class="box"/>
+<text x="177" y="196" class="t">Traffic dataset</text><text x="177" y="229" class="s">48,128 samples</text><text x="177" y="254" class="s">6 transportation features</text>
+
+<rect x="365" y="155" width="230" height="135" rx="18" class="box"/>
+<text x="480" y="196" class="t">Data preparation</text><text x="480" y="229" class="s">Input features</text><text x="480" y="254" class="s">Preprocessing*</text>
+
+<rect x="665" y="125" width="275" height="195" rx="20" class="hi"/>
+<text x="802" y="170" class="dt">XGBoost prediction</text><text x="802" y="211" class="ds">Traffic outcome estimate</text><text x="802" y="240" class="ds">R² · MAE · RMSE</text><text x="802" y="278" class="ds">Prediction layer</text>
+
+<rect x="1010" y="125" width="320" height="195" rx="20" class="box"/>
+<text x="1170" y="170" class="t">SHAP explainability</text><text x="1170" y="211" class="s">Feature contribution</text><text x="1170" y="240" class="s">Global / local explanations*</text><text x="1170" y="278" class="s">Interpretable predictions</text>
+
+<path d="M300 222H365" class="line"/><path d="M595 222H665" class="line"/><path d="M940 222H1010" class="line"/>
+
+<rect x="665" y="430" width="275" height="155" rx="20" class="hi"/>
+<text x="802" y="475" class="dt">Reinforcement learning</text><text x="802" y="514" class="ds">Adaptive signal-control</text><text x="802" y="543" class="ds">State / action / reward*</text>
+
+<rect x="1010" y="430" width="320" height="155" rx="20" class="box"/>
+<text x="1170" y="475" class="t">Signal-control evaluation</text><text x="1170" y="514" class="s">Adaptive decision assessment</text><text x="1170" y="543" class="s">Optimization efficiency ≈96%*</text>
+
+<path d="M1170 320V375H802V430" class="dash"/>
+<path d="M940 507H1010" class="line"/>
+<path d="M1170 430V370H802V320" class="dash"/>
+<text x="990" y="385" class="sub" text-anchor="middle">Prediction / explanation informs control design*</text>
+
+<rect x="55" y="430" width="540" height="155" rx="18" class="box"/>
+<text x="325" y="476" class="t">Reported prediction metrics</text>
+<text x="325" y="518" class="s">R² = 0.98   ·   MAE = 1.15   ·   RMSE = 1.59</text>
+<text x="325" y="550" class="s">Target units and evaluation protocol not yet specified</text>
+<path d="M802 320V370H325V430" class="dash"/>
+
+<text x="55" y="645" class="sub">* Details such as preprocessing, feature definitions, RL algorithm, state/action/reward and the 96% calculation require confirmation from the original experiment.</text>
+<text x="55" y="675" class="sub">Schematic only — not a measured traffic-network topology or deployment diagram.</text>
+</svg>
