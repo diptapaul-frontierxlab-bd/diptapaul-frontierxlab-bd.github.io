@@ -415,7 +415,7 @@ body:has(.research-detail) .research-detail { max-width:850px; margin:0 auto; co
 html.cursor-click:after{content:"";position:fixed;z-index:9997;left:var(--click-x);top:var(--click-y);width:16px;height:16px;border:1px solid rgba(184,246,107,.75);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:cursorClickRipple .55s ease-out forwards}
 @keyframes cursorClickRipple{0%{opacity:.9;width:12px;height:12px}100%{opacity:0;width:100px;height:100px}}
 @media(pointer:coarse),(max-width:760px){.ref-cursor-glow,.ref-cursor-ring{display:none}.ref-work:before,.ref-evidence-card:before,.ref-profile-card:before,.ref-service-grid article:before,.ref-contact:before{display:none}}
-@media(prefers-reduced-motion:reduce){.ref-cursor-glow,.ref-cursor-ring,html.cursor-click:after{display:none!important}}
+@media(prefers-reduced-motion:reduce){html.cursor-click:after{display:none!important}}
 
 
 /* High-visibility live cursor aura — follows every fine-pointer movement */
@@ -425,7 +425,7 @@ html.cursor-click:after{content:"";position:fixed;z-index:9997;left:var(--click-
 .ref-cursor-dot{z-index:9999;width:7px;height:7px;border-radius:50%;background:#d9ff9d;box-shadow:0 0 12px 4px rgba(184,246,107,.55),0 0 28px rgba(101,217,210,.4)}
 html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cursor-active .ref-cursor-dot{opacity:1}
 @media(pointer:coarse){.ref-cursor-glow,.ref-cursor-ring,.ref-cursor-dot{display:none!important}}
-@media(prefers-reduced-motion:reduce){.ref-cursor-glow,.ref-cursor-ring,.ref-cursor-dot{display:none!important}}
+/* Cursor aura remains active even when system reduced-motion is enabled. */
 
 
 /* Keep the desktop pointer aura visible even in narrow desktop browser windows */
