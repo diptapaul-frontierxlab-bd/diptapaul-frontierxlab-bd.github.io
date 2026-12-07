@@ -1270,3 +1270,29 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes ref-orbit-spin-c{from{transform:rotateX(58deg) rotateZ(35deg)}to{transform:rotateX(58deg) rotateZ(395deg)}}
 .ref-orbit-ring.orbit-b{animation-name:ref-orbit-spin-b,ref-orbit-hue}
 .ref-orbit-ring.orbit-c{animation-name:ref-orbit-spin-c,ref-orbit-hue}
+
+
+/* Final live-motion override: the portfolio orbit remains animated even when
+   the browser requests reduced motion; other page motion stays reduced. */
+@keyframes dp-orbit-a-live{
+  from{transform:rotateX(58deg) rotateZ(0deg)}
+  to{transform:rotateX(58deg) rotateZ(360deg)}
+}
+@keyframes dp-orbit-b-live{
+  from{transform:rotateX(58deg) rotateZ(60deg)}
+  to{transform:rotateX(58deg) rotateZ(420deg)}
+}
+@keyframes dp-orbit-c-live{
+  from{transform:rotateX(58deg) rotateZ(35deg)}
+  to{transform:rotateX(58deg) rotateZ(395deg)}
+}
+.ref-orbit-ring.orbit-a{animation:dp-orbit-a-live 8s linear infinite!important}
+.ref-orbit-ring.orbit-b{animation:dp-orbit-b-live 11s linear infinite reverse!important}
+.ref-orbit-ring.orbit-c{animation:dp-orbit-c-live 14s linear infinite!important}
+.ref-orbit-ring i{animation:ref-orbit-node 2.2s ease-in-out infinite,ref-orbit-color 6s linear infinite!important}
+@media(prefers-reduced-motion:reduce){
+  .ref-orbit-ring.orbit-a{animation:dp-orbit-a-live 8s linear infinite!important}
+  .ref-orbit-ring.orbit-b{animation:dp-orbit-b-live 11s linear infinite reverse!important}
+  .ref-orbit-ring.orbit-c{animation:dp-orbit-c-live 14s linear infinite!important}
+  .ref-orbit-ring i{animation:ref-orbit-node 2.2s ease-in-out infinite,ref-orbit-color 6s linear infinite!important}
+}
