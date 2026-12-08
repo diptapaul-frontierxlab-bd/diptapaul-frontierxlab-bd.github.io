@@ -10,6 +10,12 @@ author_profile: false
   <p class="rd-kicker">RESEARCH CASE STUDY · AUTONOMOUS SYSTEMS · ADAPTIVE CONTROL</p>
   <p class="rd-lead">This study presents an adaptive fuzzy model predictive control (AFMPC) architecture for autonomous lane keeping. The design combines reference-activity-aware tracking weights, fuzzy adaptation of the steering-rate penalty using estimated road friction and lateral tracking error, and a friction-dependent dynamic bicycle model. A constrained MPC optimizer calculates steering commands, while lateral error, lateral velocity, heading error and yaw rate provide feedback.</p>
 
+  <section class="rd-visual-summary" aria-label="AFMPC workflow summary">
+    <div class="rd-visual-copy"><span>THE IDEA · AT A GLANCE</span><h2>Adapt steering control as the road and path change.</h2><p>Reference-path activity and estimated friction adjust the controller weights; predictive optimization then calculates steering commands using vehicle-state feedback.</p></div>
+    <div class="rd-flow"><div class="rd-flow-step"><span>01</span><strong>Reference path</strong><small>Measure path activity</small></div><div class="rd-flow-step"><span>02</span><strong>Fuzzy adaptation</strong><small>Use friction and lateral error</small></div><div class="rd-flow-step"><span>03</span><strong>Predict + optimize</strong><small>Constrained MPC steering</small></div><div class="rd-flow-step"><span>04</span><strong>Vehicle feedback</strong><small>Update states continuously</small></div></div>
+    <p class="rd-visual-note">Closed-loop control concept · simulation results are reported below</p>
+  </section>
+
   <figure class="rd-figure">
     <img src="{{ '/assets/images/research/afmpc-workflow.svg' | relative_url }}" alt="AFMPC architecture based on the supplied research diagram: reference activity calculation, adaptive Q weight, fuzzy steering-rate weight, friction-dependent bicycle model, constrained MPC optimization, steering actuator and vehicle feedback." loading="lazy">
     <figcaption>Figure 1. AFMPC control architecture redrawn from the supplied research diagram. It shows the reference-activity pathway, fuzzy friction-aware steering adaptation, predictive vehicle model, constrained optimization and closed-loop feedback.</figcaption>
