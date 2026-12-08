@@ -56,5 +56,9 @@ author_profile: false
     <p class="rd-overview-note">Reported project results. Dataset source, target definition, evaluation protocol and optimization-efficiency baseline are not specified in the current project record.</p>
   </section>
 
-  <p class="rd-back"><a href="{{ '/projects/' | relative_url }}">← Back to project archive</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this project ↗</a></p>
+  <nav class="rd-study-nav" aria-label="Previous and next research studies">
+    <a class="rd-study-prev" href="{{ '/research/adaptive-fuzzy-mpc-lane-keeping/' | relative_url }}"><span>← PREVIOUS STUDY</span><strong>Adaptive Fuzzy MPC · Autonomous Lane Keeping</strong></a>
+    <a class="rd-study-next" href="{{ '/research/parkinsons-cnn-classification/' | relative_url }}"><span>NEXT STUDY →</span><strong>CNN-Based Parkinson’s Classification</strong></a>
+  </nav>
+  <p class="rd-back"><a href="{{ '/research/' | relative_url }}">← Research overview</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this research ↗</a></p>
 </div>
