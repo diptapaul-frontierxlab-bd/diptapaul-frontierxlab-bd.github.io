@@ -6104,3 +6104,59 @@ body:not(:has(.dp-site)) .masthead{
   margin-top:0!important;
   transform:none!important;
 }
+
+
+/* AWARDS / SERVICE / GALLERY / CONTACT — remove inherited top offsets.
+   These pages use the standard single layout (not the custom homepage shell),
+   so normalize the body, masthead, content wrapper and section intro together. */
+body:has(.dp-section-shell),
+body:has(.dp-contact-page){
+  margin:0!important;
+  padding:0!important;
+  padding-top:0!important;
+}
+body:has(.dp-section-shell) .masthead,
+body:has(.dp-contact-page) .masthead{
+  position:relative!important;
+  top:0!important;
+  margin:0!important;
+  transform:none!important;
+}
+body:has(.dp-section-shell) #main,
+body:has(.dp-contact-page) #main{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+body:has(.dp-section-shell) .page,
+body:has(.dp-section-shell) .page__inner-wrap,
+body:has(.dp-section-shell) .page__content,
+body:has(.dp-contact-page) .page,
+body:has(.dp-contact-page) .page__inner-wrap,
+body:has(.dp-contact-page) .page__content{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding-top:0!important;
+}
+body:has(.dp-section-shell) .page__inner-wrap{
+  padding-left:0!important;
+  padding-right:0!important;
+  padding-bottom:0!important;
+}
+body:has(.dp-section-shell) .dp-section-shell{
+  margin:0 auto!important;
+}
+body:has(.dp-contact-page) .dp-contact-page{
+  margin:0 auto!important;
+  padding-top:0!important;
+}
+@media(max-width:760px){
+  body:has(.dp-section-shell) .dp-section-shell{
+    margin:0 auto!important;
+  }
+  body:has(.dp-contact-page) .dp-contact-page{
+    padding-top:0!important;
+  }
+}
