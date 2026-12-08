@@ -5967,3 +5967,40 @@ body:has(.pub-page) .pub-search:focus-within{border-color:rgba(101,217,210,.65);
 @media(prefers-reduced-motion:reduce){
  .dp-selected-publications:before,.dp-selected-pub-index i,.dp-selected-pub-visual:before,.dp-energy-orbit,.dp-energy-core,.dp-energy-node,.dp-energy-pulse{animation:none!important}
 }
+
+
+/* DESKTOP HERO BACKGROUND MOTION FIX
+   Keep the ambient grid, particles and signal scan moving on desktop too.
+   Some desktop OS/browser settings report prefers-reduced-motion: reduce;
+   that broad rule must not freeze this decorative background. */
+.ref-site .ref-hero{
+  animation:dp-engineering-grid 24s linear infinite!important;
+  animation-play-state:running!important;
+  will-change:background-position;
+}
+.ref-site .ref-hero:before{
+  animation:dp-hero-atmosphere 12s ease-in-out infinite alternate,dp-engineering-points 18s linear infinite!important;
+  animation-play-state:running,running!important;
+  will-change:background-position,transform,opacity;
+}
+.ref-site .ref-hero:after{
+  animation:dp-hero-scan 8s ease-in-out infinite,dp-signal-scroll 16s linear infinite!important;
+  animation-play-state:running,running!important;
+  will-change:background-position,transform,opacity;
+}
+.ref-site .ref-hero-copy:before,
+.ref-site .ref-profile-card:before{
+  animation:dp-copy-glow 7s ease-in-out infinite alternate,dp-portrait-halo 5s ease-in-out infinite!important;
+  animation-play-state:running,running!important;
+  will-change:transform,opacity;
+}
+@media(prefers-reduced-motion:reduce){
+  .ref-site .ref-hero,
+  .ref-site .ref-hero:before,
+  .ref-site .ref-hero:after,
+  .ref-site .ref-hero-copy:before,
+  .ref-site .ref-profile-card:before{
+    animation-play-state:running!important;
+    animation-iteration-count:infinite!important;
+  }
+}
