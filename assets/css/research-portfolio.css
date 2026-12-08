@@ -5184,3 +5184,63 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
  .pub-grid{margin-top:10px!important;gap:9px!important}
  .pub-bottom-cta{margin-top:20px!important}
 }
+
+
+/* ABOUT PAGE — final viewport alignment and near-zero outer gutters */
+body:has(.dp-about-page){margin:0!important;padding:0!important;overflow-x:hidden!important}
+body:has(.dp-about-page) .masthead{
+  position:relative!important;top:0!important;left:0!important;
+  width:100%!important;min-height:58px!important;height:auto!important;
+  margin:0!important;padding:0!important;transform:none!important;
+}
+body:has(.dp-about-page) .masthead__inner-wrap{
+  width:min(1320px,calc(100% - 40px))!important;max-width:1320px!important;
+  min-height:58px!important;margin:0 auto!important;padding:7px 0!important;
+}
+body:has(.dp-about-page) .initial-content,
+body:has(.dp-about-page) #main,
+body:has(.dp-about-page) .page,
+body:has(.dp-about-page) .page__inner-wrap,
+body:has(.dp-about-page) .page__content{
+  display:block!important;float:none!important;position:relative!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0!important;top:0!important;
+}
+body:has(.dp-about-page) #main{padding-top:0!important;margin-top:0!important}
+body:has(.dp-about-page) .page__inner-wrap{max-width:none!important}
+.dp-about-page{
+  width:min(1320px,calc(100% - 40px))!important;
+  max-width:1320px!important;margin:0 auto!important;
+  padding:10px 0 30px!important;
+}
+.dp-about-heading{margin-bottom:6px!important;padding-bottom:7px!important}
+.dp-about-layout{
+  width:100%!important;
+  grid-template-columns:minmax(0,2.15fr) minmax(260px,.9fr)!important;
+  gap:8px!important;
+}
+.dp-about-main,.dp-about-sidebar{gap:6px!important}
+.dp-about-card,.dp-about-sidecard{padding:11px 13px!important}
+.dp-about-card h2,.dp-about-sidecard h2{margin-bottom:6px!important}
+.dp-about-card p,.dp-about-sidecard p{margin-bottom:5px!important;line-height:1.5!important}
+.dp-about-timeline article{padding:6px 0!important}
+.dp-about-list li{padding:5px 0!important}
+@media(min-width:1200px){
+ .dp-about-page{padding-top:8px!important}
+ .dp-about-heading{padding-bottom:5px!important}
+ .dp-about-layout{grid-template-columns:minmax(0,2.25fr) minmax(275px,.88fr)!important;gap:8px!important}
+}
+@media(max-width:760px){
+ body:has(.dp-about-page) .masthead__inner-wrap{width:calc(100% - 20px)!important}
+ .dp-about-page{width:calc(100% - 24px)!important;padding:8px 0 22px!important}
+ .dp-about-heading{margin-bottom:5px!important;padding-bottom:6px!important}
+ .dp-about-layout{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+ .dp-about-main,.dp-about-sidebar{gap:6px!important}
+ .dp-about-card,.dp-about-sidecard{padding:12px!important}
+}
+@media(max-width:480px){
+ .dp-about-page{width:calc(100% - 20px)!important;padding-top:6px!important}
+ .dp-about-sidebar{grid-template-columns:1fr!important}
+ .dp-about-sidebar>.dp-about-sidecard{grid-column:auto!important}
+ .dp-about-timeline article{grid-template-columns:1fr!important;gap:3px!important}
+}
