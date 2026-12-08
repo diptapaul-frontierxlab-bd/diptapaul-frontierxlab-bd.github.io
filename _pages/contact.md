@@ -39,11 +39,11 @@ author_profile: false
 
     <section class="dp-contact-form-card" aria-labelledby="dp-contact-form-title">
       <h2 id="dp-contact-form-title">Send a message</h2>
-      <form id="dp-contact-form" action="https://formsubmit.co/pauldiptaofficial@gmail.com" method="POST">
-        <input type="hidden" name="_next" value="https://diptapaul-frontierxlab-bd.github.io/contact/?sent=1">
-        <input type="hidden" name="_subject" value="New message from Dipta Paul's portfolio">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_url" value="https://diptapaul-frontierxlab-bd.github.io/contact/">
+      <form id="dp-contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="3ba48fc1-741d-4fea-8965-b74abd4d8ffc">
+        <input type="hidden" name="subject" value="New message from Dipta Paul portfolio">
+        <input type="hidden" name="from_name" value="Dipta Paul Portfolio">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none;">
         <div class="dp-contact-fields">
           <label>Name
             <input type="text" name="name" autocomplete="name" placeholder="Your name" maxlength="120" required>
@@ -53,31 +53,56 @@ author_profile: false
           </label>
         </div>
         <label>Subject <span>(optional)</span>
-          <input type="text" name="subject" placeholder="What would you like to discuss?" maxlength="180">
+          <input type="text" name="user_subject" placeholder="What would you like to discuss?" maxlength="180">
         </label>
         <label>Message
           <textarea name="message" rows="7" placeholder="Write your message here..." maxlength="6000" required></textarea>
         </label>
-        <label class="dp-contact-honeypot" aria-hidden="true">Leave this field empty
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off">
-        </label>
         <button id="dp-contact-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
-        <p class="dp-contact-form-note" id="dp-contact-form-note" role="status" aria-live="polite">Your message will be sent to my inbox. You will return to this page after submitting.</p>
-      </form>
+        <p class="dp-contact-form-note" id="dp-contact-form-note" role="status" aria-live="polite">Your message will be sent directly to my inbox.</p>
+      </form>/form>
     </section>
   </div>
 </div>
 
 <script>
 (function(){
-  var params=new URLSearchParams(window.location.search);
-  var note=document.getElementById('dp-contact-form-note');
-  var form=document.getElementById('dp-contact-form');
-  if(params.get('sent')==='1' && note){
-    note.className='dp-contact-form-note is-success';
-    note.textContent='Your message has been submitted. Thank you for reaching out — I will get back to you by email.';
-    if(form) form.reset();
-    window.history.replaceState({},document.title,window.location.pathname);
-  }
+  var form=document.getElementById("dp-contact-form");
+  if(!form) return;
+  var note=document.getElementById("dp-contact-form-note");
+  var button=document.getElementById("dp-contact-submit");
+  form.addEventListener("submit", async function(event){
+    event.preventDefault();
+    if(!form.reportValidity()) return;
+    var original=button.innerHTML;
+    button.disabled=true;
+    button.textContent="Sending...";
+    note.className="dp-contact-form-note";
+    note.textContent="Sending your message securely...";
+    try {
+      var payload=Object.fromEntries(new FormData(form).entries());
+      payload.subject = payload.user_subject ? "Portfolio enquiry: " + payload.user_subject : "New message from Dipta Paul portfolio";
+      delete payload.user_subject;
+      var response=await fetch("https://api.web3forms.com/submit",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify(payload)
+      });
+      var result=await response.json();
+      if(response.ok && result.success){
+        note.className="dp-contact-form-note is-success";
+        note.textContent="Message sent successfully. Thank you for contacting me — I will reply by email.";
+        form.reset();
+      } else {
+        throw new Error(result.message || "Your message could not be sent. Please try again.");
+      }
+    } catch(error) {
+      note.className="dp-contact-form-note is-error";
+      note.textContent=error.message || "Network error. Please try again or email pauldiptaofficial@gmail.com.";
+    } finally {
+      button.disabled=false;
+      button.innerHTML=original;
+    }
+  });
 })();
 </script>
