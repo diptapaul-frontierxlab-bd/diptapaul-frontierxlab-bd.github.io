@@ -50,5 +50,9 @@ author_profile: false
 
   This is a proposed research framework. The implementation, dataset or document corpus, selected embedding model, vector database, LLM, retrieval configuration, evaluation protocol and experimental results remain to be established and documented. The system is intended as an evidence-support research prototype, not as a substitute for qualified clinical judgment or prescribing decisions.
 
-  <p class="rd-back"><a href="{{ '/projects/' | relative_url }}">← Back to project archive</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this project ↗</a></p>
+  <nav class="rd-study-nav" aria-label="Previous and next research studies">
+    <a class="rd-study-prev" href="{{ '/research/intelligent-robotic-patient-monitoring/' | relative_url }}"><span>← PREVIOUS STUDY</span><strong>Intelligent Robotic Patient Monitoring</strong></a>
+    <a class="rd-study-next" href="{{ '/research/autonomous-medical-rescue-uav/' | relative_url }}"><span>NEXT STUDY →</span><strong>Autonomous Medical Rescue UAV</strong></a>
+  </nav>
+  <p class="rd-back"><a href="{{ '/research/' | relative_url }}">← Research overview</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this research ↗</a></p>
 </div>
