@@ -11,6 +11,12 @@ author_profile: false
   <p class="rd-kicker">RESEARCH CASE STUDY · URBAN MOBILITY · XAI · DIGITAL TWIN</p>
   <p class="rd-lead">A data-driven urban mobility framework combining traffic prediction, explainable machine learning and reinforcement-learning-based adaptive signal-control research.</p>
 
+  <section class="rd-visual-summary" aria-label="Cognitive digital twin workflow">
+    <div class="rd-visual-copy"><span>THE IDEA · AT A GLANCE</span><h2>Predict traffic, explain the forecast, adapt the signals.</h2><p>The digital-twin concept turns traffic data into forecasts, uses SHAP to make model drivers inspectable, and connects predictions to adaptive signal-control decisions.</p></div>
+    <div class="rd-flow"><div class="rd-flow-step"><span>01</span><strong>Traffic data</strong><small>Prepare mobility features</small></div><div class="rd-flow-step"><span>02</span><strong>Predict</strong><small>XGBoost traffic forecast</small></div><div class="rd-flow-step"><span>03</span><strong>Explain</strong><small>SHAP feature insights</small></div><div class="rd-flow-step"><span>04</span><strong>Adapt</strong><small>RL-based signal decisions</small></div></div>
+    <p class="rd-visual-note">Framework overview · reported metrics and their evaluation caveats follow</p>
+  </section>
+
   <figure class="rd-figure">
     <img src="{{ '/assets/images/research/digital-twin-architecture.svg' | relative_url }}" alt="Conceptual Cognitive Digital Twin architecture showing traffic data, data preparation, XGBoost prediction, SHAP explainability, reinforcement-learning adaptive signal control and evaluation." loading="lazy">
     <figcaption>Figure 1. Conceptual architecture of the documented urban-mobility intelligence framework. Items marked with an asterisk in the diagram require confirmation from the original implementation.</figcaption>
