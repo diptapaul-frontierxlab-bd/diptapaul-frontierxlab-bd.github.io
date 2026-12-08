@@ -5807,3 +5807,108 @@ body:has(.research-detail) .rd-action-list li:before{content:"";position:absolut
  body:has(.research-detail) .rd-study-nav a:after,
  body:has(.research-detail) .rd-content-section{animation:none!important;transition:none!important}
 }
+
+
+/* PUBLICATIONS — true edge-to-edge layout and device-independent continuous motion */
+body:has(.pub-page){margin:0!important;padding:0!important;overflow-x:hidden!important}
+body:has(.pub-page) #main,
+body:has(.pub-page) .initial-content,
+body:has(.pub-page) .page,
+body:has(.pub-page) .page__inner-wrap,
+body:has(.pub-page) .page__content{
+  display:block!important;float:none!important;position:relative!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0!important;left:auto!important;right:auto!important;
+}
+body:has(.pub-page) #main{padding:7px 8px 28px!important}
+body:has(.pub-page) .pub-page{
+  width:100%!important;max-width:none!important;
+  margin:0 auto 24px!important;padding:0!important;
+  overflow:hidden!important;
+}
+body:has(.pub-page) .pub-hero{
+  width:100%!important;min-height:0!important;
+  margin:0!important;border-radius:12px!important;
+  padding:clamp(28px,4vw,54px) clamp(18px,5vw,64px) 25px!important;
+}
+body:has(.pub-page) .pub-library{padding:clamp(20px,2.8vw,34px) 0 0!important}
+body:has(.pub-page) .pub-library-head{margin-bottom:14px!important}
+body:has(.pub-page) .pub-controls{margin:0!important}
+body:has(.pub-page) .pub-grid{gap:10px!important;margin-top:12px!important}
+body:has(.pub-page) .pub-card{min-height:190px!important}
+body:has(.pub-page) .pub-bottom-cta{margin-top:22px!important}
+
+/* Persistent motion — not hover-dependent, so touch devices see it too */
+body:has(.pub-page) .pub-page:before{
+  animation:pubAmbient 11s ease-in-out infinite alternate!important;
+  will-change:transform;
+}
+body:has(.pub-page) .pub-hero{isolation:isolate}
+body:has(.pub-page) .pub-hero:after{
+  content:"";position:absolute;z-index:1;inset:-45% auto -45% -48%;width:30%;
+  pointer-events:none;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(101,217,210,.09),rgba(184,246,107,.08),transparent);
+  animation:pubHeroSweep 8s ease-in-out infinite;
+}
+body:has(.pub-page) .pub-hero-orbit{will-change:transform;animation:pubOrbit 24s linear infinite!important}
+body:has(.pub-page) .pub-orbit-two{animation:pubOrbit 15s linear infinite reverse!important}
+body:has(.pub-page) .pub-hero-grid{animation:pubGridDrift 24s linear infinite;will-change:background-position}
+body:has(.pub-page) .pub-live-dot{animation:pubPulse 1.5s ease-in-out infinite!important}
+body:has(.pub-page) .pub-scholar-cta,
+body:has(.pub-page) .pub-bottom-cta>a{
+  position:relative;overflow:hidden;
+  animation:pubCtaBreathe 4s ease-in-out infinite;
+}
+body:has(.pub-page) .pub-scholar-cta:after,
+body:has(.pub-page) .pub-bottom-cta>a:after{
+  content:"";position:absolute;inset:-60% auto -60% -70%;width:35%;
+  transform:skewX(-20deg);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(184,246,107,.22),transparent);
+  animation:pubButtonSweep 5.5s ease-in-out infinite;
+}
+body:has(.pub-page) .pub-card:after{
+  content:"";position:absolute;z-index:0;top:-40%;bottom:-40%;left:-65%;width:28%;
+  transform:skewX(-20deg);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(101,217,210,.085),rgba(184,246,107,.06),transparent);
+  animation:pubCardSweep 9s ease-in-out infinite;
+}
+body:has(.pub-page) .pub-card:nth-child(4n+2):after{animation-delay:1.4s}
+body:has(.pub-page) .pub-card:nth-child(4n+3):after{animation-delay:2.8s}
+body:has(.pub-page) .pub-card:nth-child(4n):after{animation-delay:4.2s}
+body:has(.pub-page) .pub-card-glow{animation:pubCardGlow 5s ease-in-out infinite alternate}
+body:has(.pub-page) .pub-filters button{position:relative;overflow:hidden}
+body:has(.pub-page) .pub-filters button.is-active{box-shadow:0 0 16px rgba(184,246,107,.09)}
+body:has(.pub-page) .pub-search{transition:border-color .3s,box-shadow .3s}
+body:has(.pub-page) .pub-search:focus-within{border-color:rgba(101,217,210,.65);box-shadow:0 0 0 3px rgba(101,217,210,.07),0 0 20px rgba(101,217,210,.08)}
+@keyframes pubHeroSweep{0%,12%{left:-48%;opacity:0}25%{opacity:1}58%{left:125%;opacity:.7}75%,100%{left:125%;opacity:0}}
+@keyframes pubCardSweep{0%,14%{left:-65%;opacity:0}28%{opacity:.9}62%{left:135%;opacity:.55}78%,100%{left:135%;opacity:0}}
+@keyframes pubButtonSweep{0%,20%{left:-70%;opacity:0}36%{opacity:1}65%{left:140%;opacity:.7}82%,100%{left:140%;opacity:0}}
+@keyframes pubGridDrift{from{background-position:0 0,0 0}to{background-position:34px 34px,-34px 34px}}
+@keyframes pubCtaBreathe{0%,100%{box-shadow:0 0 0 rgba(184,246,107,0)}50%{box-shadow:0 0 18px rgba(184,246,107,.08)}}
+@keyframes pubCardGlow{from{transform:scale(.85);opacity:.45}to{transform:scale(1.35);opacity:.9}}
+@media(max-width:720px){
+ body:has(.pub-page) #main{padding:5px 5px 20px!important}
+ body:has(.pub-page) .pub-page{width:100%!important;margin-bottom:18px!important}
+ body:has(.pub-page) .pub-hero{padding:30px 16px 20px!important;border-radius:9px!important}
+ body:has(.pub-page) .pub-hero h1{font-size:clamp(48px,14vw,74px)!important;overflow-wrap:anywhere}
+ body:has(.pub-page) .pub-intro{max-width:100%!important;font-size:13px!important}
+ body:has(.pub-page) .pub-hero-bottom{margin-top:22px!important;padding-top:14px!important;gap:12px!important}
+ body:has(.pub-page) .pub-library{padding-top:18px!important}
+ body:has(.pub-page) .pub-library-head{gap:8px!important;margin-bottom:11px!important}
+ body:has(.pub-page) .pub-grid{grid-template-columns:1fr!important;gap:8px!important}
+ body:has(.pub-page) .pub-card{min-height:0!important;padding:14px!important}
+ body:has(.pub-page) .pub-bottom-cta{margin-top:16px!important;padding:16px!important}
+ body:has(.pub-page) .pub-hero:after{width:42%;animation-duration:10s}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(.pub-page) .pub-page:before,
+ body:has(.pub-page) .pub-hero:after,
+ body:has(.pub-page) .pub-hero-orbit,
+ body:has(.pub-page) .pub-orbit-two,
+ body:has(.pub-page) .pub-hero-grid,
+ body:has(.pub-page) .pub-live-dot,
+ body:has(.pub-page) .pub-scholar-cta,
+ body:has(.pub-page) .pub-bottom-cta>a,
+ body:has(.pub-page) .pub-card:after,
+ body:has(.pub-page) .pub-card-glow{animation:none!important}
+}
