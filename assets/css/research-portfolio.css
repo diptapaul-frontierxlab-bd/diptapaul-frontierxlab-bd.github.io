@@ -5969,38 +5969,51 @@ body:has(.pub-page) .pub-search:focus-within{border-color:rgba(101,217,210,.65);
 }
 
 
-/* DESKTOP HERO BACKGROUND MOTION FIX
-   Keep the ambient grid, particles and signal scan moving on desktop too.
-   Some desktop OS/browser settings report prefers-reduced-motion: reduce;
-   that broad rule must not freeze this decorative background. */
+
+/* Smooth, low-cost hero ambience: compositor-only movement.
+   Avoid animating large background-position layers, which caused frame drops. */
 .ref-site .ref-hero{
-  animation:dp-engineering-grid 24s linear infinite!important;
-  animation-play-state:running!important;
-  will-change:background-position;
+  animation:none!important;
+  background-attachment:scroll!important;
 }
 .ref-site .ref-hero:before{
-  animation:dp-hero-atmosphere 12s ease-in-out infinite alternate,dp-engineering-points 18s linear infinite!important;
-  animation-play-state:running,running!important;
-  will-change:background-position,transform,opacity;
-}
-.ref-site .ref-hero:after{
-  animation:dp-hero-scan 8s ease-in-out infinite,dp-signal-scroll 16s linear infinite!important;
-  animation-play-state:running,running!important;
-  will-change:background-position,transform,opacity;
-}
-.ref-site .ref-hero-copy:before,
-.ref-site .ref-profile-card:before{
-  animation:dp-copy-glow 7s ease-in-out infinite alternate,dp-portrait-halo 5s ease-in-out infinite!important;
-  animation-play-state:running,running!important;
+  animation:dpHeroLayerDrift 22s ease-in-out infinite alternate!important;
+  animation-play-state:running!important;
+  transform-origin:center;
   will-change:transform,opacity;
 }
+.ref-site .ref-hero:after{
+  animation:dpHeroSignalSweep 10s ease-in-out infinite!important;
+  animation-play-state:running!important;
+  will-change:transform,opacity;
+}
+.ref-site .ref-hero-copy:before{
+  animation:dpHeroGlowBreath 8s ease-in-out infinite alternate!important;
+  animation-play-state:running!important;
+  will-change:opacity;
+  filter:none!important;
+}
+@keyframes dpHeroLayerDrift{
+  0%{transform:translate3d(-7px,4px,0) scale(1);opacity:.72}
+  100%{transform:translate3d(9px,-5px,0) scale(1.015);opacity:1}
+}
+@keyframes dpHeroSignalSweep{
+  0%,100%{transform:translate3d(0,-10px,0);opacity:.18}
+  50%{transform:translate3d(0,10px,0);opacity:.58}
+}
+@keyframes dpHeroGlowBreath{
+  0%{opacity:.22}
+  100%{opacity:.62}
+}
 @media(prefers-reduced-motion:reduce){
-  .ref-site .ref-hero,
   .ref-site .ref-hero:before,
   .ref-site .ref-hero:after,
-  .ref-site .ref-hero-copy:before,
-  .ref-site .ref-profile-card:before{
+  .ref-site .ref-hero-copy:before{
     animation-play-state:running!important;
     animation-iteration-count:infinite!important;
   }
+}
+@media(max-width:760px){
+  .ref-site .ref-hero:before{animation-duration:28s!important}
+  .ref-site .ref-hero:after{animation-duration:13s!important}
 }
