@@ -6,7 +6,7 @@ author_profile: false
 ---
 
 <div class="research-detail">
-  <div class="rd-update-strip"><span><i></i><strong>ONGOING RESEARCH DOSSIER</strong> · ধাপে ধাপে আপডেট হচ্ছে</span><span>VERIFIED DETAILS ONLY</span></div>
+  <div class="rd-update-strip"><span><i></i><strong>ONGOING RESEARCH DOSSIER</strong> · CONTINUOUSLY UPDATED</span><span>VERIFIED DETAILS ONLY</span></div>
 
   <p class="rd-kicker">RESEARCH CASE STUDY · URBAN MOBILITY · XAI · DIGITAL TWIN</p>
   <p class="rd-lead">A data-driven urban mobility framework combining traffic prediction, explainable machine learning and reinforcement-learning-based adaptive signal-control research.</p>
