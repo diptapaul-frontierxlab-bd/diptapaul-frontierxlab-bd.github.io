@@ -5,7 +5,7 @@ permalink: /research/cognitive-digital-twin-urban-mobility/
 author_profile: false
 ---
 
-<div class="research-detail">
+<div class="research-detail" markdown="1">
   <div class="rd-update-strip"><span><i></i><strong>ONGOING RESEARCH DOSSIER</strong> · CONTINUOUSLY UPDATED</span><span>VERIFIED DETAILS ONLY</span></div>
 
   <p class="rd-kicker">RESEARCH CASE STUDY · URBAN MOBILITY · XAI · DIGITAL TWIN</p>
