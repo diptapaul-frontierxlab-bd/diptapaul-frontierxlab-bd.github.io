@@ -11,6 +11,12 @@ author_profile: false
   <p class="rd-kicker">RESEARCH PROPOSAL · ANTIMICROBIAL STEWARDSHIP · RETRIEVAL-AUGMENTED GENERATION</p>
   <p class="rd-lead">AMR-Guard: An Evidence-Grounded Retrieval-Augmented Intelligence System for Antimicrobial Stewardship.</p>
 
+  <section class="rd-visual-summary" aria-label="Proposed AMR-Guard workflow">
+    <div class="rd-visual-copy"><span>THE IDEA · AT A GLANCE</span><h2>Retrieve evidence before generating an answer.</h2><p>AMR-Guard is designed to search trusted biomedical sources, verify the retrieved evidence, and produce a cited response with uncertainty clearly signalled.</p></div>
+    <div class="rd-flow"><div class="rd-flow-step"><span>01</span><strong>Trusted sources</strong><small>WHO · CDC · PubMed · guidelines</small></div><div class="rd-flow-step"><span>02</span><strong>Index + retrieve</strong><small>Embeddings and BM25 search</small></div><div class="rd-flow-step"><span>03</span><strong>Verify evidence</strong><small>Check support and citations</small></div><div class="rd-flow-step"><span>04</span><strong>Grounded answer</strong><small>Respond with sources and caveats</small></div></div>
+    <p class="rd-visual-note">Proposed RAG architecture · tools and evaluation remain to be finalized</p>
+  </section>
+
   ## 1. Research objective
 
   AMR-Guard is a proposed evidence-grounded intelligence framework intended to support antimicrobial stewardship through retrieval-augmented generation (RAG). Its methodology is designed to retrieve relevant biomedical evidence, verify supporting information and generate responses with source references and uncertainty-aware mechanisms.
