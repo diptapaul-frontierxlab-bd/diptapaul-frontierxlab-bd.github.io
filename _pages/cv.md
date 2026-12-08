@@ -1,4 +1,5 @@
 ---
+published: false
 layout: single
 title: "Academic CV"
 permalink: /cv/
