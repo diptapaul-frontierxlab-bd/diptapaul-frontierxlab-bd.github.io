@@ -4679,3 +4679,33 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
    animation-duration:inherit!important;
  }
 }
+
+
+/* Explicit desktop + mobile playback: never pause these two card animations. */
+.ref-art-parkinson .pd-human,.ref-art-parkinson .pd-body,.ref-art-parkinson .pd-tremor,
+.ref-art-parkinson .pd-signal,.ref-art-parkinson .pd-brain-pulse i,
+.ref-art-healthbot .hb-robot,.ref-art-healthbot .hb-arm,.ref-art-healthbot .hb-eye,
+.ref-art-healthbot .hb-monitor i,.ref-art-healthbot .hb-monitor:after,.ref-art-healthbot .hb-sensor{
+  animation-play-state:running!important;
+}
+@media(max-width:760px){
+  .ref-art-parkinson .pd-human,.ref-art-parkinson .pd-body,.ref-art-parkinson .pd-tremor,
+  .ref-art-parkinson .pd-signal,.ref-art-parkinson .pd-brain-pulse i,
+  .ref-art-healthbot .hb-robot,.ref-art-healthbot .hb-arm,.ref-art-healthbot .hb-eye,
+  .ref-art-healthbot .hb-monitor i,.ref-art-healthbot .hb-monitor:after,.ref-art-healthbot .hb-sensor{
+    animation-play-state:running!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .ref-art-parkinson .pd-human{animation-name:pdHumanFloat!important;animation-duration:3.2s!important}
+  .ref-art-parkinson .pd-body{animation-name:pdBodyBreath!important;animation-duration:2.4s!important}
+  .ref-art-parkinson .pd-tremor{animation-name:pdHandTremor!important;animation-duration:.24s!important}
+  .ref-art-parkinson .pd-signal{animation-name:pdSignal!important;animation-duration:2.8s!important}
+  .ref-art-parkinson .pd-brain-pulse i{animation-name:pdPulse!important;animation-duration:.62s!important}
+  .ref-art-healthbot .hb-robot{animation-name:hbRobotFloat!important;animation-duration:3.6s!important}
+  .ref-art-healthbot .hb-arm{animation-name:hbArmMove!important;animation-duration:1.9s!important}
+  .ref-art-healthbot .hb-eye{animation-name:hbEyeBlink!important;animation-duration:3.8s!important}
+  .ref-art-healthbot .hb-monitor i{animation-name:hbBeat!important;animation-duration:.82s!important}
+  .ref-art-healthbot .hb-monitor:after{animation-name:hbScan!important;animation-duration:2.1s!important}
+  .ref-art-healthbot .hb-sensor{animation-name:hbSensor!important;animation-duration:1.35s!important}
+}
