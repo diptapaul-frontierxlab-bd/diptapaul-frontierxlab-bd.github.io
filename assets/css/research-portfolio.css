@@ -4616,3 +4616,38 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
  .research-detail .rd-update-strip>span{font-size:9px}
  .research-detail p,.research-detail li{line-height:1.72!important}
 }
+
+
+/* Study 03 & 04 — animated biomedical card illustrations */
+.ref-art-parkinson,.ref-art-healthbot{isolation:isolate;min-height:108px}
+.ref-art-parkinson{background:radial-gradient(ellipse at 52% 55%,rgba(184,246,107,.12),transparent 58%),linear-gradient(110deg,rgba(101,217,210,.035),transparent 70%)}
+.pd-human{position:absolute;z-index:2;left:50%;top:0;width:190px;height:108px;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 0 12px rgba(184,246,107,.12))}
+.pd-body{transform-origin:110px 65px;animation:pdBodyBreath 4s ease-in-out infinite}
+.pd-tremor{transform-origin:177px 90px;animation:pdHandTremor .42s steps(2,end) infinite}
+.pd-signal{position:absolute;z-index:1;width:78px;height:78px;border:1px solid rgba(184,246,107,.35);border-radius:50%;top:12px;left:calc(50% - 39px);animation:pdSignal 4s ease-out infinite}
+.pd-signal-b{animation-delay:2s}
+.pd-brain-pulse{position:absolute;top:12px;left:calc(50% + 42px);display:flex;align-items:center;gap:3px;height:22px}
+.pd-brain-pulse i{display:block;width:3px;height:8px;border-radius:3px;background:#b8f66b;box-shadow:0 0 8px rgba(184,246,107,.6);animation:pdPulse .8s ease-in-out infinite}
+.pd-brain-pulse i:nth-child(2){height:17px;animation-delay:.18s}.pd-brain-pulse i:nth-child(3){height:11px;animation-delay:.36s}
+.ref-art-parkinson>span,.ref-art-healthbot>span{position:absolute;z-index:4;left:10px;bottom:7px;color:#92aaa2;font:700 8px/1.3 ui-monospace,monospace;letter-spacing:.12em}
+.ref-art-healthbot{background:radial-gradient(ellipse at 52% 48%,rgba(101,217,210,.15),transparent 60%),linear-gradient(110deg,rgba(230,183,126,.025),transparent 70%)}
+.hb-grid{position:absolute;inset:8px 12%;opacity:.3;background-image:linear-gradient(rgba(101,217,210,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(101,217,210,.12) 1px,transparent 1px);background-size:24px 24px}
+.hb-robot{position:absolute;z-index:2;left:50%;top:0;width:190px;height:108px;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 0 12px rgba(101,217,210,.12))}
+.hb-arm{transform-box:fill-box;transform-origin:100% 20%;animation:hbArmMove 2.8s ease-in-out infinite}
+.hb-eye{animation:hbEyeBlink 4.5s steps(1,end) infinite}
+.hb-monitor{position:absolute;z-index:1;right:12%;top:28px;width:68px;height:34px;border:1px solid rgba(101,217,210,.35);border-radius:5px;background:rgba(7,23,29,.65);display:flex;align-items:center;justify-content:center;gap:3px;overflow:hidden}
+.hb-monitor:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(101,217,210,.15),transparent);animation:hbScan 2.8s linear infinite}
+.hb-monitor i{display:block;width:2px;height:7px;background:#75d9d0;animation:hbBeat 1.15s ease-in-out infinite}
+.hb-monitor i:nth-child(2){height:20px;animation-delay:.18s}.hb-monitor i:nth-child(3){height:11px;animation-delay:.36s}
+.hb-sensor{position:absolute;z-index:3;left:calc(50% - 47px);top:68px;width:9px;height:9px;border-radius:50%;background:#b8f66b;box-shadow:0 0 0 0 rgba(184,246,107,.5);animation:hbSensor 1.8s ease-out infinite}
+@keyframes pdBodyBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
+@keyframes pdHandTremor{0%,100%{transform:translate(0,0)}25%{transform:translate(1.8px,-1px)}50%{transform:translate(-1.4px,1px)}75%{transform:translate(1px,1.2px)}}
+@keyframes pdSignal{0%{transform:scale(.65);opacity:.65}100%{transform:scale(1.65);opacity:0}}
+@keyframes pdPulse{0%,100%{transform:scaleY(.55);opacity:.55}50%{transform:scaleY(1.2);opacity:1}}
+@keyframes hbArmMove{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+@keyframes hbEyeBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+@keyframes hbBeat{0%,100%{transform:scaleY(.6);opacity:.55}35%{transform:scaleY(1.8);opacity:1}55%{transform:scaleY(.8)}}
+@keyframes hbScan{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+@keyframes hbSensor{0%{box-shadow:0 0 0 0 rgba(184,246,107,.42)}100%{box-shadow:0 0 0 13px rgba(184,246,107,0)}}
+@media(max-width:640px){.pd-human,.hb-robot{width:170px}.hb-monitor{right:7%;transform:scale(.82);transform-origin:right center}.pd-brain-pulse{left:calc(50% + 35px)}}
+@media(prefers-reduced-motion:reduce){.pd-body,.pd-tremor,.pd-signal,.pd-brain-pulse i,.hb-arm,.hb-eye,.hb-monitor i,.hb-monitor:after,.hb-sensor{animation:none!important}}
