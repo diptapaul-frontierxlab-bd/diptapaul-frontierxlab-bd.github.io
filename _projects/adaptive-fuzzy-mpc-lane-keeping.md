@@ -17,54 +17,49 @@ author_profile: false
 
   <div class="rd-tags"><span>Adaptive control</span><span>Fuzzy inference</span><span>Model predictive control</span><span>Dynamic bicycle model</span><span>MATLAB / Simulink</span></div>
 
-  ## 1. Research objective
+  <section class="rd-project-overview">
+    <div class="rd-section-heading"><span>01 / RESEARCH OBJECTIVE</span><h2>Adaptive lane keeping under changing conditions</h2></div>
+    <p>The objective is to investigate an adaptive lane-keeping controller that responds to both desired reference-path activity and changes in estimated road friction. Rather than using fixed weights, the architecture adapts the MPC tracking penalty and steering-rate penalty across simulated driving conditions.</p>
 
-  The objective is to investigate an adaptive lane-keeping controller that responds to both the activity of the desired reference path and changes in estimated road friction. The architecture adjusts the MPC tracking penalty and steering-rate penalty rather than relying on one fixed set of weights for every simulated driving condition.
+    <div class="rd-section-heading"><span>02 / CONTROL METHODOLOGY</span><h2>How the adaptive controller works</h2></div>
+    <div class="rd-overview-grid">
+      <article><span class="rd-step">01</span><h3>Reference activity</h3><p>Reference lateral-path and heading rates are combined as r_act = |ẏ_ref| + |ψ̇_ref|, then normalized as A_ref = r_act / (r_act + A_th), producing an activity value between 0 and 1.</p></article>
+      <article><span class="rd-step">02</span><h3>Adaptive tracking weights</h3><p>The reference activity scales Q(k), whose diagonal terms penalize lateral error, heading error and yaw-rate error. This changes tracking priorities with reference-path activity.</p></article>
+      <article><span class="rd-step">03</span><h3>Fuzzy steering-rate adaptation</h3><p>Estimated road friction μ̂ and lateral tracking error e_y enter a Mamdani fuzzy inference system. Its output is the adaptive steering-rate weight W_s, within the design range shown in the architecture diagram.</p></article>
+      <article><span class="rd-step">04</span><h3>Friction-dependent vehicle model</h3><p>Front and rear cornering stiffness are adjusted as C_f = μ̂ C_f0 and C_r = μ̂ C_r0. The state vector x = [e_y, v_y, e_ψ, r]ᵀ represents lateral tracking error, lateral velocity, heading error and yaw rate.</p></article>
+      <article><span class="rd-step">05</span><h3>Constrained MPC and feedback</h3><p>The optimizer minimizes weighted tracking error and steering-rate effort under steering-angle and steering-rate constraints. The actuator applies the optimal steering command, while measured vehicle states close the feedback loop.</p></article>
+    </div>
 
-  ## 2. Methodology represented in the diagram
+    <div class="rd-callout"><strong>Architecture summary</strong><p>Reference-path activity adapts tracking priorities; estimated friction and lateral error adapt the steering-rate penalty; a friction-dependent bicycle model predicts vehicle motion; and constrained MPC computes steering input in a closed feedback loop.</p></div>
 
-  1. **Reference activity calculation:** the desired lateral path and heading rates are combined as r_act = |ẏ_ref| + |ψ̇_ref|. The activity measure is normalized as A_ref = r_act / (r_act + A_th), with A_ref between 0 and 1.
-  2. **Reference-activity-aware Q adaptation:** the activity measure scales the MPC tracking-weight matrix Q(k), whose diagonal terms represent lateral error, heading error and yaw-rate penalties.
-  3. **Fuzzy steering-rate weight adaptation:** estimated friction μ̂ and lateral tracking error e_y are supplied to a Mamdani fuzzy inference system. Its output is the adaptive steering-rate weight W_s, within the design range shown in the diagram.
-  4. **Friction-dependent dynamic bicycle model:** front and rear cornering stiffness are adjusted as C_f = μ̂ C_f0 and C_r = μ̂ C_r0. The state vector is x = [e_y, v_y, e_ψ, r]ᵀ, representing lateral tracking error, lateral velocity, heading error and yaw rate.
-  5. **Constrained MPC optimization and feedback:** the optimizer minimizes weighted tracking error and steering-rate effort, subject to steering-angle and steering-rate constraints. The optimal steering command is applied through the actuator, and vehicle measurements are fed back into the model and controller.
+    <div class="rd-section-heading"><span>03 / SIMULATION RESULTS</span><h2>Reported tracking performance</h2></div>
+    <div class="rd-metric-grid">
+      <div class="rd-metric"><strong>0.1459</strong><span>Dry road RMSE</span></div>
+      <div class="rd-metric"><strong>0.1661</strong><span>Wet road RMSE</span></div>
+      <div class="rd-metric"><strong>0.1728</strong><span>Slippery road RMSE</span></div>
+    </div>
+    <h3>Controller comparison</h3>
+    <div class="rd-metric-grid">
+      <div class="rd-metric"><strong>0.2150</strong><span>PID RMSE</span></div>
+      <div class="rd-metric"><strong>0.1680</strong><span>Conventional MPC RMSE</span></div>
+      <div class="rd-metric"><strong>0.1460</strong><span>AFMPC RMSE</span></div>
+    </div>
+    <p class="rd-caption">Lower RMSE indicates lower tracking error in the reported comparison. The RMSE unit and exact aggregation protocol are not specified in the current project record.</p>
+    <p>The reported comparison shows a lower RMSE for AFMPC than for the PID and conventional MPC baselines. Within the AFMPC road-condition results, RMSE increases from dry to wet and slippery conditions. These findings are limited to the reported simulation evaluation.</p>
 
-  <div class="rd-callout"><strong>Architecture summary</strong><p>Reference-path activity adapts the tracking priorities; road friction and lateral error adapt the steering-rate penalty; the friction-dependent bicycle model predicts vehicle motion; constrained MPC computes the steering input; and measured vehicle states close the loop.</p></div>
+    <div class="rd-section-heading"><span>04 / INTERPRETATION</span><h2>What the results establish—and what remains open</h2></div>
+    <p>The architecture provides a structured way to adapt tracking and steering-rate penalties to reference-path activity and estimated friction. The available project record does not yet specify the numerical vehicle parameter set, sampling interval, MPC prediction and control horizons, fuzzy membership functions, rule base, solver configuration or repeated-run variability. The reported simulation metrics alone do not establish real-vehicle safety, robustness or generalization.</p>
 
-  ## 3. Reported simulation results
-
-  ### AFMPC across road conditions
-
-  | Road condition | Reported RMSE |
-  |---|---:|
-  | Dry | 0.1459 |
-  | Wet | 0.1661 |
-  | Slippery | 0.1728 |
-
-  ### Controller comparison
-
-  | Controller | Reported RMSE |
-  |---|---:|
-  | PID | 0.2150 |
-  | Conventional MPC | 0.1680 |
-  | AFMPC | 0.1460 |
-
-  <p class="rd-caption">Lower RMSE indicates lower tracking error in the reported comparison. The RMSE unit and exact aggregation protocol are not specified in the current project record.</p>
-
-  The reported comparison shows a lower RMSE for AFMPC than for the PID and conventional MPC baselines. Within the AFMPC road-condition results, RMSE increases from dry to wet and slippery conditions. These results are limited to the reported simulation evaluation.
-
-  ## 4. Interpretation and limitations
-
-  The architecture provides a structured way to adapt tracking and steering-rate penalties to reference-path activity and estimated friction. The available record does not yet specify the numerical vehicle parameter set, sampling interval, MPC prediction and control horizons, fuzzy membership functions, rule base, solver configuration or repeated-run variability. The reported simulation metrics alone do not establish real-vehicle safety, robustness or generalization.
-
-  ## 5. Next research steps
-
-  - Document the vehicle parameters, sampling time, MPC horizons and constraint values.
-  - Publish the fuzzy membership functions, rule base and adaptation parameters.
-  - Define the RMSE unit, error signal and evaluation interval.
-  - Add matched-condition plots and repeated-run sensitivity analysis, if available.
-  - Evaluate sensor noise, actuator delay and friction-estimation error.
-  - Consider hardware-in-the-loop validation before any real-world deployment claims.
+    <div class="rd-section-heading"><span>05 / NEXT STEPS</span><h2>Further validation and reporting</h2></div>
+    <ul>
+      <li>Document vehicle parameters, sampling time, MPC horizons and constraint values.</li>
+      <li>Publish fuzzy membership functions, the rule base and adaptation parameters.</li>
+      <li>Define the RMSE unit, error signal and evaluation interval.</li>
+      <li>Add matched-condition plots and repeated-run sensitivity analysis, if available.</li>
+      <li>Evaluate sensor noise, actuator delay and friction-estimation error.</li>
+      <li>Consider hardware-in-the-loop validation before making real-world deployment claims.</li>
+    </ul>
+  </section>
 
   <p class="rd-back"><a href="{{ '/research/' | relative_url }}">← Back to research overview</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this research ↗</a></p>
 </div>
