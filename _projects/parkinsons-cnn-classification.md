@@ -5,7 +5,7 @@ permalink: /research/parkinsons-cnn-classification/
 author_profile: false
 ---
 
-<div class="research-detail">
+<div class="research-detail" markdown="1">
   <div class="rd-update-strip"><span><i></i><strong>RESEARCH DOSSIER</strong> · CONTINUOUSLY UPDATED</span><span>VERIFIED DETAILS ONLY</span></div>
 
   <p class="rd-kicker">RESEARCH CASE STUDY · BIOMEDICAL AI · IMAGE CLASSIFICATION</p>
