@@ -80,5 +80,9 @@ author_profile: false
 
   The recorded implementation was trained on CPU. The exact code, dataset citation, model architecture and split files have not yet been linked to this page.
 
-  <p class="rd-back"><a href="{{ '/projects/' | relative_url }}">← Back to project archive</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this project ↗</a></p>
+  <nav class="rd-study-nav" aria-label="Previous and next research studies">
+    <a class="rd-study-prev" href="{{ '/research/cognitive-digital-twin-urban-mobility/' | relative_url }}"><span>← PREVIOUS STUDY</span><strong>Cognitive Digital Twin · Urban Mobility</strong></a>
+    <a class="rd-study-next" href="{{ '/research/intelligent-robotic-patient-monitoring/' | relative_url }}"><span>NEXT STUDY →</span><strong>Intelligent Robotic Patient Monitoring</strong></a>
+  </nav>
+  <p class="rd-back"><a href="{{ '/research/' | relative_url }}">← Research overview</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this research ↗</a></p>
 </div>
