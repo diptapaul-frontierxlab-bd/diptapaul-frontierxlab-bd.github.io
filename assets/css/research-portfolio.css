@@ -5715,3 +5715,95 @@ body:has(.research-detail) .rd-back{margin-top:24px!important;padding-top:14px!i
 @media(prefers-reduced-motion:reduce){
  .rd-study-nav a,.rd-study-nav a:before,.rd-study-nav a:after,.rd-back a{transition:none!important}
 }
+
+
+/* Final research detail polish: suppress theme pager and strengthen study navigation */
+body:has(.research-detail) .pagination,
+body:has(.research-detail) nav.pagination,
+body:has(.research-detail) .pagination--pager{display:none!important}
+body:has(.research-detail) .rd-study-nav{
+  position:relative!important;isolation:isolate!important;
+  margin:24px 0 16px!important;padding:2px!important;
+  border-radius:13px!important;
+}
+body:has(.research-detail) .rd-study-nav:before{
+  content:"";position:absolute;z-index:-1;inset:-2px;border-radius:15px;
+  background:conic-gradient(from 0deg,rgba(101,217,210,.05),rgba(184,246,107,.42),rgba(101,217,210,.45),rgba(184,246,107,.05));
+  filter:blur(9px);opacity:.55;animation:rdNavAura 9s linear infinite;
+}
+body:has(.research-detail) .rd-study-nav a{
+  min-height:92px!important;border-radius:10px!important;
+  background:linear-gradient(125deg,rgba(12,32,40,.98),rgba(7,18,27,.99) 55%,rgba(13,35,39,.98))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.045),0 12px 30px rgba(0,0,0,.18)!important;
+  animation:rdNavFloat 6s ease-in-out infinite;
+}
+body:has(.research-detail) .rd-study-nav a:nth-child(2){animation-delay:-3s}
+body:has(.research-detail) .rd-study-nav a:before{
+  opacity:.55!important;
+  background:radial-gradient(260px circle at var(--nav-x,50%) var(--nav-y,50%),rgba(101,217,210,.16),transparent 72%)!important;
+  animation:rdNavGlow 5s ease-in-out infinite alternate;
+}
+body:has(.research-detail) .rd-study-nav a:after{
+  left:-70%!important;width:42%!important;
+  animation:rdNavSweep 7s ease-in-out infinite!important;
+}
+body:has(.research-detail) .rd-study-nav a:nth-child(2):after{animation-delay:-3.5s!important}
+body:has(.research-detail) .rd-study-nav a:hover{
+  transform:translateY(-5px) scale(1.008)!important;
+  border-color:rgba(184,246,107,.72)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 18px 38px rgba(0,0,0,.28),0 0 28px rgba(101,217,210,.12)!important;
+}
+body:has(.research-detail) .rd-study-nav a strong{font-size:clamp(13px,1.35vw,16px)!important}
+body:has(.research-detail) .rd-back{margin-top:12px!important;padding:12px 2px 0!important}
+body:has(.research-detail) .rd-content-section{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:16px 0!important;padding:clamp(16px,2.1vw,25px)!important;
+  border:1px solid rgba(101,217,210,.17)!important;border-radius:11px!important;
+  background:linear-gradient(145deg,rgba(14,31,40,.76),rgba(7,18,26,.84))!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.025)!important;
+  animation:rdSectionEnter .65s ease both;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease!important;
+}
+body:has(.research-detail) .rd-content-section:hover{
+  transform:translateY(-2px);border-color:rgba(101,217,210,.36)!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.2),0 0 20px rgba(101,217,210,.05)!important;
+}
+body:has(.research-detail) .rd-section-index{
+  display:block;margin:0 0 8px!important;color:#b8f66b!important;
+  font:800 9px/1.4 ui-monospace,monospace!important;letter-spacing:.16em!important;
+}
+body:has(.research-detail) .rd-content-section h2{
+  margin:0 0 12px!important;padding:0 0 10px!important;
+  border-bottom:1px solid rgba(101,217,210,.16)!important;
+  font-size:clamp(18px,2vw,24px)!important;line-height:1.25!important;
+}
+body:has(.research-detail) .rd-content-section p{line-height:1.75!important;margin:9px 0!important}
+body:has(.research-detail) .rd-data-table-wrap{width:100%;overflow-x:auto;margin:12px 0!important;border:1px solid rgba(101,217,210,.18);border-radius:8px}
+body:has(.research-detail) .rd-data-table{width:100%;border-collapse:collapse;margin:0!important;background:rgba(4,15,22,.42)}
+body:has(.research-detail) .rd-data-table th,
+body:has(.research-detail) .rd-data-table td{padding:10px 13px!important;border-bottom:1px solid rgba(130,170,180,.13)!important;text-align:left}
+body:has(.research-detail) .rd-data-table thead th{color:#65d9d2!important;font:800 9px ui-monospace,monospace!important;letter-spacing:.12em;text-transform:uppercase;background:rgba(101,217,210,.055)}
+body:has(.research-detail) .rd-data-table tbody tr:last-child td,
+body:has(.research-detail) .rd-data-table tbody tr:last-child th{border-bottom:0!important}
+body:has(.research-detail) .rd-data-table tbody tr:hover{background:rgba(184,246,107,.045)}
+body:has(.research-detail) .rd-action-list{margin:8px 0!important;padding:0!important;list-style:none!important}
+body:has(.research-detail) .rd-action-list li{position:relative;padding:8px 10px 8px 27px!important;border-bottom:1px solid rgba(130,170,180,.1)}
+body:has(.research-detail) .rd-action-list li:before{content:"";position:absolute;left:8px;top:17px;width:7px;height:7px;border-radius:50%;background:#b8f66b;box-shadow:0 0 10px rgba(184,246,107,.4)}
+@keyframes rdNavAura{to{transform:rotate(360deg)}}
+@keyframes rdNavFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes rdNavGlow{0%{opacity:.25}100%{opacity:.8}}
+@keyframes rdNavSweep{0%,20%{left:-70%;opacity:0}32%{opacity:1}65%{left:140%;opacity:.75}82%,100%{left:140%;opacity:0}}
+@keyframes rdSectionEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){
+ body:has(.research-detail) .rd-study-nav{gap:8px!important;margin:18px 0 12px!important}
+ body:has(.research-detail) .rd-study-nav a{min-height:84px!important;padding:11px!important}
+ body:has(.research-detail) .rd-content-section{margin:11px 0!important;padding:14px!important}
+ body:has(.research-detail) .rd-data-table th,body:has(.research-detail) .rd-data-table td{padding:8px 9px!important;font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(.research-detail) .rd-study-nav:before,
+ body:has(.research-detail) .rd-study-nav a,
+ body:has(.research-detail) .rd-study-nav a:before,
+ body:has(.research-detail) .rd-study-nav a:after,
+ body:has(.research-detail) .rd-content-section{animation:none!important;transition:none!important}
+}
