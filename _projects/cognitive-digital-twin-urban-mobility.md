@@ -18,6 +18,18 @@ author_profile: false
 
   <div class="rd-tags"><span>XGBoost</span><span>SHAP</span><span>Reinforcement learning</span><span>Digital twin</span><span>Traffic analytics</span></div>
 
+  <section class="rd-abstract" aria-labelledby="rd-abstract-title">
+    <div class="rd-abstract-top"><span>STUDY 02 · ABSTRACT</span><span>URBAN MOBILITY INTELLIGENCE</span></div>
+    <h2 id="rd-abstract-title">Abstract</h2>
+    <p>Rapid urbanization and increasing vehicular density have exposed limitations in conventional traffic management, including limited interpretability, static optimization, inadequate emergency-aware coordination and insufficient real-time adaptability. This study presents a Cognitive Digital Twin Framework for interpretable urban mobility intelligence and adaptive traffic orchestration. The framework brings together XGBoost-based congestion prediction, reinforcement-learning-driven signal optimization, SHAP-based explainable AI, multi-agent traffic coordination, emergency-corridor intelligence and real-time dashboard visualization within a unified transportation platform. Model development and evaluation used an urban traffic dataset comprising 48,120 samples and six transportation-related features. The reported results include an R² score of 0.98, MAE of 1.15, RMSE of 1.59 and approximately 96% optimization efficiency. The study’s central contribution is the integration of explainable AI, reinforcement learning, cognitive digital-twin visualization and intelligent traffic coordination in a unified framework for adaptive urban transportation management.</p>
+    <div class="rd-abstract-metrics" aria-label="Reported study results">
+      <div><span>R²</span><strong>0.98</strong></div>
+      <div><span>MAE</span><strong>1.15</strong></div>
+      <div><span>RMSE</span><strong>1.59</strong></div>
+      <div><span>OPTIMIZATION</span><strong>~96%</strong></div>
+    </div>
+  </section>
+
   ## 1. Research objective
 
   The project, titled **“Cognitive Digital Twin Framework for Interpretable Urban Mobility Intelligence,”** explores how predictive modeling and interpretable AI can support intelligent urban transportation analysis. The framework combines a traffic-prediction component with model explanation and an adaptive signal-control component.
