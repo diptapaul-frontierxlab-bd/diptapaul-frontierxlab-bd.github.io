@@ -6377,3 +6377,88 @@ body:has(.dp-contact-page) .dp-contact-honeypot{
     animation:none!important;
   }
 }
+
+
+/* SITE-WIDE DARK MODE — keep every route readable regardless of the
+   visitor's OS/browser light-mode preference. This affects this website only. */
+:root{
+  color-scheme:dark!important;
+  --global-bg-color:#070d14;
+  --global-code-background-color:#0b1721;
+  --global-text-color:#edf3f4;
+  --global-link-color:#75d7ae;
+  --global-link-color-hover:#b8f66b;
+}
+html,body{
+  background:#070d14!important;
+  color:#edf3f4!important;
+  color-scheme:dark!important;
+}
+body{
+  background-image:radial-gradient(ellipse at 50% 0%,rgba(35,79,69,.13),transparent 58%)!important;
+}
+#main,.page,.page__inner-wrap,.page__content,.archive,.archive__item,
+.archive__item-body,.archive__item-excerpt,.list__item,.entries-list,
+.page__footer,.page__footer-follow,.page__footer-copyright,
+.sidebar,.author__content,.author__urls-wrapper,.author__urls,
+.breadcrumbs,.pagination,.search-content,.search-content__inner-wrap,
+.toc,.notice,.notice--primary,.notice--info,.notice--success,
+.masthead,.masthead__inner-wrap,.greedy-nav,.hidden-links{
+  background-color:#070d14!important;
+  color:#edf3f4!important;
+}
+.page__content,.archive,.archive__item,.archive__item p,
+.page__content p,.page__content li,.page__content dd,
+.page__content dt,.page__content blockquote,
+.page__content figcaption,.page__content small,
+.author__bio,.author__content,.author__urls a,
+.breadcrumbs,.pagination,.page__footer{
+  color:#c4d0d5!important;
+}
+h1,h2,h3,h4,h5,h6,
+.page__title,.archive__item-title,.page__content strong,
+.page__content b,.page__content th{
+  color:#edf3f4!important;
+}
+a,.page__content a,.archive__item a,.author__urls a{
+  color:#75d7ae!important;
+}
+a:hover,.page__content a:hover,.archive__item a:hover{
+  color:#b8f66b!important;
+}
+hr,.page__content hr,.archive__item{
+  border-color:rgba(139,171,190,.22)!important;
+}
+table,thead,tbody,tr,th,td,
+.page__content table{
+  background-color:#0b1721!important;
+  color:#dce7e9!important;
+  border-color:rgba(139,171,190,.22)!important;
+}
+pre,code,kbd,samp,.highlight{
+  background:#0b1721!important;
+  color:#dce7e9!important;
+  border-color:rgba(139,171,190,.22)!important;
+}
+input,select,textarea,button,
+.search__input,.form-control{
+  color:#edf3f4!important;
+  color-scheme:dark!important;
+}
+input,select,textarea,.search__input,.form-control{
+  background:#0b1721!important;
+  border-color:rgba(139,171,190,.30)!important;
+}
+input::placeholder,textarea::placeholder{
+  color:#93a5b4!important;opacity:1!important;
+}
+#theme-toggle,.theme-toggle{
+  display:none!important;
+}
+@media(prefers-color-scheme:light){
+  html,body,#main,.page,.page__inner-wrap,.page__content,.archive,
+  .archive__item,.page__footer,.sidebar{
+    background-color:#070d14!important;
+    color:#edf3f4!important;
+  }
+}
