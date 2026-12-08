@@ -4446,3 +4446,19 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
  .rd-overview-results>div{padding:10px}
 }
 @media(prefers-reduced-motion:reduce){.rd-overview-grid article{transition:none!important}}
+
+
+/* AFMPC case-study layout */
+.rd-section-heading{margin:30px 0 13px;padding-bottom:10px;border-bottom:1px solid rgba(130,180,170,.18)}
+.rd-section-heading>span{display:block;margin-bottom:7px;color:#9de7ce;font:800 9px/1.5 ui-monospace,monospace;letter-spacing:.12em}
+.rd-section-heading h2{margin:0!important;color:#e7f2ed!important;font-size:clamp(19px,2.2vw,25px)!important;line-height:1.25!important;letter-spacing:-.025em}
+.rd-project-overview>p{color:#adbfba;font-size:13px;line-height:1.8}
+.rd-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rd-overview-grid .rd-step{display:inline-block;color:#9de7ce;font:800 9px/1.5 ui-monospace,monospace;letter-spacing:.1em}
+.rd-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0 20px}
+.rd-metric{display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px;border:1px solid rgba(111,170,164,.2);border-radius:9px;background:linear-gradient(145deg,rgba(19,39,38,.8),rgba(10,23,29,.92))}
+.rd-metric strong{color:#b8f66b;font-size:clamp(21px,3vw,29px);line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rd-metric span{color:#a8bbb6;font-size:10px;line-height:1.5}
+.rd-project-overview h3{color:#e7f2ed;font-size:15px}
+.rd-project-overview ul{padding-left:19px;color:#adbfba;font-size:12px;line-height:1.9}
+@media(max-width:700px){.rd-overview-grid,.rd-metric-grid{grid-template-columns:1fr}.rd-section-heading{margin-top:24px}.rd-metric{padding:13px}}
