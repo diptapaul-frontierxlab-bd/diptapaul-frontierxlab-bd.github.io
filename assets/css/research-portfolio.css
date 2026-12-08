@@ -6086,3 +6086,21 @@ body:has(.pub-page) .pub-search:focus-within{border-color:rgba(101,217,210,.65);
   .dp-site.ref-site .ref-hero>.dp-hero-motion:before{background-size:34px 34px;opacity:.48}
   .dp-site.ref-site .dp-hero-particle{width:4px!important;height:4px!important}
 }
+
+
+/* GLOBAL TOP GAP FIX — the theme reserves 70px for its old fixed masthead.
+   The portfolio now uses an in-flow/sticky navbar, so remove that obsolete
+   body padding on every page, not only the homepage. */
+html,body{
+  margin-top:0!important;
+  padding-top:0!important;
+}
+body:not(:has(.dp-site)){
+  margin-top:0!important;
+  padding-top:0!important;
+}
+body:not(:has(.dp-site)) .masthead{
+  top:0!important;
+  margin-top:0!important;
+  transform:none!important;
+}
