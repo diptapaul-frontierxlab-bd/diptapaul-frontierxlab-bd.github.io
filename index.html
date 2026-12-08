@@ -734,6 +734,89 @@ author_profile: false
     }
 
   </style>
+
+  <style id="dp-publication-motion-override">
+    /* Force publication visuals to animate on desktop and touch devices.
+       This final override also wins over older reduced-motion declarations. */
+    #selected-publications .dp-pub-orbit{
+      animation:dpDesktopOrbit 18s linear infinite!important;
+      animation-play-state:running!important;
+      transform-origin:50% 50%!important;
+      will-change:transform;
+    }
+    #selected-publications .dp-pub-orbit:nth-child(2){animation-duration:24s!important;animation-direction:reverse!important}
+    #selected-publications .dp-pub-orbit:nth-child(3){animation-duration:30s!important}
+    #selected-publications .dp-pub-core,
+    #selected-publications .dp-energy-core{
+      animation:dpDesktopFloat 3.6s ease-in-out infinite!important;
+      animation-play-state:running!important;
+      will-change:transform;
+    }
+    #selected-publications .dp-pub-node,
+    #selected-publications .dp-energy-node{
+      animation:dpDesktopNode 3s ease-in-out infinite!important;
+      animation-play-state:running!important;
+      will-change:transform;
+    }
+    #selected-publications .dp-pub-node:nth-of-type(even),
+    #selected-publications .dp-energy-node:nth-of-type(even){animation-delay:-1.4s!important}
+    #selected-publications .dp-pub-sweep{
+      animation:dpDesktopOrbit 6s linear infinite!important;
+      animation-play-state:running!important;
+      will-change:transform;
+    }
+    #selected-publications .dp-energy-orbit{
+      animation:dpDesktopOrbit 19s linear infinite!important;
+      animation-play-state:running!important;
+      will-change:transform;
+    }
+    #selected-publications .dp-energy-orbit-b{animation-duration:26s!important;animation-direction:reverse!important}
+    #selected-publications .dp-pub-card-animated:before{
+      animation:dpDesktopShimmer 7s linear infinite!important;
+      animation-play-state:running!important;
+      will-change:background-position;
+    }
+    #selected-publications .dp-pub-card-animated:after{
+      animation:dpDesktopGlow 4.8s ease-in-out infinite!important;
+      animation-play-state:running!important;
+    }
+    #selected-publications .dp-pub-live-dot,
+    #selected-publications .dp-selected-pub-index i{
+      animation:dpDesktopPulse 1.6s ease-in-out infinite!important;
+      animation-play-state:running!important;
+    }
+    @keyframes dpDesktopOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @keyframes dpDesktopFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
+    @keyframes dpDesktopNode{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+    @keyframes dpDesktopShimmer{0%{background-position:220% 0}100%{background-position:-220% 0}}
+    @keyframes dpDesktopGlow{0%,100%{opacity:.12}50%{opacity:.5}}
+    @keyframes dpDesktopPulse{0%,100%{opacity:.45;box-shadow:0 0 3px #b8f66b}50%{opacity:1;box-shadow:0 0 14px #b8f66b}}
+    @media(min-width:701px){
+      #selected-publications .dp-selected-pub-visual{overflow:hidden!important}
+      #selected-publications .dp-pub-orbit{display:block!important}
+    }
+    @media(max-width:700px){
+      #selected-publications .dp-pub-orbit{display:block!important}
+      #selected-publications .dp-pub-core{animation-duration:3.8s!important}
+    }
+    @media(prefers-reduced-motion:reduce){
+      #selected-publications .dp-pub-orbit,
+      #selected-publications .dp-pub-core,
+      #selected-publications .dp-energy-core,
+      #selected-publications .dp-pub-node,
+      #selected-publications .dp-energy-node,
+      #selected-publications .dp-pub-sweep,
+      #selected-publications .dp-energy-orbit,
+      #selected-publications .dp-pub-card-animated:before,
+      #selected-publications .dp-pub-card-animated:after,
+      #selected-publications .dp-pub-live-dot,
+      #selected-publications .dp-selected-pub-index i{
+        animation-play-state:running!important;
+        animation-iteration-count:infinite!important;
+      }
+    }
+  </style>
+
   <script>(function(){var cards=document.querySelectorAll('.dp-pub-card-animated');if(!cards.length)return;cards.forEach(function(card){if(card.dataset.pubMotionReady)return;card.dataset.pubMotionReady='1';card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect();card.style.setProperty('--pub-x',(e.clientX-r.left)+'px');card.style.setProperty('--pub-y',(e.clientY-r.top)+'px');},{passive:true});});})();</script>
   <style>
     .dp-pub-filter-note{display:flex;align-items:center;gap:9px;margin:8px 0 18px;color:#9db5b8;font:700 9px/1.4 var(--mono,monospace);letter-spacing:.16em}
