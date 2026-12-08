@@ -6,35 +6,32 @@ author_profile: false
 ---
 
 <div class="research-detail">
-  <div class="rd-update-strip"><span><i></i><strong>ONGOING RESEARCH DOSSIER</strong> · ধাপে ধাপে আপডেট হচ্ছে</span><span>VERIFIED DETAILS ONLY</span></div>
-
-  <p class="rd-kicker">RESEARCH CASE STUDY · AUTONOMOUS SYSTEMS · MATLAB / SIMULINK</p>
-  <p class="rd-lead">A simulation study of adaptive fuzzy model predictive control (AFMPC) for autonomous lane keeping, with evaluation across changing road-friction conditions and comparison against conventional PID and MPC controllers.</p>
+  <div class="rd-update-strip"><span><i></i><strong>ONGOING RESEARCH DOSSIER</strong> · Architecture and reported simulation results</span><span>MATLAB / SIMULINK</span></div>
+  <p class="rd-kicker">RESEARCH CASE STUDY · AUTONOMOUS SYSTEMS · ADAPTIVE CONTROL</p>
+  <p class="rd-lead">This study presents an adaptive fuzzy model predictive control (AFMPC) architecture for autonomous lane keeping. The design combines reference-activity-aware tracking weights, fuzzy adaptation of the steering-rate penalty using estimated road friction and lateral tracking error, and a friction-dependent dynamic bicycle model. A constrained MPC optimizer calculates steering commands, while lateral error, lateral velocity, heading error and yaw rate provide feedback.</p>
 
   <figure class="rd-figure">
-    <img src="{{ '/assets/images/research/afmpc-workflow.svg' | relative_url }}" alt="Conceptual AFMPC lane-keeping workflow showing scenario inputs, vehicle simulation, adaptive fuzzy MPC, steering response, feedback and baseline comparison." loading="lazy">
-    <figcaption>Figure 1. Conceptual AFMPC methodology and evaluation workflow. This schematic summarizes the documented project components; it is not a measured simulation output.</figcaption>
+    <img src="{{ '/assets/images/research/afmpc-workflow.svg' | relative_url }}" alt="AFMPC architecture based on the supplied research diagram: reference activity calculation, adaptive Q weight, fuzzy steering-rate weight, friction-dependent bicycle model, constrained MPC optimization, steering actuator and vehicle feedback." loading="lazy">
+    <figcaption>Figure 1. AFMPC control architecture redrawn from the supplied research diagram. It shows the reference-activity pathway, fuzzy friction-aware steering adaptation, predictive vehicle model, constrained optimization and closed-loop feedback.</figcaption>
   </figure>
 
-  <div class="rd-tags"><span>Adaptive control</span><span>Fuzzy logic</span><span>Model predictive control</span><span>Vehicle dynamics</span></div>
+  <div class="rd-tags"><span>Adaptive control</span><span>Fuzzy inference</span><span>Model predictive control</span><span>Dynamic bicycle model</span><span>MATLAB / Simulink</span></div>
 
   ## 1. Research objective
 
-  The project investigates whether an adaptive fuzzy MPC strategy can improve lane-keeping tracking performance relative to conventional PID and MPC controllers. The evaluation considers three road conditions—dry, wet and slippery—to examine how the controller performs as the simulated driving environment changes.
+  The objective is to investigate an adaptive lane-keeping controller that responds to both the activity of the desired reference path and changes in estimated road friction. The architecture adjusts the MPC tracking penalty and steering-rate penalty rather than relying on one fixed set of weights for every simulated driving condition.
 
-  ## 2. Methodology
+  ## 2. Methodology represented in the diagram
 
-  The reported workflow is organized around the following stages:
+  1. **Reference activity calculation:** the desired lateral path and heading rates are combined as r_act = |ẏ_ref| + |ψ̇_ref|. The activity measure is normalized as A_ref = r_act / (r_act + A_th), with A_ref between 0 and 1.
+  2. **Reference-activity-aware Q adaptation:** the activity measure scales the MPC tracking-weight matrix Q(k), whose diagonal terms represent lateral error, heading error and yaw-rate penalties.
+  3. **Fuzzy steering-rate weight adaptation:** estimated friction μ̂ and lateral tracking error e_y are supplied to a Mamdani fuzzy inference system. Its output is the adaptive steering-rate weight W_s, within the design range shown in the diagram.
+  4. **Friction-dependent dynamic bicycle model:** front and rear cornering stiffness are adjusted as C_f = μ̂ C_f0 and C_r = μ̂ C_r0. The state vector is x = [e_y, v_y, e_ψ, r]ᵀ, representing lateral tracking error, lateral velocity, heading error and yaw rate.
+  5. **Constrained MPC optimization and feedback:** the optimizer minimizes weighted tracking error and steering-rate effort, subject to steering-angle and steering-rate constraints. The optimal steering command is applied through the actuator, and vehicle measurements are fed back into the model and controller.
 
-  1. **Vehicle and lane-keeping simulation:** establish the autonomous lane-keeping simulation environment in MATLAB.
-  2. **Baseline controllers:** evaluate PID and conventional MPC as comparison methods.
-  3. **Adaptive fuzzy MPC:** implement the AFMPC controller and evaluate its tracking response.
-  4. **Road-condition evaluation:** assess the AFMPC response under dry, wet and slippery conditions.
-  5. **Quantitative comparison:** compare the reported root mean square error (RMSE) values across controllers and conditions.
+  <div class="rd-callout"><strong>Architecture summary</strong><p>Reference-path activity adapts the tracking priorities; road friction and lateral error adapt the steering-rate penalty; the friction-dependent bicycle model predicts vehicle motion; constrained MPC computes the steering input; and measured vehicle states close the loop.</p></div>
 
-  <div class="rd-callout"><strong>Implementation scope</strong><p>The recorded project environment is MATLAB simulation. The exact vehicle parameter set, prediction/control horizons, fuzzy membership functions, rule base, solver settings and sampling interval have not yet been added to this public case study.</p></div>
-
-  ## 3. Reported results
+  ## 3. Reported simulation results
 
   ### AFMPC across road conditions
 
@@ -52,30 +49,22 @@ author_profile: false
   | Conventional MPC | 0.1680 |
   | AFMPC | 0.1460 |
 
-  <p class="rd-caption">Lower RMSE indicates lower tracking error for the reported evaluation. The RMSE unit and the precise aggregation protocol were not specified in the available project record.</p>
+  <p class="rd-caption">Lower RMSE indicates lower tracking error in the reported comparison. The RMSE unit and exact aggregation protocol are not specified in the current project record.</p>
 
-  The reported controller comparison places AFMPC below the PID and conventional MPC RMSE values. The road-condition results also show an increase in RMSE from dry to wet and slippery conditions, indicating that the more challenging simulated surfaces remain harder tracking cases.
+  The reported comparison shows a lower RMSE for AFMPC than for the PID and conventional MPC baselines. Within the AFMPC road-condition results, RMSE increases from dry to wet and slippery conditions. These results are limited to the reported simulation evaluation.
 
-  ## 4. Interpretation
+  ## 4. Interpretation and limitations
 
-  The recorded results support the use of AFMPC as a promising simulation-level lane-keeping controller in this comparison. They do not, by themselves, establish real-vehicle safety or generalization to all road surfaces, vehicle platforms or operating speeds.
+  The architecture provides a structured way to adapt tracking and steering-rate penalties to reference-path activity and estimated friction. The available record does not yet specify the numerical vehicle parameter set, sampling interval, MPC prediction and control horizons, fuzzy membership functions, rule base, solver configuration or repeated-run variability. The reported simulation metrics alone do not establish real-vehicle safety, robustness or generalization.
 
-  ## 5. Limitations and information to add
+  ## 5. Next research steps
 
+  - Document the vehicle parameters, sampling time, MPC horizons and constraint values.
+  - Publish the fuzzy membership functions, rule base and adaptation parameters.
   - Define the RMSE unit, error signal and evaluation interval.
-  - Report the vehicle model, tire/road assumptions and controller sampling time.
-  - Document the MPC prediction and control horizons and constraints.
-  - Include the fuzzy inputs, membership functions, rule base and adaptation mechanism.
-  - Provide repeated-run or statistical variability analysis, if performed.
-  - Add the simulation figures, MATLAB scripts and a reproducible parameter file.
+  - Add matched-condition plots and repeated-run sensitivity analysis, if available.
+  - Evaluate sensor noise, actuator delay and friction-estimation error.
+  - Consider hardware-in-the-loop validation before any real-world deployment claims.
 
-  ## 6. Future work
-
-  A stronger next evaluation would include matched simulation conditions for all controllers, sensitivity analysis across friction coefficients, steering constraints, actuator delay and sensor noise, followed by hardware-in-the-loop testing before any real-world claims.
-
-  ## 7. Reproducibility
-
-  <p>MATLAB is the recorded simulation environment. Source code, exact model parameters and publication/DOI metadata have not yet been linked to this page.</p>
-
-  <p class="rd-back"><a href="{{ '/projects/' | relative_url }}">← Back to project archive</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this project ↗</a></p>
+  <p class="rd-back"><a href="{{ '/research/' | relative_url }}">← Back to research overview</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this research ↗</a></p>
 </div>
