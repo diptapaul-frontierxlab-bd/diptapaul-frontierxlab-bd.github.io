@@ -532,7 +532,7 @@ author_profile: false
         <div class="dp-selected-pub-content"><div class="dp-selected-pub-meta"><span>2026</span><span>TELKOMNIKA · VOL. 24, NO. 6 · PP. 2048–2059</span></div><h3>Lightweight Explainable CNN for Brain Tumor Detection from MRI with Grad-CAM and Visual Analytics</h3><p><strong>Dipta Paul</strong>, Ekramul Hasan, Md. Al Amin, Md. Tuhin Mia, and Md. Musa Haque.</p><p class="dp-selected-pub-summary">An explainable CNN framework for brain-tumor classification from MRI, combining deep feature learning with Grad-CAM-based visual analytics.</p><div class="dp-selected-pub-bottom"><span>DOI: 10.12928/telkomnika.v24i6.28015</span><a href="https://doi.org/10.12928/telkomnika.v24i6.28015" target="_blank" rel="noopener">View publication <b>↗</b></a></div></div>
       </article>
       <article class="dp-selected-pub-card dp-pub-card-animated">
-        <div class="dp-selected-pub-top"><span class="dp-selected-pub-type">JOURNAL ARTICLE · SMART PREPAID METER</span><span class="dp-selected-pub-index dp-pub-nonscopus"><i></i> NOT SCOPUS-INDEXED</span></div>
+        <div class="dp-selected-pub-top"><span class="dp-selected-pub-type">JOURNAL ARTICLE · SMART PREPAID METER</span></div>
         <div class="dp-selected-pub-visual dp-pub-visual-network" aria-hidden="true"><div class="dp-pub-orbit"></div><div class="dp-pub-orbit"></div><div class="dp-pub-orbit"></div><div class="dp-pub-core">kWh<span>PREPAID</span></div><i class="dp-pub-node n1">PREPAID</i><i class="dp-pub-node n2">METER</i><i class="dp-pub-node n3">DATA</i><i class="dp-pub-node n4">AI</i><div class="dp-pub-sweep"></div></div>
         <div class="dp-selected-pub-content"><div class="dp-selected-pub-meta"><span>2023</span><span>INTERNATIONAL JOURNAL OF SOFT COMPUTING AND ENGINEERING · VOL. 13, ISSUE 1 · PP. 25–30</span></div><h3>Design and Implementation of an Efficient Smart Digital Energy Meter</h3><p><strong>Dipta Paul</strong>, Osim Kumar Pal, Md. Monjurul Islam, Mahathir Mohammad, and Riad Mollik Babu.</p><p class="dp-selected-pub-summary">A smart digital energy-meter design supporting prepaid electricity monitoring and remote utility-side control.</p><div class="dp-selected-pub-bottom"><span>DOI: 10.35940/ijsce.A3600.0313123</span><a href="https://doi.org/10.35940/ijsce.A3600.0313123" target="_blank" rel="noopener">View publication <b>↗</b></a></div></div>
       </article>
@@ -691,6 +691,46 @@ author_profile: false
       .dp-pub-grid-expanded .dp-selected-pub-content p{font-size:12px!important;line-height:1.65!important}
       .dp-pub-grid-expanded .dp-selected-pub-bottom{align-items:flex-start!important;flex-direction:column!important;gap:10px!important}
       .dp-pub-grid-expanded .dp-selected-pub-bottom a{font-size:12px!important}
+    }
+
+  
+    /* Requested zero outer spacing across desktop, tablet and mobile */
+    #selected-publications{margin:0!important;padding:0!important;max-width:none!important;width:100%!important}
+    #selected-publications .ref-section-head{margin:0!important;padding:0!important;gap:0!important;min-height:0!important}
+    #selected-publications .ref-section-head>div{margin:0!important;padding:0!important}
+    #selected-publications .dp-selected-pub-grid{margin:0!important;padding:0!important;gap:0!important;row-gap:0!important;column-gap:0!important;width:100%!important}
+    #selected-publications .dp-selected-pub-card{margin:0!important;border-radius:0!important;width:100%!important;max-width:none!important}
+    #selected-publications .dp-selected-pub-card+.dp-selected-pub-card{border-top:0!important}
+    #selected-publications .dp-selected-pub-top{margin:0!important}
+    #selected-publications .dp-selected-pub-visual{margin:0!important}
+    #selected-publications .dp-selected-pub-content{margin:0!important}
+    #selected-publications .dp-selected-pub-footer{margin:0!important;padding:8px 0!important}
+    /* Always-on motion: GPU-friendly transform animations for touch and desktop */
+    #selected-publications .dp-pub-orbit{animation:dpAlwaysOrbit 18s linear infinite!important;transform-origin:50% 50%!important;will-change:transform!important}
+    #selected-publications .dp-pub-orbit:nth-child(2){animation-duration:24s!important;animation-direction:reverse!important}
+    #selected-publications .dp-pub-orbit:nth-child(3){animation-duration:30s!important}
+    #selected-publications .dp-pub-core,#selected-publications .dp-energy-core{animation:dpAlwaysFloat 3.8s ease-in-out infinite!important;will-change:transform!important}
+    #selected-publications .dp-pub-node,#selected-publications .dp-energy-node{animation:dpAlwaysFloat 3s ease-in-out infinite!important;will-change:transform!important}
+    #selected-publications .dp-pub-node:nth-of-type(even),#selected-publications .dp-energy-node:nth-of-type(even){animation-delay:-1.5s!important}
+    #selected-publications .dp-pub-sweep{animation:dpAlwaysOrbit 6s linear infinite!important;will-change:transform!important}
+    #selected-publications .dp-energy-orbit{animation:dpAlwaysOrbit 20s linear infinite!important;will-change:transform!important}
+    #selected-publications .dp-energy-orbit-b{animation-duration:27s!important;animation-direction:reverse!important}
+    #selected-publications .dp-pub-card-animated:before{animation:dpAlwaysShimmer 7s linear infinite!important;will-change:background-position!important}
+    #selected-publications .dp-pub-card-animated:after{animation:dpAlwaysGlow 5s ease-in-out infinite!important}
+    #selected-publications .dp-pub-live-dot,#selected-publications .dp-selected-pub-index i{animation:dpAlwaysPulse 1.6s ease-in-out infinite!important}
+    @keyframes dpAlwaysOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @keyframes dpAlwaysFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
+    @keyframes dpAlwaysShimmer{0%{background-position:220% 0}100%{background-position:-220% 0}}
+    @keyframes dpAlwaysGlow{0%,100%{opacity:.12}50%{opacity:.48}}
+    @keyframes dpAlwaysPulse{0%,100%{opacity:.5;box-shadow:0 0 3px #b8f66b}50%{opacity:1;box-shadow:0 0 14px #b8f66b}}
+    @media(max-width:700px){
+      #selected-publications{margin:0!important;padding:0!important}
+      #selected-publications .dp-selected-pub-grid{gap:0!important}
+      #selected-publications .dp-selected-pub-card{border-radius:0!important}
+      #selected-publications .dp-selected-pub-visual{height:112px!important;min-height:112px!important}
+    }
+    @media(prefers-reduced-motion:reduce){
+      #selected-publications .dp-pub-orbit,#selected-publications .dp-pub-core,#selected-publications .dp-energy-core,#selected-publications .dp-pub-node,#selected-publications .dp-energy-node,#selected-publications .dp-pub-sweep,#selected-publications .dp-energy-orbit,#selected-publications .dp-pub-card-animated:before,#selected-publications .dp-pub-card-animated:after,#selected-publications .dp-pub-live-dot,#selected-publications .dp-selected-pub-index i{animation-iteration-count:infinite!important;animation-duration:inherit!important}
     }
 
   </style>
