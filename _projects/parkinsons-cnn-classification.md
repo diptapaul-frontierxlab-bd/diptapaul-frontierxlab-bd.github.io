@@ -11,6 +11,12 @@ author_profile: false
   <p class="rd-kicker">RESEARCH CASE STUDY · BIOMEDICAL AI · IMAGE CLASSIFICATION</p>
   <p class="rd-lead">A pilot CNN-based image-classification experiment for distinguishing Normal and Parkinson’s classes, with evaluation using class-sensitive metrics as well as ROC-AUC.</p>
 
+  <section class="rd-visual-summary" aria-label="CNN classification workflow">
+    <div class="rd-visual-copy"><span>THE IDEA · AT A GLANCE</span><h2>Train an image classifier and inspect more than accuracy.</h2><p>The pilot workflow uses labelled images to train a CNN, predicts the two recorded classes, and evaluates its behavior with sensitivity, specificity, F1, MCC and ROC-AUC.</p></div>
+    <div class="rd-flow"><div class="rd-flow-step"><span>01</span><strong>Image dataset</strong><small>Normal and Parkinson’s labels</small></div><div class="rd-flow-step"><span>02</span><strong>CNN training</strong><small>Learn image features</small></div><div class="rd-flow-step"><span>03</span><strong>Classify</strong><small>Predict the image class</small></div><div class="rd-flow-step"><span>04</span><strong>Evaluate</strong><small>Review class-wise metrics</small></div></div>
+    <p class="rd-visual-note">Pilot image-classification workflow · not a clinically validated diagnostic tool</p>
+  </section>
+
   <div class="rd-tags"><span>Convolutional neural network</span><span>Medical AI</span><span>Binary classification</span><span>Model evaluation</span></div>
 
   ## 1. Research objective
