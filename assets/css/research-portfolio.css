@@ -4651,3 +4651,31 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
 @keyframes hbSensor{0%{box-shadow:0 0 0 0 rgba(184,246,107,.42)}100%{box-shadow:0 0 0 13px rgba(184,246,107,0)}}
 @media(max-width:640px){.pd-human,.hb-robot{width:170px}.hb-monitor{right:7%;transform:scale(.82);transform-origin:right center}.pd-brain-pulse{left:calc(50% + 35px)}}
 @media(prefers-reduced-motion:reduce){.pd-body,.pd-tremor,.pd-signal,.pd-brain-pulse i,.hb-arm,.hb-eye,.hb-monitor i,.hb-monitor:after,.hb-sensor{animation:none!important}}
+
+
+/* Continuous, clearly visible motion for the two biomedical study cards.
+   Keep motion active even when the operating system requests reduced motion. */
+.ref-art-parkinson .pd-human{animation:pdHumanFloat 3.2s ease-in-out infinite!important}
+.ref-art-parkinson .pd-body{animation:pdBodyBreath 2.4s ease-in-out infinite!important}
+.ref-art-parkinson .pd-tremor{animation:pdHandTremor .24s steps(2,end) infinite!important}
+.ref-art-parkinson .pd-signal{animation:pdSignal 2.8s ease-out infinite!important}
+.ref-art-parkinson .pd-signal-b{animation-delay:1.4s!important}
+.ref-art-parkinson .pd-brain-pulse i{animation:pdPulse .62s ease-in-out infinite!important}
+.ref-art-healthbot .hb-robot{animation:hbRobotFloat 3.6s ease-in-out infinite!important}
+.ref-art-healthbot .hb-arm{animation:hbArmMove 1.9s ease-in-out infinite!important}
+.ref-art-healthbot .hb-eye{animation:hbEyeBlink 3.8s steps(1,end) infinite!important}
+.ref-art-healthbot .hb-monitor i{animation:hbBeat .82s ease-in-out infinite!important}
+.ref-art-healthbot .hb-monitor:after{animation:hbScan 2.1s linear infinite!important}
+.ref-art-healthbot .hb-sensor{animation:hbSensor 1.35s ease-out infinite!important}
+@keyframes pdHumanFloat{0%,100%{translate:0 1px}50%{translate:0 -5px}}
+@keyframes hbRobotFloat{0%,100%{translate:0 1px}50%{translate:0 -4px}}
+@keyframes pdHandTremor{0%,100%{transform:translate(0,0)}20%{transform:translate(2.8px,-1.8px)}40%{transform:translate(-2.5px,1.8px)}60%{transform:translate(2.2px,1.5px)}80%{transform:translate(-1.8px,-1.4px)}}
+@media(prefers-reduced-motion:reduce){
+ .ref-art-parkinson .pd-human,.ref-art-parkinson .pd-body,.ref-art-parkinson .pd-tremor,
+ .ref-art-parkinson .pd-signal,.ref-art-parkinson .pd-brain-pulse i,
+ .ref-art-healthbot .hb-robot,.ref-art-healthbot .hb-arm,.ref-art-healthbot .hb-eye,
+ .ref-art-healthbot .hb-monitor i,.ref-art-healthbot .hb-monitor:after,.ref-art-healthbot .hb-sensor{
+   animation-play-state:running!important;
+   animation-duration:inherit!important;
+ }
+}
