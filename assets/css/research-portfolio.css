@@ -6017,3 +6017,72 @@ body:has(.pub-page) .pub-search:focus-within{border-color:rgba(101,217,210,.65);
   .ref-site .ref-hero:before{animation-duration:28s!important}
   .ref-site .ref-hero:after{animation-duration:13s!important}
 }
+
+
+/* Dedicated hero motion layer.
+   Independent DOM layer avoids pseudo-element/reduced-motion overrides
+   and restores clearly visible continuous motion on desktop and mobile. */
+.dp-site.ref-site .ref-hero{position:relative!important;isolation:isolate!important}
+.dp-site.ref-site .ref-hero>.dp-hero-motion{
+  position:absolute!important;inset:-2% -3%!important;z-index:1!important;
+  display:block!important;overflow:hidden!important;pointer-events:none!important;
+  opacity:1!important;visibility:visible!important;contain:paint!important;
+}
+.dp-site.ref-site .ref-hero>.dp-hero-motion:before{
+  content:""!important;position:absolute!important;inset:-8%!important;display:block!important;
+  background-image:
+    linear-gradient(rgba(101,217,210,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(101,217,210,.055) 1px,transparent 1px);
+  background-size:42px 42px;
+  opacity:.55;
+  animation:dpHeroGridTravel 18s linear infinite!important;
+  animation-play-state:running!important;
+}
+.dp-site.ref-site .dp-hero-particle{
+  position:absolute!important;display:block!important;width:5px!important;height:5px!important;
+  border-radius:50%!important;background:#c9ff82!important;
+  box-shadow:0 0 7px 2px rgba(184,246,107,.72),0 0 22px 7px rgba(101,217,210,.24)!important;
+  opacity:.9!important;will-change:transform,opacity!important;
+  animation:dpHeroParticleTravel 11s ease-in-out infinite!important;
+  animation-play-state:running!important;
+}
+.dp-site.ref-site .dp-hero-particle-a{left:9%;top:22%;animation-delay:-2s!important}
+.dp-site.ref-site .dp-hero-particle-b{left:27%;top:76%;animation-delay:-7s!important}
+.dp-site.ref-site .dp-hero-particle-c{left:52%;top:16%;animation-delay:-4s!important;background:#65d9d2!important}
+.dp-site.ref-site .dp-hero-particle-d{left:73%;top:68%;animation-delay:-9s!important}
+.dp-site.ref-site .dp-hero-particle-e{left:91%;top:34%;animation-delay:-5s!important;background:#65d9d2!important}
+.dp-site.ref-site .dp-hero-scanline{
+  position:absolute!important;left:-15%!important;top:0!important;width:1px!important;height:100%!important;
+  display:block!important;opacity:.35!important;
+  background:linear-gradient(180deg,transparent,rgba(101,217,210,.8),transparent)!important;
+  box-shadow:0 0 16px rgba(101,217,210,.28)!important;
+  animation:dpHeroVerticalSweep 14s linear infinite!important;
+  animation-play-state:running!important;
+}
+@keyframes dpHeroGridTravel{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(42px,42px,0)}
+}
+@keyframes dpHeroParticleTravel{
+  0%,100%{transform:translate3d(0,0,0) scale(.8);opacity:.42}
+  25%{transform:translate3d(28px,-20px,0) scale(1.25);opacity:1}
+  55%{transform:translate3d(58px,13px,0) scale(.9);opacity:.65}
+  80%{transform:translate3d(20px,30px,0) scale(1.15);opacity:.95}
+}
+@keyframes dpHeroVerticalSweep{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  12%{opacity:.45}
+  88%{opacity:.45}
+  100%{transform:translate3d(125vw,0,0);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .dp-site.ref-site .ref-hero>.dp-hero-motion:before,
+  .dp-site.ref-site .dp-hero-particle,
+  .dp-site.ref-site .dp-hero-scanline{
+    animation-play-state:running!important;animation-iteration-count:infinite!important;
+  }
+}
+@media(max-width:760px){
+  .dp-site.ref-site .ref-hero>.dp-hero-motion:before{background-size:34px 34px;opacity:.48}
+  .dp-site.ref-site .dp-hero-particle{width:4px!important;height:4px!important}
+}
