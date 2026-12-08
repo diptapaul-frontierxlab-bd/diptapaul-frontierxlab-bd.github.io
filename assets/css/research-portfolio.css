@@ -27,7 +27,6 @@ body, button, input, select, textarea { font-family: Inter, ui-sans-serif, syste
 body:has(.dp-site) #main { max-width: none !important; padding: 0 !important; margin-top: 0 !important; }
 body:has(.dp-site) .page__content { padding: 0 !important; }
 body:has(.dp-site) .page__content p { margin-bottom: 1rem; }
-body:has(.dp-site) .page__footer { display: none !important; }
 .dp-site { width: 100%; overflow: hidden; background: var(--dp-bg); color: var(--dp-text); }
 .dp-site * { box-sizing: border-box; }
 .dp-site a { color: inherit; text-decoration: none; }
