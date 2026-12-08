@@ -5,7 +5,7 @@ permalink: /research/autonomous-medical-rescue-uav/
 author_profile: false
 ---
 
-<div class="research-detail">
+<div class="research-detail" markdown="1">
   <div class="rd-update-strip"><span><i></i><strong>ONGOING RESEARCH DOSSIER</strong></span><span>PROPOSED FRAMEWORK</span></div>
 
   <p class="rd-kicker">RESEARCH PROPOSAL · AUTONOMOUS UAV · MULTIMODAL AI · EMERGENCY RESPONSE</p>
