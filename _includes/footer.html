@@ -1,25 +1,40 @@
 {% include base_path %}
 
-{% if site.author.github or site.author.bitbucket or site.atom_feed.hide != true %}
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
-    {% if site.author.github %}
-      <li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
-    {% endif %}
-    {% if site.author.bitbucket %}
-      <li><a href="https://bitbucket.org/{{ site.author.bitbucket }}"><i class="fab fa-bitbucket" aria-hidden="true"></i> Bitbucket</a></li>
-    {% endif %}
-    {% if site.atom_feed.hide != true %}
-    <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-    {% endif %}
-  </ul>
-</div>
-{% endif %}
+<footer class="dp-global-footer" role="contentinfo">
+  <div class="dp-footer-inner">
+    <section class="dp-footer-identity">
+      <a class="dp-footer-name" href="{{ '/' | relative_url }}">Dipta Paul</a>
+      <p class="dp-footer-role">Electrical &amp; Electronic Engineering<br>AI &amp; Intelligent Systems Researcher</p>
+      <p class="dp-footer-location">Dhaka, Bangladesh</p>
+      <p class="dp-footer-focus">Artificial Intelligence · Healthcare AI · Medical Imaging · Robotics · UAV Systems · Explainable AI · RAG · IoT &amp; Smart Energy</p>
+    </section>
 
-<div class="page__footer-copyright">
-  &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}, {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.<br />
-  Site last updated {{ "now" | date: '%Y-%m-%d' }}
-</div>
+    <nav class="dp-footer-nav" aria-label="Footer navigation">
+      <h2>NAVIGATE</h2>
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+      <a href="{{ '/research/' | relative_url }}">Research</a>
+      <a href="{{ '/publications/' | relative_url }}">Publications</a>
+      <a href="{{ '/experience/' | relative_url }}">Experience</a>
+      <a href="{{ '/awards/' | relative_url }}">Awards</a>
+      <a href="{{ '/service/' | relative_url }}">Service</a>
+      <a href="{{ '/gallery/' | relative_url }}">Gallery</a>
+      <a href="{{ '/contact/' | relative_url }}">Contact</a>
+    </nav>
+
+    <nav class="dp-footer-profiles" aria-label="Academic profiles">
+      <h2>ACADEMIC PROFILES</h2>
+      <a href="https://scholar.google.com/citations?user=BWGkojYAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span aria-hidden="true">▤</span> Google Scholar <i>↗</i></a>
+      <a href="https://orcid.org/0009-0001-2693-8449" target="_blank" rel="noopener"><span aria-hidden="true">◎</span> ORCID <i>↗</i></a>
+      <a href="https://www.researchgate.net/profile/Dipta-Paul-2?ev=hdr_xprf" target="_blank" rel="noopener"><span aria-hidden="true">⌘</span> ResearchGate <i>↗</i></a>
+      <a href="https://www.linkedin.com/in/dipta-paul/" target="_blank" rel="noopener"><span aria-hidden="true">▣</span> LinkedIn <i>↗</i></a>
+      <a href="mailto:pauldiptaofficial@gmail.com"><span aria-hidden="true">✉</span> pauldiptaofficial@gmail.com</a>
+    </nav>
+  </div>
+
+  <div class="dp-footer-bottom">
+    <span>© {{ site.time | date: '%Y' }} Dipta Paul. All rights reserved.</span>
+    <span>AI · Engineering · Research</span>
+    <span>Updated {{ "now" | date: '%B %Y' }}</span>
+  </div>
+</footer>
