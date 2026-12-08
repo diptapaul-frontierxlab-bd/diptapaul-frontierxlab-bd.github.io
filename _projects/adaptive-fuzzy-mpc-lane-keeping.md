@@ -5,7 +5,7 @@ permalink: /research/adaptive-fuzzy-mpc-lane-keeping/
 author_profile: false
 ---
 
-<div class="research-detail">
+<div class="research-detail" markdown="1">
   <div class="rd-update-strip"><span><i></i><strong>ONGOING RESEARCH DOSSIER</strong> · CONTINUOUSLY UPDATED</span><span>MATLAB / SIMULINK</span></div>
   <p class="rd-kicker">RESEARCH CASE STUDY · AUTONOMOUS SYSTEMS · ADAPTIVE CONTROL</p>
   <p class="rd-lead">This study presents an adaptive fuzzy model predictive control (AFMPC) architecture for autonomous lane keeping. The design combines reference-activity-aware tracking weights, fuzzy adaptation of the steering-rate penalty using estimated road friction and lateral tracking error, and a friction-dependent dynamic bicycle model. A constrained MPC optimizer calculates steering commands, while lateral error, lateral velocity, heading error and yaw rate provide feedback.</p>
