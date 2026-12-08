@@ -4709,3 +4709,56 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
   .ref-art-healthbot .hb-monitor:after{animation-name:hbScan!important;animation-duration:2.1s!important}
   .ref-art-healthbot .hb-sensor{animation-name:hbSensor!important;animation-duration:1.35s!important}
 }
+
+
+/* Study 05 — AMR-Guard evidence retrieval animation */
+.ref-art-amr{isolation:isolate;min-height:108px;background:radial-gradient(ellipse at 50% 52%,rgba(101,217,210,.14),transparent 60%),linear-gradient(120deg,rgba(184,246,107,.035),transparent 70%)}
+.amr-core{position:absolute;z-index:3;left:50%;top:0;width:150px;height:108px;transform:translateX(-50%);filter:drop-shadow(0 0 12px rgba(101,217,210,.22));animation:amrCoreFloat 3.6s ease-in-out infinite}
+.amr-orbit{position:absolute;z-index:1;left:50%;top:50%;width:190px;height:58px;border:1px solid rgba(101,217,210,.35);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);animation:amrOrbit 9s linear infinite}
+.amr-orbit-two{width:245px;height:80px;border-color:rgba(184,246,107,.22);transform:translate(-50%,-50%) rotate(28deg);animation-direction:reverse;animation-duration:13s}
+.amr-doc{position:absolute;z-index:2;top:33px;width:25px;height:33px;padding:8px 5px;border:1px solid rgba(101,217,210,.55);border-radius:4px;background:rgba(10,32,40,.92);box-shadow:0 0 14px rgba(101,217,210,.12);animation:amrDocFloat 2.8s ease-in-out infinite}
+.amr-doc-left{left:calc(50% - 112px)}.amr-doc-right{right:calc(50% - 112px);animation-delay:1.1s}
+.amr-doc i{display:block;height:2px;margin:0 0 4px;background:#75d9d0;opacity:.8}.amr-doc i:nth-child(2){width:75%}.amr-doc i:nth-child(3){width:55%;background:#b8f66b}
+.amr-data{position:absolute;z-index:2;left:calc(50% - 90px);top:52px;width:6px;height:6px;border-radius:50%;background:#b8f66b;box-shadow:0 0 10px #b8f66b;animation:amrDataFlow 2.3s linear infinite}
+.amr-data-b{animation-delay:.75s;top:38px;background:#75d9d0;box-shadow:0 0 10px #75d9d0}.amr-data-c{animation-delay:1.5s;top:66px}
+.ref-art-amr>span,.ref-art-uav>span{position:absolute;z-index:5;left:10px;bottom:7px;color:#92aaa2;font:700 8px/1.3 ui-monospace,monospace;letter-spacing:.12em}
+
+/* Study 06 — autonomous medical rescue UAV animation */
+.ref-art-uav{isolation:isolate;min-height:108px;background:radial-gradient(ellipse at 50% 52%,rgba(101,217,210,.14),transparent 60%),linear-gradient(120deg,rgba(184,246,107,.03),transparent 70%)}
+.uav-craft{position:absolute;z-index:3;left:50%;top:0;width:220px;height:108px;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 0 12px rgba(101,217,210,.2));animation:uavHover 3.1s ease-in-out infinite}
+.uav-prop{transform-box:fill-box;transform-origin:center;animation:uavRotor .13s linear infinite}
+.uav-prop-b{animation-delay:-.065s}
+.uav-camera{animation:uavCameraPulse 1.4s ease-in-out infinite}
+.uav-scan{position:absolute;z-index:1;left:50%;top:62px;width:130px;height:35px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(184,246,107,.24),rgba(184,246,107,0));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:top center;animation:uavScan 2.5s ease-in-out infinite}
+.uav-target{position:absolute;z-index:2;left:calc(50% + 95px);top:63px;width:18px;height:18px;border:1px solid rgba(184,246,107,.8);border-radius:50%;animation:uavTarget 2s ease-out infinite}
+.uav-target:before,.uav-target:after{content:"";position:absolute;background:#b8f66b}
+.uav-target:before{width:28px;height:1px;left:-6px;top:8px}.uav-target:after{height:28px;width:1px;left:8px;top:-6px}
+.uav-target i{position:absolute;inset:5px;border-radius:50%;background:#b8f66b;box-shadow:0 0 8px #b8f66b}
+.uav-telemetry{position:absolute;z-index:2;left:calc(50% - 115px);top:27px;display:flex;gap:3px;align-items:end;height:22px}
+.uav-telemetry i{width:3px;height:7px;border-radius:3px;background:#75d9d0;animation:uavTelemetry .7s ease-in-out infinite alternate}
+.uav-telemetry i:nth-child(2){height:17px;animation-delay:.15s}.uav-telemetry i:nth-child(3){height:11px;animation-delay:.3s}.uav-telemetry i:nth-child(4){height:20px;animation-delay:.45s}
+@keyframes amrCoreFloat{0%,100%{translate:0 2px}50%{translate:0 -4px}}
+@keyframes amrOrbit{to{rotate:360deg}}
+@keyframes amrDocFloat{0%,100%{translate:0 2px}50%{translate:0 -5px}}
+@keyframes amrDataFlow{0%{translate:0 0;opacity:0}15%{opacity:1}85%{opacity:1}100%{translate:180px 0;opacity:0}}
+@keyframes uavHover{0%,100%{translate:0 3px}50%{translate:0 -5px}}
+@keyframes uavRotor{to{rotate:360deg}}
+@keyframes uavCameraPulse{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes uavScan{0%,100%{opacity:.25;scale:.82 1}50%{opacity:.8;scale:1.12 1}}
+@keyframes uavTarget{0%{scale:.6;opacity:.3}50%{scale:1.15;opacity:1}100%{scale:1.5;opacity:0}}
+@keyframes uavTelemetry{to{scale:1 .35;opacity:.55}}
+@media(max-width:640px){.amr-core{width:132px}.amr-doc-left{left:calc(50% - 100px)}.amr-doc-right{right:calc(50% - 100px)}.uav-craft{width:195px}.uav-target{left:calc(50% + 80px)}.uav-telemetry{left:calc(50% - 103px)}}
+.ref-art-amr .amr-core,.ref-art-amr .amr-orbit,.ref-art-amr .amr-doc,.ref-art-amr .amr-data,
+.ref-art-uav .uav-craft,.ref-art-uav .uav-prop,.ref-art-uav .uav-camera,.ref-art-uav .uav-scan,.ref-art-uav .uav-target,.ref-art-uav .uav-telemetry i{animation-play-state:running!important}
+@media(prefers-reduced-motion:reduce){
+ .ref-art-amr .amr-core{animation-name:amrCoreFloat!important;animation-duration:3.6s!important}
+ .ref-art-amr .amr-orbit{animation-name:amrOrbit!important;animation-duration:9s!important}
+ .ref-art-amr .amr-doc{animation-name:amrDocFloat!important;animation-duration:2.8s!important}
+ .ref-art-amr .amr-data{animation-name:amrDataFlow!important;animation-duration:2.3s!important}
+ .ref-art-uav .uav-craft{animation-name:uavHover!important;animation-duration:3.1s!important}
+ .ref-art-uav .uav-prop{animation-name:uavRotor!important;animation-duration:.13s!important}
+ .ref-art-uav .uav-camera{animation-name:uavCameraPulse!important;animation-duration:1.4s!important}
+ .ref-art-uav .uav-scan{animation-name:uavScan!important;animation-duration:2.5s!important}
+ .ref-art-uav .uav-target{animation-name:uavTarget!important;animation-duration:2s!important}
+ .ref-art-uav .uav-telemetry i{animation-name:uavTelemetry!important;animation-duration:.7s!important}
+}
