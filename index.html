@@ -508,7 +508,7 @@ author_profile: false
       <div><div class="ref-eyebrow">04 / SELECTED PUBLICATIONS</div><h2 id="selected-publications-title">First-author work.<br>Indexed research.</h2></div>
       <p>Selected first-author journal articles, IEEE conference papers and book chapters. Each record links to its DOI or publisher page.</p>
     </div>
-    <div class="dp-pub-filter-note"><span class="dp-pub-live-dot"></span> FIRST-AUTHOR PUBLICATION RECORDS <span>·</span> JOURNALS / CONFERENCES / CHAPTERS</div>
+    
     <div class="dp-selected-pub-grid dp-pub-grid-expanded">
       <article class="dp-selected-pub-card dp-pub-card-animated">
         <div class="dp-selected-pub-top"><span class="dp-selected-pub-type">JOURNAL ARTICLE · TELKOMNIKA</span><span class="dp-selected-pub-index "><i></i> JOURNAL PUBLICATION</span></div>
@@ -637,6 +637,46 @@ author_profile: false
     @media(prefers-reduced-motion:reduce){
       .dp-pub-card-animated:before,.dp-pub-grid-expanded .dp-pub-orbit,.dp-pub-grid-expanded .dp-pub-core,.dp-pub-grid-expanded .dp-energy-core,.dp-pub-grid-expanded .dp-pub-node,.dp-pub-grid-expanded .dp-energy-node,.dp-pub-grid-expanded .dp-pub-sweep,.dp-pub-grid-expanded .dp-energy-orbit,.dp-pub-live-dot,.dp-selected-pub-index i{animation-duration:12s!important;animation-iteration-count:infinite!important;transition:none!important}
     }
+  
+    /* Final publication layout: one full-width card per row on every screen */
+    .dp-selected-publications .ref-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(18px,4vw,48px);margin-bottom:clamp(24px,4vw,38px)}
+    .dp-selected-publications .ref-section-head h2{font-size:clamp(32px,4.5vw,54px)!important;line-height:1.04!important;letter-spacing:-.045em!important;color:#f1f4ee!important;font-weight:800!important;margin:10px 0 0!important}
+    .dp-selected-publications .ref-section-head p{max-width:430px;color:#b5c6c8!important;font-size:clamp(13px,1.1vw,15px)!important;line-height:1.75!important;margin:0 0 4px!important}
+    .dp-pub-grid-expanded{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:clamp(16px,2.2vw,24px)!important;width:100%;min-width:0}
+    .dp-pub-grid-expanded>.dp-selected-pub-card,.dp-pub-grid-expanded>.dp-selected-pub-card:first-child,.dp-pub-grid-expanded>.dp-selected-pub-card:not(:first-child){display:grid!important;grid-column:1/-1!important;grid-template-columns:minmax(0,1fr)!important;width:100%;min-width:0;box-sizing:border-box;overflow:hidden;border:1px solid rgba(117,217,208,.28);border-radius:14px;background:linear-gradient(115deg,rgba(10,30,38,.98),rgba(7,23,31,.96));}
+    .dp-pub-grid-expanded .dp-selected-pub-top{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px 16px!important;padding:16px clamp(16px,2.5vw,28px) 8px!important;min-width:0;box-sizing:border-box}
+    .dp-pub-grid-expanded .dp-selected-pub-type{font-size:clamp(8px,.7vw,10px)!important;line-height:1.5!important;letter-spacing:.13em!important;color:#75d9d0!important;font-weight:800!important;overflow-wrap:anywhere}
+    .dp-pub-grid-expanded .dp-selected-pub-index{display:inline-flex!important;align-items:center!important;gap:7px!important;max-width:100%;white-space:normal!important;font-size:8px!important;line-height:1.4!important;letter-spacing:.1em!important;padding:5px 9px!important;border:1px solid rgba(184,246,107,.35);border-radius:99px;color:#c8ff79!important;background:rgba(7,25,30,.7);box-sizing:border-box}
+    .dp-pub-grid-expanded .dp-selected-pub-visual{width:100%!important;min-width:0!important;height:clamp(108px,13vw,156px)!important;min-height:clamp(108px,13vw,156px)!important;border:0!important;border-bottom:1px solid rgba(117,217,208,.18)!important;box-sizing:border-box}
+    .dp-pub-grid-expanded .dp-pub-visual-network,.dp-pub-grid-expanded .dp-pub-visual-energy{height:100%!important;min-height:0!important}
+    .dp-pub-grid-expanded .dp-selected-pub-content{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:clamp(10px,1.2vw,15px)!important;padding:clamp(18px,2.6vw,30px)!important;width:100%!important;min-width:0!important;box-sizing:border-box}
+    .dp-pub-grid-expanded .dp-selected-pub-meta{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:7px 16px!important;width:100%;color:#91aeb1!important;font-size:clamp(9px,.72vw,10px)!important;line-height:1.6!important;letter-spacing:.12em!important;font-weight:700!important}
+    .dp-pub-grid-expanded .dp-selected-pub-meta span:first-child{color:#b8f66b!important}
+    .dp-pub-grid-expanded .dp-selected-pub-content h3{font-size:clamp(20px,2.25vw,29px)!important;line-height:1.25!important;letter-spacing:-.025em!important;color:#f1f4ee!important;font-weight:800!important;margin:0!important;max-width:100%;overflow-wrap:anywhere}
+    .dp-pub-grid-expanded .dp-selected-pub-content p{font-size:clamp(12px,.92vw,14px)!important;line-height:1.7!important;color:#b8c9ca!important;margin:0!important;max-width:100%;overflow-wrap:anywhere}
+    .dp-pub-grid-expanded .dp-selected-pub-content p strong{color:#f2f5ee!important}
+    .dp-pub-grid-expanded .dp-selected-pub-content .dp-selected-pub-summary{color:#c0d0d0!important;max-width:100%}
+    .dp-pub-grid-expanded .dp-selected-pub-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:12px 18px!important;width:100%!important;min-width:0!important;margin-top:8px!important;padding-top:14px!important;border-top:1px solid rgba(117,217,208,.17)!important;box-sizing:border-box}
+    .dp-pub-grid-expanded .dp-selected-pub-bottom span{font-size:clamp(9px,.7vw,10px)!important;line-height:1.6!important;color:#83a3a6!important;overflow-wrap:anywhere;min-width:0}
+    .dp-pub-grid-expanded .dp-selected-pub-bottom a{font-size:clamp(11px,.82vw,13px)!important;font-weight:800!important;color:#b8f66b!important;text-decoration:none!important;white-space:normal}
+    .dp-pub-grid-expanded .dp-selected-pub-bottom a:hover{color:#e1ffad!important}
+    .dp-pub-grid-expanded .dp-pub-orbit{width:clamp(100px,12vw,145px)!important;height:clamp(100px,12vw,145px)!important}
+    .dp-pub-grid-expanded .dp-pub-orbit:nth-child(2){width:clamp(135px,16vw,185px)!important;height:clamp(135px,16vw,185px)!important}
+    .dp-pub-grid-expanded .dp-pub-orbit:nth-child(3){width:clamp(165px,19vw,220px)!important;height:clamp(165px,19vw,220px)!important}
+    @media(max-width:700px){
+      .dp-selected-publications .ref-section-head{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:22px}
+      .dp-selected-publications .ref-section-head h2{font-size:clamp(30px,9vw,40px)!important;line-height:1.06!important}
+      .dp-selected-publications .ref-section-head p{font-size:13px!important;line-height:1.65!important;max-width:100%}
+      .dp-pub-grid-expanded{gap:15px!important}
+      .dp-pub-grid-expanded .dp-selected-pub-top{padding:14px 15px 7px!important}
+      .dp-pub-grid-expanded .dp-selected-pub-visual{height:112px!important;min-height:112px!important}
+      .dp-pub-grid-expanded .dp-selected-pub-content{padding:17px 16px 18px!important;gap:11px!important}
+      .dp-pub-grid-expanded .dp-selected-pub-content h3{font-size:20px!important;line-height:1.28!important}
+      .dp-pub-grid-expanded .dp-selected-pub-content p{font-size:12px!important;line-height:1.65!important}
+      .dp-pub-grid-expanded .dp-selected-pub-bottom{align-items:flex-start!important;flex-direction:column!important;gap:10px!important}
+      .dp-pub-grid-expanded .dp-selected-pub-bottom a{font-size:12px!important}
+    }
+
   </style>
   <script>(function(){var cards=document.querySelectorAll('.dp-pub-card-animated');if(!cards.length)return;cards.forEach(function(card){if(card.dataset.pubMotionReady)return;card.dataset.pubMotionReady='1';card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect();card.style.setProperty('--pub-x',(e.clientX-r.left)+'px');card.style.setProperty('--pub-y',(e.clientY-r.top)+'px');},{passive:true});});})();</script>
   <style>
