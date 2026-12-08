@@ -4828,3 +4828,82 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
  .ref-art-uav .uav-scan{animation:uavScanStrong 1.8s ease-in-out infinite!important}
  .ref-art-uav .uav-target{animation:uavTargetStrong 1.5s ease-out infinite!important}
 }
+
+
+/* Refined Study 03/04 artwork — richer biomedical atmosphere and motion */
+.ref-art-parkinson{
+ background:
+  radial-gradient(ellipse at 48% 48%,rgba(184,246,107,.16),transparent 37%),
+  radial-gradient(ellipse at 18% 70%,rgba(101,217,210,.12),transparent 34%),
+  linear-gradient(115deg,#10232a 0%,#0d1b25 52%,#101d27 100%)!important
+}
+.ref-art-parkinson:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:linear-gradient(90deg,transparent 49.8%,rgba(101,217,210,.07) 50%,transparent 50.2%),
+ repeating-linear-gradient(0deg,transparent 0 23px,rgba(101,217,210,.035) 24px);
+ mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)
+}
+.ref-art-parkinson .pd-human{
+ width:205px;height:112px;filter:drop-shadow(0 0 15px rgba(184,246,107,.24))!important;
+ animation:pdHumanFloat 3s ease-in-out infinite!important
+}
+.ref-art-parkinson .pd-signal{border-color:rgba(184,246,107,.5);box-shadow:0 0 18px rgba(184,246,107,.09)}
+.pd-neural-map{position:absolute;z-index:1;left:calc(50% - 105px);top:14px;width:210px;height:76px;opacity:.72;pointer-events:none}
+.pd-neural-map:before,.pd-neural-map:after{content:"";position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(101,217,210,.65),transparent);transform-origin:left center}
+.pd-neural-map:before{width:135px;left:35px;top:28px;transform:rotate(18deg)}
+.pd-neural-map:after{width:125px;left:42px;top:52px;transform:rotate(-19deg)}
+.pd-neural-map i{position:absolute;width:5px;height:5px;border:1px solid #b8f66b;border-radius:50%;background:#b8f66b;box-shadow:0 0 9px rgba(184,246,107,.8);animation:pdNodeGlow 1.6s ease-in-out infinite}
+.pd-neural-map i:nth-child(1){left:18px;top:23px}.pd-neural-map i:nth-child(2){left:62px;top:7px;animation-delay:.2s}
+.pd-neural-map i:nth-child(3){left:103px;top:35px;animation-delay:.4s}.pd-neural-map i:nth-child(4){left:150px;top:14px;animation-delay:.6s}
+.pd-neural-map i:nth-child(5){left:183px;top:54px;animation-delay:.8s}.pd-neural-map i:nth-child(6){left:73px;top:65px;animation-delay:1s}
+.pd-ecg{position:absolute;z-index:1;left:12px;right:12px;bottom:20px;height:25px;opacity:.65;overflow:hidden;pointer-events:none}
+.pd-ecg svg{width:100%;height:100%;overflow:visible}
+.pd-ecg path{fill:none;stroke:#75d9d0;stroke-width:1.4;stroke-dasharray:220;stroke-dashoffset:220;filter:drop-shadow(0 0 4px rgba(101,217,210,.8));animation:pdEcgDraw 2.4s linear infinite}
+.pd-status{position:absolute;z-index:4;right:12px;top:10px;display:flex;align-items:center;gap:5px;color:#a8c5bb;font:700 7px ui-monospace,monospace;letter-spacing:.1em}
+.pd-status b{width:5px;height:5px;border-radius:50%;background:#b8f66b;box-shadow:0 0 8px #b8f66b;animation:pdNodeGlow .9s infinite alternate}
+.ref-art-parkinson>span{bottom:7px;letter-spacing:.15em}
+@keyframes pdNodeGlow{0%,100%{opacity:.35;scale:.75}50%{opacity:1;scale:1.45}}
+@keyframes pdEcgDraw{0%{stroke-dashoffset:220;opacity:.15}15%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:.2}}
+
+/* More advanced patient-care robot: dual articulated arms and live vitals */
+.ref-art-healthbot{
+ background:
+  radial-gradient(ellipse at 50% 48%,rgba(101,217,210,.18),transparent 42%),
+  radial-gradient(ellipse at 80% 70%,rgba(184,246,107,.07),transparent 35%),
+  linear-gradient(115deg,#10232a 0%,#0d1b25 52%,#101d27 100%)!important
+}
+.ref-art-healthbot:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.42;
+ background-image:linear-gradient(rgba(101,217,210,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(101,217,210,.09) 1px,transparent 1px);
+ background-size:22px 22px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%)
+}
+.ref-art-healthbot .hb-robot{width:205px;height:112px;filter:drop-shadow(0 0 17px rgba(101,217,210,.22))!important;animation:hbRobotFloat 2.8s ease-in-out infinite!important}
+.ref-art-healthbot .hb-arm{animation:hbArmMove 2.1s ease-in-out infinite!important}
+.ref-art-healthbot .hb-arm-right{transform-box:fill-box;transform-origin:0% 20%;animation:hbArmRightMove 2.5s ease-in-out infinite!important}
+.ref-art-healthbot .hb-monitor{right:11%;top:25px;width:73px;height:39px;border-color:rgba(101,217,210,.5);box-shadow:0 0 18px rgba(101,217,210,.1)}
+.ref-art-healthbot .hb-monitor i{width:2px;background:#b8f66b;box-shadow:0 0 6px rgba(184,246,107,.65)}
+.hb-cross{position:absolute;z-index:3;left:calc(50% - 105px);top:18px;width:17px;height:17px;border:1px solid rgba(184,246,107,.5);border-radius:5px;color:#b8f66b;font:700 15px/15px sans-serif;text-align:center;box-shadow:0 0 10px rgba(184,246,107,.12);animation:hbCrossPulse 2.2s ease-in-out infinite}
+.hb-vital-chip{position:absolute;z-index:3;left:calc(50% + 72px);bottom:22px;display:flex;align-items:center;gap:3px;padding:4px 6px;border:1px solid rgba(101,217,210,.3);border-radius:5px;background:rgba(8,24,31,.8);height:19px}
+.hb-vital-chip b{color:#9bb8b2;font:700 6px ui-monospace,monospace;margin-right:2px}
+.hb-vital-chip i{display:block;width:2px;height:5px;background:#75d9d0;border-radius:2px;animation:hbBeat .65s ease-in-out infinite}
+.hb-vital-chip i:nth-child(3){height:11px;animation-delay:.12s}.hb-vital-chip i:nth-child(4){height:7px;animation-delay:.24s}.hb-vital-chip i:nth-child(5){height:13px;animation-delay:.36s}
+.ref-art-healthbot>span{letter-spacing:.15em}
+@keyframes hbArmRightMove{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
+@keyframes hbCrossPulse{0%,100%{opacity:.45;box-shadow:0 0 4px rgba(184,246,107,.08)}50%{opacity:1;box-shadow:0 0 14px rgba(184,246,107,.35)}}
+@media(max-width:640px){
+ .pd-neural-map{transform:scale(.85);transform-origin:center}
+ .pd-ecg{left:8px;right:8px}
+ .pd-status{font-size:6px}
+ .ref-art-healthbot .hb-robot{width:180px}
+ .ref-art-healthbot .hb-monitor{right:6%;transform:scale(.82);transform-origin:right center}
+ .hb-cross{left:calc(50% - 96px)}
+ .hb-vital-chip{left:calc(50% + 57px);bottom:21px;scale:.9}
+}
+@media(prefers-reduced-motion:reduce){
+ .pd-neural-map i{animation:pdNodeGlow 1.6s ease-in-out infinite!important}
+ .pd-ecg path{animation:pdEcgDraw 2.4s linear infinite!important}
+ .pd-status b{animation:pdNodeGlow .9s infinite alternate!important}
+ .ref-art-healthbot .hb-arm-right{animation:hbArmRightMove 2.5s ease-in-out infinite!important}
+ .hb-cross{animation:hbCrossPulse 2.2s ease-in-out infinite!important}
+ .hb-vital-chip i{animation:hbBeat .65s ease-in-out infinite!important}
+}
