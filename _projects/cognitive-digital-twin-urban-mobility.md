@@ -30,66 +30,25 @@ author_profile: false
     </div>
   </section>
 
-  ## 1. Research objective
-
-  The project, titled **“Cognitive Digital Twin Framework for Interpretable Urban Mobility Intelligence,”** explores how predictive modeling and interpretable AI can support intelligent urban transportation analysis. The framework combines a traffic-prediction component with model explanation and an adaptive signal-control component.
-
-  ## 2. Dataset and experimental scope
-
-  | Item | Recorded project information |
-  |---|---|
-  | Dataset size | 48,128 samples |
-  | Transportation features | 6 |
-  | Prediction model | XGBoost |
-  | Explainability method | SHAP |
-  | Adaptive control component | Reinforcement learning |
-
-  The exact dataset name, source URL, feature names, target definition, geographic coverage, temporal resolution and train/validation/test split have not yet been included in the available project record. These should be added before the work is presented as independently reproducible.
-
-  ## 3. System methodology
-
-  The reported framework has three connected analytical components:
-
-  1. **Traffic prediction:** use XGBoost to model traffic-related outcomes from the six transportation features.
-  2. **Interpretable analysis:** use SHAP to examine feature contributions and provide explanations for model predictions.
-  3. **Adaptive signal control:** investigate reinforcement learning for adaptive traffic-signal decisions using the traffic intelligence layer.
-
-  <div class="rd-callout"><strong>Architecture note</strong><p>The three components are part of the reported project design. The precise reinforcement-learning algorithm, state/action/reward definitions, simulation platform and coupling mechanism between prediction and control still need to be documented.</p></div>
-
-  ## 4. Reported quantitative results
-
-  | Evaluation measure | Reported result |
-  |---|---:|
-  | R² | 0.98 |
-  | MAE | 1.15 |
-  | RMSE | 1.59 |
-  | Optimization efficiency | Approximately 96% |
-
-  <p class="rd-caption">The project record does not specify the target variable's unit, the precise test protocol, the definition or baseline for “optimization efficiency,” or whether the metrics refer to a held-out test set. These details are required for rigorous interpretation.</p>
-
-  The recorded prediction metrics indicate a strong fit in the reported experiment. However, R², MAE and RMSE are meaningful only when the target variable, scale, split strategy and evaluation protocol are stated. The approximately 96% optimization-efficiency figure should be accompanied by its calculation and comparison baseline.
-
-  ## 5. Explainability and decision support
-
-  SHAP is included to make the prediction layer more interpretable by attributing model output to input features. For a complete research report, the global feature-importance analysis should be complemented by local explanations, dependence plots and checks for feature correlation or leakage.
-
-  ## 6. Limitations and information to add
-
-  - Provide the dataset name, source, license and citation.
-  - List all six input features and define the prediction target.
-  - Document preprocessing, missing-value handling and temporal split strategy.
-  - Report baseline models and tuning methodology.
-  - Add SHAP summary, dependence and representative local-explanation figures.
-  - Specify the reinforcement-learning algorithm, environment, reward function and baseline controller.
-  - Define how the approximately 96% optimization-efficiency result was calculated.
-
-  ## 7. Future work
-
-  Future evaluation should test temporal and geographic generalization, compare against established traffic-prediction baselines, quantify uncertainty, and evaluate signal-control performance using transparent traffic-flow measures such as delay, queue length and throughput—provided these measures are part of the actual experimental setup.
-
-  ## 8. Reproducibility
-
-  The recorded implementation components are XGBoost, SHAP and reinforcement learning. The dataset citation, source code, environment configuration and DOI/publication record have not yet been linked here.
+  <section class="rd-project-overview">
+    <div class="rd-overview-heading">
+      <span>PROJECT OVERVIEW</span>
+      <h2>From traffic data to adaptive mobility intelligence.</h2>
+      <p>The framework connects predictive analytics, explainable AI and adaptive traffic control to support more informed urban mobility decisions.</p>
+    </div>
+    <div class="rd-overview-grid">
+      <article><span>01 · PREDICT</span><h3>Traffic forecasting</h3><p>XGBoost learns patterns from six transportation features across 48,128 traffic records.</p></article>
+      <article><span>02 · EXPLAIN</span><h3>Interpretable intelligence</h3><p>SHAP highlights the contribution of input features, making model predictions easier to inspect.</p></article>
+      <article><span>03 · ADAPT</span><h3>Intelligent coordination</h3><p>Reinforcement learning supports adaptive signal decisions, with multi-agent coordination and emergency-corridor intelligence in the wider framework.</p></article>
+    </div>
+    <div class="rd-overview-results">
+      <div><span>R²</span><strong>0.98</strong></div>
+      <div><span>MAE</span><strong>1.15</strong></div>
+      <div><span>RMSE</span><strong>1.59</strong></div>
+      <div><span>OPTIMIZATION EFFICIENCY</span><strong>~96%</strong></div>
+    </div>
+    <p class="rd-overview-note">Reported project results. Dataset source, target definition, evaluation protocol and optimization-efficiency baseline are not specified in the current project record.</p>
+  </section>
 
   <p class="rd-back"><a href="{{ '/projects/' | relative_url }}">← Back to project archive</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this project ↗</a></p>
 </div>
