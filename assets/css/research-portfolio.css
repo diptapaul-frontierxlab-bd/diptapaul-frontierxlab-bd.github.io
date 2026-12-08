@@ -6103,6 +6103,4 @@ body:has(.dp-site) .masthead__inner-wrap{
   .ref-site .impact-radar-node{animation:impactNodeFloat 4s ease-in-out infinite!important}
   .ref-site .impact-radar-sweep{animation:impactSweep 8s linear infinite!important}
   .ref-site .impact-area-list>div>i{animation:impactAreaPulse 2.8s ease-in-out infinite!important}
-  .ref-site .dp-theme-card{animation:dp-theme-card-float 7s ease-in-out infinite!important}
-  .ref-site .dp-theme-card:nth-child(even){animation-delay:-3.5s!important}
 }
