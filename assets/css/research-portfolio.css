@@ -358,7 +358,7 @@ body:has(.research-detail) .research-detail { max-width:850px; margin:0 auto; co
 .rd-update-strip strong{color:#b8f66b;font-weight:700}
 .rd-update-strip span:first-child{display:flex;align-items:center;gap:9px}
 .rd-update-strip i{width:6px;height:6px;border-radius:50%;background:#b8f66b;box-shadow:0 0 12px #b8f66b;animation:rdPulse 2.5s infinite}
-@media(prefers-reduced-motion:reduce){.ref-site *, .research-detail *, .rd-update-strip *{animation-play-state:running!important;scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.ref-site *, .research-detail *, .rd-update-strip *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
 
 /* Click-responsive micro-interactions and interactive orbital visual */
@@ -395,7 +395,7 @@ body:has(.research-detail) .research-detail { max-width:850px; margin:0 auto; co
 .ref-interest-list>div{transition:transform .22s ease,background .22s ease,padding .22s ease}
 .ref-interest-list>div:hover{transform:translateX(5px);background:rgba(184,246,107,.035)}
 @media(max-width:620px){.ref-orbit-control{height:185px}}
-@media(prefers-reduced-motion:reduce){.ref-orbit-control *, .ref-work,.ref-btn,.ref-interest-list>div{animation-play-state:running!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.ref-orbit-control *, .ref-work,.ref-btn,.ref-interest-list>div{animation:none!important;transition:none!important}}
 
 
 /* Live cursor tracking: spotlight follows the pointer across the entire homepage */
@@ -578,7 +578,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   .ref-profile-heading{padding:22px 0 17px}
 }
 @media(prefers-reduced-motion:reduce){
-  .ref-monogram:after{animation-play-state:running!important}
+  .ref-monogram:after{animation:none!important}
 }
 
 
@@ -664,7 +664,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   .af-hud{font-size:6px}
 }
 @media(prefers-reduced-motion:reduce){
-  .af-road-dash,.af-car-wrap,.af-sensor{animation-play-state:running!important}
+  .af-road-dash,.af-car-wrap,.af-sensor{animation:none!important}
 }
 
 
@@ -1817,7 +1817,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes dp-hero-scan{0%,100%{opacity:.18;transform:translateY(-8px)}50%{opacity:.72;transform:translateY(8px)}}
 @keyframes dp-portrait-halo{0%,100%{opacity:.45;transform:scale(.97)}50%{opacity:1;transform:scale(1.035)}}
 @media(prefers-reduced-motion:reduce){
- .ref-site .ref-hero:before,.ref-site .ref-hero:after,.ref-site .ref-profile-card:before{animation-play-state:running!important}
+ .ref-site .ref-hero:before,.ref-site .ref-hero:after,.ref-site .ref-profile-card:before{animation:none!important}
 }
 @media(max-width:767px){
  .ref-site .ref-hero:after{right:0;width:46%}
@@ -1878,7 +1878,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 }
 @media(prefers-reduced-motion:reduce){
  .ref-site .ref-solar-landscape .solar-domain,
- .ref-site .ref-solar-landscape .solar-domain:after{animation-play-state:running!important}
+ .ref-site .ref-solar-landscape .solar-domain:after{animation:none!important}
 }
 
 /* Animated academic action bar below current focus */
@@ -1952,7 +1952,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
  .ref-site .ref-profile-socials a{min-height:32px;padding:0 9px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){
- .ref-site .ref-quick-btn,.ref-site .ref-quick-btn:before{animation-play-state:running!important}
+ .ref-site .ref-quick-btn,.ref-site .ref-quick-btn:before{animation:none!important}
 }
 
 /* Tighten the hero-to-solar-system and solar-system-to-next-section spacing */
@@ -2133,7 +2133,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes impactSheen{0%,65%,100%{transform:translateX(-110%)}82%{transform:translateX(110%)}}
 @media(max-width:800px){.impact-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-visual-grid{grid-template-columns:1fr}.impact-radar{max-width:360px}}
 @media(max-width:520px){.ref-site .ref-impact{padding-top:36px!important}.ref-impact .ref-section-head{align-items:flex-start;gap:14px;flex-direction:column}.impact-metrics{gap:9px}.impact-metric{min-height:118px;padding:15px 13px}.impact-metric strong{font-size:29px}.impact-metric .impact-label{font-size:8px}.impact-metric small{font-size:9px}.impact-panel{padding:17px 14px}.impact-panel h3{font-size:14px}.impact-radar{height:170px}.impact-radar-ring-three{--ring-w:285px;--ring-h:130px}.impact-radar-node{font-size:6px;padding:4px 6px}.impact-domain-caption{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.impact-metric,.impact-bar-track i,.impact-radar-ring,.impact-radar-core,.impact-radar-node,.impact-radar-sweep,.impact-panel:after{animation-play-state:running!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.impact-metric,.impact-bar-track i,.impact-radar-ring,.impact-radar-core,.impact-radar-node,.impact-radar-sweep,.impact-panel:after{animation:none!important;transition:none!important}}
 
 
 /* Six-card research impact metric layout */
@@ -2156,7 +2156,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes impactAreaPulse{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
 @keyframes impactAreaFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
 @media(max-width:800px){.impact-area-list{grid-template-columns:1fr;gap:11px}.ref-solar-extra-domains{width:94%;bottom:25px;gap:5px}.ref-solar-extra-domains span{font-size:6px;padding:4px 6px}}
-@media(prefers-reduced-motion:reduce){.impact-area-list>div>i,.ref-solar-extra-domains span{animation-play-state:running!important}}
+@media(prefers-reduced-motion:reduce){.impact-area-list>div>i,.ref-solar-extra-domains span{animation:none!important}}
 
 
 /* Publication metrics and visual analytics */
@@ -2190,7 +2190,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes impactDonutIn{from{transform:rotate(-70deg) scale(.8);opacity:.3}to{transform:rotate(0) scale(1);opacity:1}}
 @media(max-width:800px){.ref-impact .impact-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-dashboard{grid-template-columns:1fr}.impact-year-chart{height:135px}}
 @media(max-width:430px){.impact-dashboard .impact-panel{padding:15px 12px}.impact-year-chart{gap:4px}.impact-year-bars{gap:3px}.impact-year-bar small{font-size:4.7px}.impact-type-content{gap:10px}.impact-donut{width:94px;height:94px;flex-basis:94px}.impact-donut:before{inset:10px}.impact-type-legend>div{font-size:9px;gap:5px}}
-@media(prefers-reduced-motion:reduce){.impact-year-bar i,.impact-donut{animation-play-state:running!important}}
+@media(prefers-reduced-motion:reduce){.impact-year-bar i,.impact-donut{animation:none!important}}
 
 
 /* Neural Intelligence Core — animated synaptic network inside the central research nucleus */
@@ -2210,7 +2210,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 .ref-site .solar-domain{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
 .ref-site .solar-domain:hover{transform:translateY(-5px) scale(1.025);border-color:color-mix(in srgb,var(--domain-color) 75%,white);box-shadow:0 16px 38px rgba(0,0,0,.34),0 0 24px color-mix(in srgb,var(--domain-color) 17%,transparent)}
 @media(max-width:560px){.ref-neural-core .neural-mesh{width:62%;height:42%}.ref-neural-core strong{font-size:9px!important}.ref-neural-core span{font-size:5px!important}}
-@media(prefers-reduced-motion:reduce){.ref-neural-core,.ref-neural-core *{animation-play-state:running!important}}
+@media(prefers-reduced-motion:reduce){.ref-neural-core,.ref-neural-core *{animation:none!important}}
 
 
 /* Personal research constellation: a refined wireframe globe inspired by the profile */
@@ -2232,7 +2232,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes globePoint{0%,100%{opacity:.45;scale:.75}50%{opacity:1;scale:1.5}}
 @keyframes constellationGlow{0%,100%{filter:brightness(1);box-shadow:0 0 30px rgba(184,246,107,.2),0 0 80px rgba(101,217,210,.1),inset 0 0 40px rgba(101,217,210,.08)}50%{filter:brightness(1.18);box-shadow:0 0 48px rgba(184,246,107,.34),0 0 112px rgba(101,217,210,.18),inset 0 0 50px rgba(101,217,210,.13)}}
 @media(max-width:560px){.ref-constellation-head{top:13px;left:14px;right:14px;font-size:6px}.ref-site .ref-solar-landscape .ref-constellation-core{width:124px;height:124px}.constellation-name strong{font-size:15px}.constellation-name span{font-size:5px}}
-@media(prefers-reduced-motion:reduce){.ref-constellation-core,.ref-constellation-core *{animation-play-state:running!important}}
+@media(prefers-reduced-motion:reduce){.ref-constellation-core,.ref-constellation-core *{animation:none!important}}
 
 
 /* Research constellation card — reference-matched editorial profile module */
@@ -2272,7 +2272,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes profilePointPulse{0%,100%{opacity:.5;scale:.72}50%{opacity:1;scale:1.45}}
 @keyframes profileOrbitDrift{from{rotate:0deg}to{rotate:360deg}}
 @media(max-width:600px){.ref-constellation-card{width:calc(100% - 28px);margin:18px auto 48px;padding:17px 15px 16px}.constellation-visual{height:215px}.constellation-globe{width:190px;height:190px}.constellation-orbit{width:225px;height:82px}.constellation-orbit.orbit-two{width:260px;height:96px}.constellation-tag{font-size:6px}.constellation-tabs button{font-size:10px;padding:8px}.constellation-detail p{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.constellation-globe svg,.constellation-orbit,.profile-globe-points circle{animation-play-state:running!important}}
+@media(prefers-reduced-motion:reduce){.constellation-globe svg,.constellation-orbit,.profile-globe-points circle{animation:none!important}}
 
 
 /* Dense wireframe identity globe, inspired by the supplied reference */
@@ -2356,7 +2356,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
 @keyframes profilePointPulse{0%,100%{opacity:.5;scale:.72}50%{opacity:1;scale:1.45}}
 @keyframes profileOrbitDrift{from{rotate:0deg}to{rotate:360deg}}
 @media(max-width:700px){.ref-constellation-card{width:calc(100% - 28px);padding:17px 14px 16px;margin:18px auto 42px}.constellation-visual{height:300px}.constellation-globe{width:235px;height:235px}.constellation-orbit{width:285px;height:112px}.constellation-orbit.orbit-two{width:320px;height:130px}.constellation-orbit.orbit-three{width:245px;height:180px}.constellation-tag{font-size:6px}.constellation-tabs{gap:7px}.constellation-tabs button{font-size:10px;padding:8px;line-height:1.35}.constellation-tabs button span{margin-right:6px}.constellation-detail{min-height:92px}.constellation-detail h3{font-size:12px}.constellation-detail p{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.constellation-globe svg,.constellation-orbit,.profile-globe-points circle{animation-play-state:running!important}}
+@media(prefers-reduced-motion:reduce){.constellation-globe svg,.constellation-orbit,.profile-globe-points circle{animation:none!important}}
 
 
 /* Keep the requested portfolio motion visible on desktop even when OS reduced-motion is enabled */
@@ -2500,7 +2500,7 @@ html.cursor-active .ref-cursor-glow,html.cursor-active .ref-cursor-ring,html.cur
   transform:scale(1.09) rotate(-4deg);
 }
 @media(prefers-reduced-motion:reduce){
- .ref-site .ref-hero,.ref-site .ref-hero:before,.ref-site .ref-hero:after,.ref-site .ref-hero-copy:before{animation-play-state:running!important}
+ .ref-site .ref-hero,.ref-site .ref-hero:before,.ref-site .ref-hero:after,.ref-site .ref-hero-copy:before{animation:none!important}
  .ref-site .ref-profile-card,.ref-site .ref-portrait-main img,.masthead__menu-item--lg a{transition:none!important}
 }
 
@@ -2990,7 +2990,7 @@ html[data-dp-theme="light"] .dp-nav-links>li#theme-toggle .dp-theme-toggle{
   .dp-nav-mark{width:28px!important;height:28px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .dp-nav-links>li{animation-play-state:running!important}
+  .dp-nav-links>li{animation:none!important}
   .dp-nav-links>li>a,.dp-nav-mark{transition:none!important}
 }
 
@@ -3034,7 +3034,7 @@ html[data-dp-theme="light"] .dp-nav-links>li#theme-toggle .dp-theme-toggle{
 @keyframes dp-about-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.dp-about-page{width:min(100% - 30px,620px);padding:28px 0 54px}.dp-about-layout{grid-template-columns:1fr;gap:14px}.dp-about-sidebar{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.dp-about-sidebar>.dp-about-sidecard:first-child,.dp-about-sidebar>.dp-about-sidecard:nth-child(2),.dp-about-sidebar>.dp-about-sidecard:last-child{grid-column:1/-1}}
 @media(max-width:480px){.dp-about-card{padding:15px}.dp-about-sidebar{grid-template-columns:1fr}.dp-about-sidebar>.dp-about-sidecard{grid-column:auto!important}.dp-about-timeline article{grid-template-columns:1fr;gap:4px}.dp-about-skills>div{grid-template-columns:1fr;gap:3px}.dp-about-stats{gap:6px}.dp-about-stats>div{padding:10px 7px}.dp-about-stats strong{font-size:1.2rem}}
-@media(prefers-reduced-motion:reduce){.dp-about-card,.dp-about-sidecard{animation-play-state:running!important}}
+@media(prefers-reduced-motion:reduce){.dp-about-card,.dp-about-sidecard{animation:none!important}}
 
 
 /* About page refinement: wider canvas, minimal gaps, clear RAG skill hierarchy */
@@ -3254,7 +3254,7 @@ body:has(.dp-site) .ref-site .ref-hero{
 @media(prefers-reduced-motion:reduce){
   .ref-hero:before,.ref-hero-copy,.ref-hero-copy>*,
   .ref-portrait-panel,.ref-portrait-panel:before,.ref-portrait-panel:after,
-  .ref-portrait-main,.ref-portrait-main img{animation-play-state:running!important;transition:none!important}
+  .ref-portrait-main,.ref-portrait-main img{animation:none!important;transition:none!important}
 }
 
 
@@ -3405,7 +3405,7 @@ body:has(.dp-site) .dp-nav-mark{width:28px!important;height:28px!important}
   body:has(.dp-site) .dp-nav-links>li,
   body:has(.dp-site) .dp-nav-links>li>a,
   body:has(.dp-site) .dp-nav-links>li>a:after{
-    animation-play-state:running!important;transition:none!important;
+    animation:none!important;transition:none!important;
   }
 }
 
@@ -3528,7 +3528,7 @@ body:has(.dp-site) .dp-nav-mark{width:28px!important;height:28px!important}
  .dp-themes-foot{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){
- .dp-research-themes:before,.dp-theme-card,.dp-theme-card .dp-theme-index i{animation-play-state:running!important;transition:none!important}
+ .dp-research-themes:before,.dp-theme-card,.dp-theme-card .dp-theme-index i{animation:none!important;transition:none!important}
  .dp-theme-card{opacity:1!important;transform:none!important}
 }
 
@@ -3648,7 +3648,7 @@ body:has(.dp-site) .dp-nav-mark{width:28px!important;height:28px!important}
  .dp-contact-meta>div{grid-template-columns:58px minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){
- .dp-contact-form-card,.dp-contact-links a,.dp-contact-form-card button{animation-play-state:running!important;transition:none!important}
+ .dp-contact-form-card,.dp-contact-links a,.dp-contact-form-card button{animation:none!important;transition:none!important}
 }
 
 
@@ -3798,7 +3798,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
 }
 @media(prefers-reduced-motion:reduce){
   body:before,.dp-contact-page:before,.dp-contact-details,.dp-contact-form-card,
-  button,.btn{animation-play-state:running!important;transition:none!important}
+  button,.btn{animation:none!important;transition:none!important}
 }
 
 
@@ -3913,7 +3913,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
 }
 @media(prefers-reduced-motion:reduce){
   .page__footer:before,.dp-footer-identity,.dp-footer-nav,.dp-footer-profiles,
-  .dp-footer-name,.dp-footer-nav a,.dp-footer-profiles a{animation-play-state:running!important;transition:none!important}
+  .dp-footer-name,.dp-footer-nav a,.dp-footer-profiles a{animation:none!important;transition:none!important}
 }
 
 
@@ -4004,7 +4004,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
   .dp-footer-bottom{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .dp-footer-identity,.dp-footer-profiles{animation-play-state:running!important}
+  .dp-footer-identity,.dp-footer-profiles{animation:none!important}
   .dp-footer-profiles a,.dp-footer-profiles a:after{transition:none!important}
 }
 
@@ -4123,7 +4123,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
   .dp-nav-word{font-size:12px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .dp-nav-links>li{animation-play-state:running!important}
+  .dp-nav-links>li{animation:none!important}
   .dp-nav-links>li>a,.dp-nav-mark{transition:none!important}
 }
 
@@ -4176,7 +4176,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
   to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
 }
 @media(prefers-reduced-motion:reduce){
-  .dp-footer-identity,.dp-footer-profiles{animation-play-state:running!important}
+  .dp-footer-identity,.dp-footer-profiles{animation:none!important}
 }
 
 
@@ -4269,7 +4269,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
   .hud-bottom span:last-child{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .af-car-wrap,.ev-wheel,.af-car-wrap:before{animation-play-state:running!important}
+  .af-car-wrap,.ev-wheel,.af-car-wrap:before{animation:none!important}
 }
 
 
@@ -4324,7 +4324,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
  .dp-research-results span{font-size:7px}.dp-research-results strong{font-size:20px}
  .dp-research-results small{font-size:8px}.dp-research-theme-grid{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){.dp-research-feature,.research-detail .rd-figure{animation-play-state:running!important}.dp-research-steps article,.dp-research-link,.dp-research-theme-grid article{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.dp-research-feature,.research-detail .rd-figure{animation:none!important}.dp-research-steps article,.dp-research-link,.dp-research-theme-grid article{transition:none!important}}
 
 
 /* Study 02 — cognitive digital twin abstract presentation */
@@ -4413,7 +4413,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
   .rd-abstract-metrics>div{padding:10px}
 }
 @media(prefers-reduced-motion:reduce){
-  .rd-abstract,.rd-abstract:before{animation-play-state:running!important}
+  .rd-abstract,.rd-abstract:before{animation:none!important}
   .rd-abstract-metrics>div{transition:none!important}
 }
 
@@ -4554,7 +4554,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
   .research-detail .rd-back{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){
-  .research-detail:before{animation-play-state:running!important}
+  .research-detail:before{animation:none!important}
   .research-detail .rd-tags span{transition:none!important}
 }
 
@@ -4589,7 +4589,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
 @keyframes rdScan{0%{left:-30%;opacity:0}20%{opacity:1}100%{left:115%;opacity:.15}}
 @media(max-width:760px){.research-detail .rd-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.research-detail .rd-flow:before{display:none}.research-detail .rd-flow-step{padding:0 10px 12px}}
 @media(max-width:420px){.research-detail .rd-visual-summary{padding:17px}.research-detail .rd-flow-step strong{font-size:.7rem}.research-detail .rd-flow-step small{font-size:.61rem}}
-@media(prefers-reduced-motion:reduce){.research-detail .rd-visual-summary:after,.research-detail .rd-flow:before,.research-detail .rd-flow-step>span{animation-play-state:running!important}.research-detail .rd-flow-step{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.research-detail .rd-visual-summary:after,.research-detail .rd-flow:before,.research-detail .rd-flow-step>span{animation:none!important}.research-detail .rd-flow-step{transition:none!important}}
 
 /* Keep research copy readable: preserve whole words and natural paragraph flow */
 .research-detail,
@@ -4649,7 +4649,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
 @keyframes hbScan{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
 @keyframes hbSensor{0%{box-shadow:0 0 0 0 rgba(184,246,107,.42)}100%{box-shadow:0 0 0 13px rgba(184,246,107,0)}}
 @media(max-width:640px){.pd-human,.hb-robot{width:170px}.hb-monitor{right:7%;transform:scale(.82);transform-origin:right center}.pd-brain-pulse{left:calc(50% + 35px)}}
-@media(prefers-reduced-motion:reduce){.pd-body,.pd-tremor,.pd-signal,.pd-brain-pulse i,.hb-arm,.hb-eye,.hb-monitor i,.hb-monitor:after,.hb-sensor{animation-play-state:running!important}}
+@media(prefers-reduced-motion:reduce){.pd-body,.pd-tremor,.pd-signal,.pd-brain-pulse i,.hb-arm,.hb-eye,.hb-monitor i,.hb-monitor:after,.hb-sensor{animation:none!important}}
 
 
 /* Continuous, clearly visible motion for the two biomedical study cards.
@@ -5040,7 +5040,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
 @keyframes pubOrbit{to{transform:rotate(360deg)}}
 @keyframes pubCardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:720px){.pub-page{width:calc(100% - 28px);margin-bottom:40px}.pub-hero{min-height:350px;padding:39px 20px 22px;border-radius:12px}.pub-hero h1{font-size:clamp(52px,15vw,76px)}.pub-intro{font-size:13px}.pub-hero-bottom{gap:15px;flex-wrap:wrap;margin-top:30px}.pub-stat strong{font-size:17px}.pub-scholar-cta{margin-left:0;padding:10px 12px}.pub-library{padding-top:43px}.pub-library-head{align-items:start;flex-direction:column}.pub-controls{top:4px;padding:10px}.pub-filters{gap:5px}.pub-filters button{padding:7px 8px;font-size:8px}.pub-results-line span:last-child{display:none}.pub-grid{grid-template-columns:1fr;gap:10px}.pub-card{min-height:190px;padding:16px}.pub-card h3{font-size:16px}.pub-bottom-cta{align-items:flex-start;flex-direction:column;padding:20px}.pub-bottom-cta>a{margin:0}.pub-hero-orbit{right:-160px}.pub-orbit-two{right:20px}}
-@media(prefers-reduced-motion:reduce){.pub-page *{animation-play-state:running!important;scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.pub-page *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
 
 /* EXPERIENCE — research and engineering timeline */
@@ -5091,7 +5091,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
 .xp-footer-cta>a{white-space:nowrap}
 @keyframes xpPulse{0%,100%{opacity:.55}50%{opacity:1;filter:brightness(1.5)}}@keyframes xpRotate{to{transform:rotate(360deg)}}@keyframes xpLineIn{from{scale:1 0}to{scale:1 1}}@keyframes xpEntryIn{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}
 @media(max-width:700px){.xp-page{width:calc(100% - 28px);margin-bottom:42px}.xp-hero{padding:38px 19px 22px;border-radius:11px}.xp-hero h1{font-size:clamp(48px,14vw,70px)}.xp-hero>p{font-size:12px}.xp-hero-meta{gap:17px;flex-wrap:wrap}.xp-hero-meta strong{font-size:19px}.xp-hero-meta>a{margin-left:0}.xp-section{padding-top:42px}.xp-section-head{align-items:flex-start;flex-direction:column}.xp-head-note{font-size:6px}.xp-timeline{margin-left:5px;padding-left:25px}.xp-marker{left:-25px}.xp-entry-card{padding:17px}.xp-entry-card h3,.xp-job h3{font-size:18px}.xp-entry-top{align-items:flex-start;flex-direction:column;gap:5px}.xp-industry-grid{grid-template-columns:1fr}.xp-job-wide{grid-column:auto}.xp-job{padding:18px}.xp-footer-cta{align-items:flex-start;flex-direction:column;padding:19px}.xp-footer-cta>a{margin-left:0}.xp-orbit{right:-190px}.xp-orbit-b{right:5px}}
-@media(prefers-reduced-motion:reduce){.xp-page *{animation-play-state:running!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.xp-page *{animation:none!important;transition:none!important}}
 
 
 /* EXPERIENCE PAGE — full-width layout, refined rhythm and ambient motion */
@@ -5146,7 +5146,7 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
   .xp-footer-cta{margin-top:27px}
 }
 @media(prefers-reduced-motion:reduce){
-  .xp-page *,.xp-page *:before,.xp-page *:after{animation-play-state:running!important;transition:none!important;scroll-behavior:auto!important}
+  .xp-page *,.xp-page *:before,.xp-page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
 
@@ -5335,7 +5335,7 @@ body:has(.dp-about-page) .page__inner-wrap{max-width:none!important}
 }
 @media(prefers-reduced-motion:reduce){
  .dp-about-page:before,.dp-about-page:after,.dp-about-heading:after,.dp-about-kicker,
- .dp-about-card:after,.dp-about-sidecard:after,.dp-about-featured-skill:after{animation-play-state:running!important}
+ .dp-about-card:after,.dp-about-sidecard:after,.dp-about-featured-skill:after{animation:none!important}
  .dp-about-card,.dp-about-sidecard,.dp-about-tags span,.dp-about-tool-grid article,
  .dp-about-timeline article,.dp-about-sidecard>a{transition:none!important}
 }
@@ -5486,7 +5486,7 @@ body:has(.dp-research-overview) .page__content{padding:0!important;margin:0!impo
 }
 @media(prefers-reduced-motion:reduce){
  .dp-research-overview:before,.dp-research-overview:after,.dp-research-feature:before,
- .dp-research-diagram:after,.dp-research-steps article:after{animation-play-state:running!important}
+ .dp-research-diagram:after,.dp-research-steps article:after{animation:none!important}
  .dp-research-theme-grid article,.dp-research-results>div,.dp-research-link{transition:none!important}
 }
 
@@ -5647,7 +5647,7 @@ body:has(.research-detail) .rd-back{margin-top:24px!important;padding-top:14px!i
  body:has(.research-detail) .rd-visual-summary:after,
  body:has(.research-detail) .rd-abstract:after,
  body:has(.research-detail) .rd-project-overview:after,
- body:has(.research-detail) .rd-flow-step{animation-play-state:running!important}
+ body:has(.research-detail) .rd-flow-step{animation:none!important}
  body:has(.research-detail) .rd-flow-step,
  body:has(.research-detail) .rd-overview-grid article,
  body:has(.research-detail) .rd-abstract-metrics>div,
@@ -5805,7 +5805,7 @@ body:has(.research-detail) .rd-action-list li:before{content:"";position:absolut
  body:has(.research-detail) .rd-study-nav a,
  body:has(.research-detail) .rd-study-nav a:before,
  body:has(.research-detail) .rd-study-nav a:after,
- body:has(.research-detail) .rd-content-section{animation-play-state:running!important;transition:none!important}
+ body:has(.research-detail) .rd-content-section{animation:none!important;transition:none!important}
 }
 
 
@@ -5910,7 +5910,7 @@ body:has(.pub-page) .pub-search:focus-within{border-color:rgba(101,217,210,.65);
  body:has(.pub-page) .pub-scholar-cta,
  body:has(.pub-page) .pub-bottom-cta>a,
  body:has(.pub-page) .pub-card:after,
- body:has(.pub-page) .pub-card-glow{animation-play-state:running!important}
+ body:has(.pub-page) .pub-card-glow{animation:none!important}
 }
 
 
@@ -5965,142 +5965,5 @@ body:has(.pub-page) .pub-search:focus-within{border-color:rgba(101,217,210,.65);
  .dp-selected-pub-footer{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){
- .dp-selected-publications:before,.dp-selected-pub-index i,.dp-selected-pub-visual:before,.dp-energy-orbit,.dp-energy-core,.dp-energy-node,.dp-energy-pulse{animation-play-state:running!important}
-}
-
-
-/* =========================================================
-   DIPTA PAUL PORTFOLIO — FULL-BLEED, ALL-DEVICE LAYOUT
-   Shared homepage canvas: edge-to-edge sections, no outer
-   gutters, stable responsive sizing, persistent visual motion.
-   ========================================================= */
-html:has(body .dp-site),
-body:has(.dp-site){
-  width:100%!important;
-  max-width:100%!important;
-  margin:0!important;
-  overflow-x:hidden!important;
-}
-body:has(.dp-site) #main,
-body:has(.dp-site) .page,
-body:has(.dp-site) .page__inner-wrap,
-body:has(.dp-site) .page__content{
-  display:block!important;
-  float:none!important;
-  width:100%!important;
-  max-width:none!important;
-  margin:0!important;
-  padding:0!important;
-}
-body:has(.dp-site) .masthead__inner-wrap{
-  width:100%!important;
-  max-width:none!important;
-  margin:0!important;
-  padding-left:clamp(12px,2vw,28px)!important;
-  padding-right:clamp(12px,2vw,28px)!important;
-}
-.dp-site.ref-site{
-  position:relative!important;
-  left:50%!important;
-  width:100vw!important;
-  max-width:100vw!important;
-  margin-left:-50vw!important;
-  margin-right:-50vw!important;
-  padding:0!important;
-  overflow:hidden!important;
-}
-.ref-site .ref-hero,
-.ref-site .ref-section,
-.ref-site .ref-contact,
-.ref-site .ref-footer,
-.ref-site .ref-constellation-card{
-  width:100%!important;
-  max-width:none!important;
-  margin-left:0!important;
-  margin-right:0!important;
-  box-sizing:border-box!important;
-}
-.ref-site .ref-hero,
-.ref-site .ref-section,
-.ref-site .ref-contact,
-.ref-site .ref-footer{
-  padding-left:clamp(12px,1.8vw,26px)!important;
-  padding-right:clamp(12px,1.8vw,26px)!important;
-}
-.ref-site .ref-constellation-card{
-  margin-top:0!important;
-  margin-bottom:0!important;
-  border-radius:0!important;
-  padding-left:clamp(14px,2vw,30px)!important;
-  padding-right:clamp(14px,2vw,30px)!important;
-}
-.ref-site > section{
-  margin-top:0!important;
-  margin-bottom:0!important;
-}
-.ref-site .ref-section-head,
-.ref-site .impact-metrics,
-.ref-site .impact-dashboard,
-.ref-site .dp-themes-grid,
-.ref-site .ref-work-grid,
-.ref-site .dp-selected-pub-grid{
-  width:100%!important;
-  max-width:none!important;
-  min-width:0!important;
-}
-.ref-site .impact-dashboard,
-.ref-site .impact-metrics,
-.ref-site .dp-themes-grid,
-.ref-site .ref-work-grid,
-.ref-site .dp-selected-pub-grid{
-  box-sizing:border-box!important;
-}
-.ref-site img,
-.ref-site svg,
-.ref-site canvas{
-  max-width:100%;
-}
-@media(max-width:760px){
-  .ref-site .ref-hero,
-  .ref-site .ref-section,
-  .ref-site .ref-contact,
-  .ref-site .ref-footer{
-    padding-left:12px!important;
-    padding-right:12px!important;
-  }
-  .ref-site .ref-constellation-card{
-    padding-left:12px!important;
-    padding-right:12px!important;
-  }
-}
-@media(max-width:420px){
-  .ref-site .ref-hero,
-  .ref-site .ref-section,
-  .ref-site .ref-contact,
-  .ref-site .ref-footer,
-  .ref-site .ref-constellation-card{
-    padding-left:10px!important;
-    padding-right:10px!important;
-  }
-}
-
-/* Explicitly keep the existing visual motion running on desktop,
-   laptop, tablet and mobile even when reduced-motion is enabled. */
-@media(prefers-reduced-motion:reduce){
-  .ref-site *,
-  .ref-site *:before,
-  .ref-site *:after{
-    animation-play-state:running!important;
-  }
-  .ref-site .constellation-globe svg{animation:profileGlobeRotate 48s linear infinite!important}
-  .ref-site .constellation-orbit{animation:profileOrbitDrift 18s linear infinite!important}
-  .ref-site .constellation-orbit.orbit-two{animation:profileOrbitDrift 26s linear infinite reverse!important}
-  .ref-site .profile-globe-points circle{animation:profilePointPulse 3s ease-in-out infinite!important}
-  .ref-site .impact-radar-ring-one{animation:impactOrbit 11s linear infinite!important}
-  .ref-site .impact-radar-ring-two{animation:impactOrbit 16s linear infinite reverse!important}
-  .ref-site .impact-radar-ring-three{animation:impactOrbit 22s linear infinite!important}
-  .ref-site .impact-radar-core{animation:impactCorePulse 3.8s ease-in-out infinite!important}
-  .ref-site .impact-radar-node{animation:impactNodeFloat 4s ease-in-out infinite!important}
-  .ref-site .impact-radar-sweep{animation:impactSweep 8s linear infinite!important}
-  .ref-site .impact-area-list>div>i{animation:impactAreaPulse 2.8s ease-in-out infinite!important}
+ .dp-selected-publications:before,.dp-selected-pub-index i,.dp-selected-pub-visual:before,.dp-energy-orbit,.dp-energy-core,.dp-energy-node,.dp-energy-pulse{animation:none!important}
 }
