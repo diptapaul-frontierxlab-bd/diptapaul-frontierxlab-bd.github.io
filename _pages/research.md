@@ -24,21 +24,8 @@ author_profile: false
       <figcaption>Figure 1. Adaptive fuzzy MPC architecture, redrawn from the supplied research diagram. Arrows distinguish signal flow, adaptive weighting, fuzzy-inference output and feedback.</figcaption>
     </figure>
 
-    <h4>How the architecture works</h4>
-    <div class="dp-research-steps">
-      <article><span>01</span><div><strong>Reference activity calculation</strong><p>Changes in the desired lateral path and heading are combined into a reference-activity measure, which scales the MPC tracking-weight matrix Q(k).</p></div></article>
-      <article><span>02</span><div><strong>Fuzzy steering-rate adaptation</strong><p>Estimated road friction (μ̂) and lateral tracking error (ey) enter a Mamdani fuzzy inference system to produce the adaptive steering-rate weight Ws.</p></div></article>
-      <article><span>03</span><div><strong>Friction-dependent vehicle model</strong><p>The dynamic bicycle model adjusts front and rear cornering stiffness with estimated friction and predicts the states ey, vy, eψ and yaw rate r.</p></div></article>
-      <article><span>04</span><div><strong>Constrained MPC and feedback</strong><p>The optimizer balances path-tracking error and steering-rate effort subject to steering-angle and steering-rate constraints. The steering actuator applies the command, and vehicle measurements close the feedback loop.</p></div></article>
-    </div>
+    <p class="dp-research-summary">In this framework, reference-path activity adjusts the MPC tracking priorities, while estimated road friction and lateral error guide fuzzy adaptation of the steering-rate penalty. A friction-aware vehicle model predicts motion, and constrained MPC generates steering commands using feedback from the vehicle states.</p>
 
-    <div class="dp-research-results">
-      <div><span>AFMPC · DRY ROAD</span><strong>0.1459</strong><small>Reported RMSE</small></div>
-      <div><span>AFMPC · WET ROAD</span><strong>0.1661</strong><small>Reported RMSE</small></div>
-      <div><span>AFMPC · SLIPPERY ROAD</span><strong>0.1728</strong><small>Reported RMSE</small></div>
-    </div>
-    <p class="dp-research-note">The reported controller comparison gives RMSE values of 0.2150 for PID, 0.1680 for conventional MPC and 0.1460 for AFMPC. These are simulation results; they do not establish real-vehicle performance or safety.</p>
-    <a class="dp-research-link" href="{{ '/research/adaptive-fuzzy-mpc-lane-keeping/' | relative_url }}">Read the full AFMPC research case study ↗</a>
   </section>
 
   <section class="dp-research-directions">
