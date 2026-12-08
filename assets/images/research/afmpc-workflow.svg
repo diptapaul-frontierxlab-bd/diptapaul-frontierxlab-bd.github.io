@@ -1,64 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
-<title id="title">AFMPC autonomous lane-keeping workflow</title>
-<desc id="desc">Conceptual workflow showing road condition and lane reference entering a vehicle simulation, tracking error feeding an adaptive fuzzy model predictive controller, steering command returning to vehicle dynamics, and PID and MPC used as comparison controllers.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc">
+<title id="title">Adaptive fuzzy model predictive control architecture for autonomous lane keeping</title>
+<desc id="desc">Architecture diagram showing reference trajectory activity calculation and adaptive MPC tracking weights; road-friction estimation and lateral tracking error enter fuzzy inference to adapt steering-rate weight; a friction-dependent dynamic bicycle model predicts vehicle motion; constrained MPC optimization generates steering commands; vehicle feedback includes lateral error, lateral velocity, heading error and yaw rate.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d32"/><stop offset="1" stop-color="#172b43"/></linearGradient>
-  <linearGradient id="ctrl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f169"/><stop offset="1" stop-color="#9bcf48"/></linearGradient>
-  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#c8f169"/></marker>
-  <marker id="mutedArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#8da3bb"/></marker>
-  <style>
-    .h{font:700 25px Arial,sans-serif;fill:#f4f7fb}.sub{font:400 16px Arial,sans-serif;fill:#b9c7d8}
-    .box{fill:#203751;stroke:#54708d;stroke-width:2}.ctrl{fill:url(#ctrl);stroke:#e1f7b4;stroke-width:2}
-    .txt{font:700 19px Arial,sans-serif;fill:#f5f8fc;text-anchor:middle}.small{font:400 15px Arial,sans-serif;fill:#d0dbea;text-anchor:middle}
-    .dark{font:700 20px Arial,sans-serif;fill:#182638;text-anchor:middle}.darksmall{font:400 15px Arial,sans-serif;fill:#26394c;text-anchor:middle}
-    .line{fill:none;stroke:#c8f169;stroke-width:4;marker-end:url(#arrow)}.muted{fill:none;stroke:#8da3bb;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#mutedArrow)}
-  </style>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09141d"/><stop offset="1" stop-color="#10232c"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173b66"/><stop offset="1" stop-color="#102944"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#234c25"/><stop offset="1" stop-color="#142d20"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7a390b"/><stop offset="1" stop-color="#44230f"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#44306e"/><stop offset="1" stop-color="#261e46"/></linearGradient>
+ <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#c7d6d8"/></marker>
+ <marker id="greenArr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#a8e85d"/></marker>
+ <marker id="blueArr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#59a7ff"/></marker>
+ <style>
+  .title{font:700 25px Arial,sans-serif;fill:#edf5f1}.subtitle{font:13px Arial,sans-serif;fill:#9eb5b5}
+  .head{font:700 15px Arial,sans-serif;fill:#f4f8f5}.body{font:12px Arial,sans-serif;fill:#d2e0dc}
+  .small{font:11px Arial,sans-serif;fill:#a9bfbd}.eq{font:italic 15px Georgia,serif;fill:#f2f7ed}
+  .box{stroke-width:1.5;rx:10}.flow{fill:none;stroke:#c7d6d8;stroke-width:2.2;marker-end:url(#arr)}
+  .adaptive{fill:none;stroke:#a8e85d;stroke-width:2.5;marker-end:url(#greenArr)}
+  .fuzzy{fill:none;stroke:#59a7ff;stroke-width:2.5;marker-end:url(#blueArr)}
+  .feedback{fill:none;stroke:#a8e85d;stroke-width:2;stroke-dasharray:7 6;marker-end:url(#greenArr)}
+ </style>
 </defs>
-<rect width="1200" height="560" rx="24" fill="url(#bg)"/>
-<text x="54" y="55" class="h">Adaptive Fuzzy MPC for Autonomous Lane Keeping</text>
-<text x="54" y="84" class="sub">Conceptual methodology schematic · simulation-level workflow</text>
+<rect width="1200" height="790" rx="18" fill="url(#bg)"/>
+<path d="M24 74H1176" stroke="#35505a" stroke-width="1"/>
+<text x="34" y="38" class="title">Adaptive Fuzzy MPC · Autonomous Lane Keeping</text>
+<text x="35" y="59" class="subtitle">Reference-aware tracking weights · friction-adaptive steering penalty · constrained predictive control</text>
 
-<rect x="55" y="155" width="205" height="115" rx="16" class="box"/>
-<text x="157" y="195" class="txt">Driving scenario</text>
-<text x="157" y="224" class="small">Lane reference</text>
-<text x="157" y="247" class="small">Dry · Wet · Slippery</text>
+<!-- Top row: reference and adaptive tracking weights -->
+<rect x="30" y="105" width="190" height="142" class="box" fill="#142635" stroke="#557a9b"/>
+<text x="48" y="132" class="head">Reference trajectory</text>
+<text x="48" y="161" class="eq">yref(k), ψref(k)</text>
+<text x="48" y="188" class="body">Desired path / heading</text>
+<path d="M55 222 Q90 190 125 202 T195 184" stroke="#b8f66b" stroke-width="2.5" fill="none"/>
+<path d="M55 226 Q90 194 125 206 T195 188" stroke="#65d9d2" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
 
-<rect x="345" y="155" width="220" height="115" rx="16" class="box"/>
-<text x="455" y="195" class="txt">Vehicle simulation</text>
-<text x="455" y="224" class="small">Vehicle / lane model</text>
-<text x="455" y="247" class="small">Lateral response</text>
+<rect x="250" y="105" width="215" height="142" class="box" fill="url(#blue)" stroke="#4b86c2"/>
+<path d="M250 115Q250 105 260 105H455Q465 105 465 115V139H250Z" fill="#24558a"/>
+<text x="267" y="128" class="head">1 · Reference activity</text>
+<text x="272" y="171" class="eq">ract = |ẏref| + |ψ̇ref|</text>
+<text x="272" y="198" class="eq">Aref = ract / (ract + Ath)</text>
+<text x="272" y="224" class="small">Aref ∈ [0, 1]</text>
 
-<rect x="655" y="130" width="270" height="165" rx="18" class="ctrl"/>
-<text x="790" y="172" class="dark">AFMPC controller</text>
-<text x="790" y="208" class="darksmall">Model predictive control</text>
-<text x="790" y="235" class="darksmall">Fuzzy adaptation layer</text>
-<text x="790" y="262" class="darksmall">Steering command</text>
+<rect x="495" y="105" width="265" height="142" class="box" fill="url(#green)" stroke="#8fc84c"/>
+<path d="M495 115Q495 105 505 105H750Q760 105 760 115V139H495Z" fill="#43851b"/>
+<text x="512" y="128" class="head">2 · Adaptive Q-weight</text>
+<text x="514" y="169" class="eq">Scale = 1 + αQ(Ws − 1)Aref</text>
+<text x="514" y="195" class="body">Q(k) = diag(Qey, Qeψ, Qr)</text>
+<text x="514" y="221" class="small">Reference-activity-aware tracking penalty</text>
 
-<rect x="1010" y="155" width="145" height="115" rx="16" class="box"/>
-<text x="1082" y="195" class="txt">Vehicle</text>
-<text x="1082" y="224" class="small">Steering</text>
-<text x="1082" y="247" class="small">response</text>
+<rect x="790" y="105" width="380" height="142" class="box" fill="url(#orange)" stroke="#e88b38"/>
+<path d="M790 115Q790 105 800 105H1160Q1170 105 1170 115V139H790Z" fill="#b9550c"/>
+<text x="809" y="128" class="head">5 · MPC optimization</text>
+<text x="810" y="166" class="eq">minimize tracking error + steering-rate cost</text>
+<text x="810" y="192" class="body">Subject to steering-angle and steering-rate limits</text>
+<text x="810" y="219" class="small">Prediction horizon Np · Control horizon Nc · Sample time Ts</text>
 
-<path d="M260 212 H345" class="line"/>
-<path d="M565 212 H655" class="line"/>
-<path d="M925 212 H1010" class="line"/>
+<path d="M220 176H245" class="flow"/>
+<path d="M465 176H490" class="adaptive"/>
+<path d="M760 176H785" class="adaptive"/>
 
-<path d="M1082 270 V365 H455 V270" class="muted"/>
-<text x="770" y="353" class="sub" text-anchor="middle">Feedback: simulated vehicle response</text>
+<!-- Middle row: friction estimate and fuzzy steering-rate weight -->
+<rect x="30" y="310" width="205" height="122" class="box" fill="#17242b" stroke="#82929b"/>
+<text x="48" y="339" class="head">Road condition</text>
+<text x="48" y="360" class="head">estimation</text>
+<text x="48" y="393" class="eq">μ̂</text>
+<text x="82" y="393" class="body">Estimated friction</text>
+<text x="48" y="415" class="small">Sensors / estimator</text>
 
-<rect x="345" y="410" width="220" height="82" rx="14" class="box"/>
-<text x="455" y="445" class="txt">PID baseline</text>
-<text x="455" y="470" class="small">Comparative evaluation</text>
-<rect x="655" y="410" width="220" height="82" rx="14" class="box"/>
-<text x="765" y="445" class="txt">MPC baseline</text>
-<text x="765" y="470" class="small">Comparative evaluation</text>
-<rect x="965" y="410" width="190" height="82" rx="14" class="box"/>
-<text x="1060" y="445" class="txt">RMSE analysis</text>
-<text x="1060" y="470" class="small">Controller comparison</text>
-<path d="M565 451 H655" class="muted"/>
-<path d="M875 451 H965" class="muted"/>
-<path d="M790 295 V390 H1060 V410" class="muted"/>
+<rect x="275" y="290" width="275" height="162" class="box" fill="url(#blue)" stroke="#4b86c2"/>
+<path d="M275 300Q275 290 285 290H540Q550 290 550 300V324H275Z" fill="#24558a"/>
+<text x="292" y="313" class="head">3 · Fuzzy steering-rate adaptation</text>
+<text x="296" y="354" class="body">Inputs:</text>
+<text x="310" y="379" class="eq">μ̂</text><text x="340" y="379" class="body">Estimated road friction</text>
+<text x="310" y="404" class="eq">ey</text><text x="340" y="404" class="body">Lateral tracking error</text>
+<text x="296" y="434" class="small">Mamdani fuzzy inference → Ws</text>
 
-<text x="55" y="530" class="sub">Schematic only: detailed vehicle parameters, fuzzy rules, MPC horizons and solver settings are not specified in the public project record.</text>
-<g aria-label="Animated signal flow"><circle r="5" fill="#d5f78b" opacity=".95"><animateMotion dur="6s" repeatCount="indefinite" path="M260 212 H345 H565 H655 H925 H1010"/></circle><circle r="3" fill="#65d9d2" opacity=".9"><animateMotion dur="6s" begin="2s" repeatCount="indefinite" path="M1082 270 V365 H455 V270"/></circle></g>
+<rect x="590" y="310" width="170" height="122" class="box" fill="#142635" stroke="#59a7ff"/>
+<text x="607" y="340" class="head">Adaptive weight</text>
+<text x="613" y="374" class="eq">Ws</text>
+<text x="607" y="398" class="body">0 &lt; Ws ≤ Wsmax</text>
+<text x="607" y="418" class="small">RΔu = Ws RΔu nom</text>
+
+<path d="M235 370H270" class="flow"/>
+<path d="M550 370H585" class="fuzzy"/>
+<path d="M675 310V268H690V252" class="fuzzy"/>
+<text x="695" y="282" class="small">RΔu → MPC cost</text>
+
+<!-- Bottom row: dynamic bicycle model, feedback and vehicle -->
+<rect x="30" y="520" width="355" height="205" class="box" fill="#202b35" stroke="#9aa7b1"/>
+<path d="M30 530Q30 520 40 520H375Q385 520 385 530V555H30Z" fill="#596672"/>
+<text x="48" y="544" class="head">4 · Friction-dependent dynamic bicycle model</text>
+<text x="52" y="588" class="eq">Cf = μ̂ Cf0</text>
+<text x="205" y="588" class="eq">Cr = μ̂ Cr0</text>
+<text x="52" y="620" class="body">State vector</text>
+<text x="160" y="620" class="eq">x = [ey, vy, eψ, r]ᵀ</text>
+<text x="52" y="654" class="body">Discrete state-space model</text>
+<text x="52" y="680" class="eq">x(k+1) = Ad(μ̂)x(k) + Bd(μ̂)δ(k)</text>
+<text x="52" y="706" class="small">Output: y = [ey, vy, eψ, r]ᵀ</text>
+
+<rect x="430" y="548" width="260" height="150" class="box" fill="#142635" stroke="#65d9d2"/>
+<text x="450" y="578" class="head">Feedback measurements</text>
+<text x="452" y="610" class="body">• ey  · Lateral tracking error</text>
+<text x="452" y="635" class="body">• vy  · Lateral velocity</text>
+<text x="452" y="660" class="body">• eψ · Heading error</text>
+<text x="452" y="685" class="body">• r    · Yaw rate</text>
+
+<rect x="790" y="520" width="380" height="205" class="box" fill="url(#purple)" stroke="#a78be8"/>
+<path d="M790 530Q790 520 800 520H1160Q1170 520 1170 530V555H790Z" fill="#6448a0"/>
+<text x="810" y="544" class="head">Optimal steering output &amp; vehicle dynamics</text>
+<rect x="816" y="578" width="150" height="58" rx="7" fill="#172c39" stroke="#8fb2ba"/>
+<text x="834" y="602" class="body">Optimal control</text><text x="852" y="621" class="eq">δ*(k)</text>
+<path d="M968 607H1000" class="flow"/>
+<rect x="1005" y="578" width="142" height="58" rx="7" fill="#172c39" stroke="#8fb2ba"/>
+<text x="1024" y="602" class="body">Steering actuator</text><text x="1035" y="621" class="small">Constraints enforced</text>
+<path d="M1076 636V660H930V677" class="flow"/>
+<text x="810" y="699" class="small">Vehicle response returns to the feedback loop</text>
+
+<!-- Model / controller information flow -->
+<path d="M132 432V485H207V515" class="flow"/>
+<text x="44" y="477" class="small">friction μ̂</text>
+<path d="M385 622H425" class="flow"/>
+<path d="M690 620H780" class="feedback"/>
+<path d="M790 676H720V745H210V730" class="feedback"/>
+<path d="M430 570H405V470H275V455" class="feedback"/>
+<path d="M385 570H405V260H810V250" class="flow"/>
+<text x="414" y="248" class="small">vehicle state / prediction model</text>
+
+<!-- legend -->
+<path d="M32 758H1168" stroke="#35505a"/>
+<path d="M48 773H88" class="flow"/><text x="98" y="778" class="small">Signal / data flow</text>
+<path d="M270 773H310" class="adaptive"/><text x="320" y="778" class="small">Adaptive weighting</text>
+<path d="M515 773H555" class="fuzzy"/><text x="565" y="778" class="small">Fuzzy inference output</text>
+<path d="M805 773H845" class="feedback"/><text x="855" y="778" class="small">Feedback loop</text>
 </svg>
