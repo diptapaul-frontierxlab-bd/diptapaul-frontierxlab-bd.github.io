@@ -63,7 +63,7 @@ author_profile: false
         </label>
         <button id="dp-contact-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
         <p class="dp-contact-form-note" id="dp-contact-form-note" role="status" aria-live="polite">Your message will be sent to my inbox. You will return to this page after submitting.</p>
-      </form>/form>
+      </form>
     </section>
   </div>
 </div>
