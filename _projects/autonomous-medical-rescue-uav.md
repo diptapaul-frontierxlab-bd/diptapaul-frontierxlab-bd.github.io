@@ -47,5 +47,9 @@ author_profile: false
 
   The system is intended as a research prototype to support emergency-response teams, not to replace professional medical assessment or emergency-service decisions.
 
-  <p class="rd-back"><a href="{{ '/projects/' | relative_url }}">← Back to project archive</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this project ↗</a></p>
+  <nav class="rd-study-nav" aria-label="Previous and next research studies">
+    <a class="rd-study-prev" href="{{ '/research/amr-guard-antimicrobial-stewardship/' | relative_url }}"><span>← PREVIOUS STUDY</span><strong>AMR-Guard · Antimicrobial Stewardship</strong></a>
+    <a class="rd-study-next rd-study-disabled" aria-disabled="true"><span>NEXT STUDY →</span><strong>Latest study in this collection</strong></a>
+  </nav>
+  <p class="rd-back"><a href="{{ '/research/' | relative_url }}">← Research overview</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this research ↗</a></p>
 </div>
