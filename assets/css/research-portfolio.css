@@ -4762,3 +4762,69 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
  .ref-art-uav .uav-target{animation-name:uavTarget!important;animation-duration:2s!important}
  .ref-art-uav .uav-telemetry i{animation-name:uavTelemetry!important;animation-duration:.7s!important}
 }
+
+
+/* Make the Study 05/06 motion unmistakably continuous on desktop and mobile */
+.ref-art-amr,.ref-art-uav{position:relative;overflow:hidden}
+.ref-art-amr:before{
+ content:"";position:absolute;z-index:2;top:0;bottom:0;left:-24%;width:18%;
+ background:linear-gradient(90deg,transparent,rgba(101,217,210,.18),rgba(184,246,107,.24),transparent);
+ filter:blur(3px);pointer-events:none;animation:amrSweep 3.8s linear infinite!important
+}
+.ref-art-amr .amr-orbit-one{animation:amrOrbitStrong 7s linear infinite!important}
+.ref-art-amr .amr-orbit-two{animation:amrOrbitStrong 11s linear infinite reverse!important}
+.ref-art-amr .amr-data{animation:amrDataFlowStrong 2.1s linear infinite!important}
+.ref-art-amr .amr-data-b{animation-delay:.7s!important}
+.ref-art-amr .amr-data-c{animation-delay:1.4s!important}
+.ref-art-amr .amr-core{animation:amrCoreFloatStrong 2.7s ease-in-out infinite!important}
+.ref-art-amr .amr-doc{animation:amrDocFloatStrong 2.2s ease-in-out infinite!important}
+.ref-art-amr .amr-doc-right{animation-delay:1.1s!important}
+.ref-art-uav:before{
+ content:"";position:absolute;z-index:1;left:50%;top:48%;width:175px;height:175px;
+ border:1px solid rgba(184,246,107,.22);border-radius:50%;
+ transform:translate(-50%,-50%);animation:uavRadar 3.2s ease-out infinite!important;pointer-events:none
+}
+.ref-art-uav:after{
+ content:"";position:absolute;z-index:1;left:50%;top:58%;width:150px;height:54px;
+ background:linear-gradient(180deg,rgba(184,246,107,.3),rgba(101,217,210,.03),transparent);
+ clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);
+ transform-origin:50% 0;animation:uavSweepBeam 2.4s ease-in-out infinite!important;pointer-events:none
+}
+.ref-art-uav .uav-craft{animation:uavHoverStrong 2.5s ease-in-out infinite!important}
+.ref-art-uav .uav-prop{transform-box:fill-box!important;transform-origin:50% 50%!important;animation:uavRotorStrong .16s linear infinite!important}
+.ref-art-uav .uav-prop-b{animation-delay:-.08s!important}
+.ref-art-uav .uav-scan{animation:uavScanStrong 1.8s ease-in-out infinite!important}
+.ref-art-uav .uav-target{animation:uavTargetStrong 1.5s ease-out infinite!important}
+.ref-art-uav .uav-camera{animation:uavCameraPulse .7s ease-in-out infinite!important}
+.ref-art-uav .uav-telemetry i{animation:uavTelemetry .45s ease-in-out infinite alternate!important}
+@keyframes amrSweep{0%{left:-24%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:110%;opacity:0}}
+@keyframes amrOrbitStrong{from{transform:translate(-50%,-50%) rotate(-18deg)}to{transform:translate(-50%,-50%) rotate(342deg)}}
+@keyframes amrDataFlowStrong{0%{transform:translateX(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(190px);opacity:0}}
+@keyframes amrCoreFloatStrong{0%,100%{translate:0 3px;scale:1}50%{translate:0 -5px;scale:1.035}}
+@keyframes amrDocFloatStrong{0%,100%{translate:0 3px}50%{translate:0 -7px}}
+@keyframes uavRadar{0%{scale:.35;opacity:0}20%{opacity:.65}100%{scale:1.25;opacity:0}}
+@keyframes uavSweepBeam{0%,100%{rotate:-13deg;opacity:.25}50%{rotate:13deg;opacity:.8}}
+@keyframes uavHoverStrong{0%,100%{translate:0 4px;rotate:-1deg}50%{translate:0 -7px;rotate:1deg}}
+@keyframes uavRotorStrong{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes uavScanStrong{0%,100%{opacity:.2;scale:.75 1}50%{opacity:.9;scale:1.18 1}}
+@keyframes uavTargetStrong{0%{scale:.55;opacity:.15}45%{scale:1.1;opacity:1}100%{scale:1.65;opacity:0}}
+@media(max-width:760px){
+ .ref-art-amr:before{animation-duration:3.2s!important}
+ .ref-art-uav:before{width:145px;height:145px}
+ .ref-art-uav:after{width:126px;height:45px}
+ .ref-art-uav .uav-prop{animation-duration:.16s!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ref-art-amr:before{animation:amrSweep 3.8s linear infinite!important}
+ .ref-art-amr .amr-orbit-one{animation:amrOrbitStrong 7s linear infinite!important}
+ .ref-art-amr .amr-orbit-two{animation:amrOrbitStrong 11s linear infinite reverse!important}
+ .ref-art-amr .amr-data{animation:amrDataFlowStrong 2.1s linear infinite!important}
+ .ref-art-amr .amr-core{animation:amrCoreFloatStrong 2.7s ease-in-out infinite!important}
+ .ref-art-amr .amr-doc{animation:amrDocFloatStrong 2.2s ease-in-out infinite!important}
+ .ref-art-uav:before{animation:uavRadar 3.2s ease-out infinite!important}
+ .ref-art-uav:after{animation:uavSweepBeam 2.4s ease-in-out infinite!important}
+ .ref-art-uav .uav-craft{animation:uavHoverStrong 2.5s ease-in-out infinite!important}
+ .ref-art-uav .uav-prop{animation:uavRotorStrong .16s linear infinite!important}
+ .ref-art-uav .uav-scan{animation:uavScanStrong 1.8s ease-in-out infinite!important}
+ .ref-art-uav .uav-target{animation:uavTargetStrong 1.5s ease-out infinite!important}
+}
