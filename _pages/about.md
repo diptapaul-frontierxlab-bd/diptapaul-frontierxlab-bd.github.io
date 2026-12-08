@@ -100,7 +100,6 @@ author_profile: false
       <section class="dp-about-sidecard dp-about-contact">
         <h2>Contact</h2>
         <a href="mailto:pauldiptaofficial@gmail.com">pauldiptaofficial@gmail.com ↗</a>
-        <a href="https://diptapaul-frontierxlab-bd.github.io/cv/">Academic CV ↗</a>
       </section>
     </aside>
   </div>
