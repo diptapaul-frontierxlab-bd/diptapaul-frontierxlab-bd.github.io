@@ -39,7 +39,11 @@ author_profile: false
 
     <section class="dp-contact-form-card" aria-labelledby="dp-contact-form-title">
       <h2 id="dp-contact-form-title">Send a message</h2>
-      <form id="dp-contact-form" action="https://formsubmit.co/ajax/pauldiptaofficial@gmail.com" method="POST">
+      <form id="dp-contact-form" action="https://formsubmit.co/pauldiptaofficial@gmail.com" method="POST">
+        <input type="hidden" name="_next" value="https://diptapaul-frontierxlab-bd.github.io/contact/?sent=1">
+        <input type="hidden" name="_subject" value="New message from Dipta Paul's portfolio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_url" value="https://diptapaul-frontierxlab-bd.github.io/contact/">
         <div class="dp-contact-fields">
           <label>Name
             <input type="text" name="name" autocomplete="name" placeholder="Your name" maxlength="120" required>
@@ -58,74 +62,22 @@ author_profile: false
           <input type="text" name="_honey" tabindex="-1" autocomplete="off">
         </label>
         <button id="dp-contact-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
-        <p class="dp-contact-form-note" id="dp-contact-form-note" role="status" aria-live="polite">Your message will be sent securely to my inbox. You can stay on this page.</p>
-      </form>
+        <p class="dp-contact-form-note" id="dp-contact-form-note" role="status" aria-live="polite">Your message will be sent to my inbox. You will return to this page after submitting.</p>
+      </form>/form>
     </section>
   </div>
 </div>
 
 <script>
 (function(){
-  var form=document.getElementById('dp-contact-form');
-  if(!form || form.dataset.ready) return;
-  form.dataset.ready='1';
-
-  var button=document.getElementById('dp-contact-submit');
+  var params=new URLSearchParams(window.location.search);
   var note=document.getElementById('dp-contact-form-note');
-  var originalButton=button.textContent;
-
-  form.addEventListener('submit',async function(event){
-    event.preventDefault();
-    if(!form.reportValidity()) return;
-
-    var fields=new FormData(form);
-    var name=String(fields.get('name')||'').trim();
-    var email=String(fields.get('email')||'').trim();
-    var subject=String(fields.get('subject')||'').trim() || 'New portfolio message from '+name;
-    var message=String(fields.get('message')||'').trim();
-    var honey=String(fields.get('_honey')||'').trim();
-
-    if(honey) return;
-
-    button.disabled=true;
-    button.textContent='Sending…';
-    note.className='dp-contact-form-note';
-    note.textContent='Sending your message securely…';
-
-    try{
-      var response=await fetch(form.action,{
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'Accept':'application/json'
-        },
-        body:JSON.stringify({
-          name:name,
-          email:email,
-          subject:subject,
-          message:message,
-          _subject:'Portfolio contact: '+subject,
-          _template:'table',
-          _url:window.location.href
-        })
-      });
-      var result=await response.json();
-
-      if(!response.ok || String(result.success)!=='true'){
-        throw new Error(result.message || 'The message could not be sent. Please try again.');
-      }
-
-      form.reset();
-      note.className='dp-contact-form-note is-success';
-      note.textContent='Message sent successfully. Thank you for reaching out — I will get back to you by email.';
-      button.textContent='Message sent ✓';
-    }catch(error){
-      note.className='dp-contact-form-note is-error';
-      note.textContent=(error && error.message) ? error.message+' You can also email pauldiptaofficial@gmail.com.' : 'Something went wrong. Please try again or email pauldiptaofficial@gmail.com.';
-      button.textContent=originalButton;
-    }finally{
-      button.disabled=false;
-    }
-  });
+  var form=document.getElementById('dp-contact-form');
+  if(params.get('sent')==='1' && note){
+    note.className='dp-contact-form-note is-success';
+    note.textContent='Your message has been submitted. Thank you for reaching out — I will get back to you by email.';
+    if(form) form.reset();
+    window.history.replaceState({},document.title,window.location.pathname);
+  }
 })();
 </script>
