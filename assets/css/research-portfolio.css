@@ -4179,3 +4179,96 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
 @media(prefers-reduced-motion:reduce){
   .dp-footer-identity,.dp-footer-profiles{animation:none!important}
 }
+
+
+/* HOME PAGE POLISH — tighten section rhythm and improve AFMPC vehicle */
+.dp-research-themes{
+  padding-bottom:clamp(22px,2.8vw,34px)!important;
+}
+.ref-section#research{
+  margin-top:0!important;
+  padding-top:clamp(24px,2.8vw,34px)!important;
+}
+.ref-section#research .ref-section-head{
+  margin-bottom:20px!important;
+}
+.ref-section#research .ref-section-head h2{
+  margin-top:7px!important;
+}
+.ref-art-control{
+  height:170px!important;
+  margin:13px 0 15px!important;
+  overflow:hidden!important;
+}
+.ref-art-control b{font:inherit!important;letter-spacing:inherit!important}
+.af-rmse{
+  z-index:3!important;left:12px!important;bottom:11px!important;
+  font-size:6px!important;letter-spacing:.1em!important;
+}
+.af-rmse b{
+  display:inline!important;margin-left:5px!important;
+  color:#b8f66b!important;font:700 7px/1 ui-monospace,monospace!important;
+  letter-spacing:.1em!important;vertical-align:baseline!important;
+}
+.af-car-wrap{
+  display:grid!important;place-items:center!important;
+  position:absolute!important;z-index:4!important;
+  left:50%!important;top:51%!important;
+  width:184px!important;height:92px!important;
+  opacity:1!important;visibility:visible!important;
+  filter:drop-shadow(0 9px 12px rgba(0,0,0,.42))!important;
+  animation:dp-ev-drive 4.2s ease-in-out infinite!important;
+}
+.af-car{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;overflow:visible!important;
+}
+.af-car-label{
+  left:50%!important;bottom:-1px!important;
+  color:#b8f66b!important;font:700 7px/1 ui-monospace,monospace!important;
+  letter-spacing:.16em!important;text-shadow:0 0 10px rgba(184,246,107,.55)!important;
+}
+.ev-wheel{
+  transform-box:fill-box;transform-origin:center;
+  animation:dp-ev-wheel-spin 1.1s linear infinite;
+}
+.af-car-wrap:before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  left:50%!important;top:16%!important;width:85%!important;height:72%!important;
+  transform:translateX(-50%)!important;border-radius:50%!important;
+  background:radial-gradient(ellipse,rgba(101,217,210,.17),rgba(184,246,107,.09) 48%,transparent 75%)!important;
+  filter:blur(8px)!important;animation:dp-ev-glow 2.8s ease-in-out infinite!important;
+}
+@keyframes dp-ev-drive{
+  0%,100%{transform:translate(-50%,-50%) translateX(-2px) translateY(1px)}
+  50%{transform:translate(-50%,-50%) translateX(3px) translateY(-3px)}
+}
+@keyframes dp-ev-wheel-spin{to{rotate:360deg}}
+@keyframes dp-ev-glow{
+  0%,100%{opacity:.45;scale:.92}
+  50%{opacity:.9;scale:1.08}
+}
+@media(max-width:760px){
+  .dp-research-themes{padding-bottom:22px!important}
+  .ref-section#research{padding-top:24px!important}
+  .ref-section#research .ref-section-head{margin-bottom:16px!important}
+  .ref-art-control{height:154px!important;margin:12px 0 14px!important}
+  .af-car-wrap{
+    display:grid!important;visibility:visible!important;opacity:1!important;
+    width:148px!important;height:76px!important;top:51%!important;
+  }
+  .af-rmse{font-size:5px!important;left:9px!important;bottom:9px!important}
+  .af-rmse b{font-size:6px!important}
+  .hud-top{left:9px!important;top:9px!important}
+  .hud-bottom{right:8px!important;bottom:8px!important;gap:3px!important}
+  .hud-bottom span{padding:3px 4px!important;font-size:6px!important}
+}
+@media(max-width:380px){
+  .af-car-wrap{width:132px!important;height:68px!important}
+  .af-rmse{display:block!important;max-width:85px!important}
+  .af-rmse b{display:none!important}
+  .hud-bottom span:last-child{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .af-car-wrap,.ev-wheel,.af-car-wrap:before{animation:none!important}
+}
