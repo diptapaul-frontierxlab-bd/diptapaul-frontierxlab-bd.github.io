@@ -67,5 +67,9 @@ author_profile: false
     </ul>
   </section>
 
-  <p class="rd-back"><a href="{{ '/research/' | relative_url }}">← Back to research overview</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this research ↗</a></p>
+  <nav class="rd-study-nav" aria-label="Previous and next research studies">
+    <a class="rd-study-prev rd-study-disabled" aria-disabled="true"><span>← PREVIOUS STUDY</span><strong>First study in this collection</strong></a>
+    <a class="rd-study-next" href="{{ '/research/cognitive-digital-twin-urban-mobility/' | relative_url }}"><span>NEXT STUDY →</span><strong>Cognitive Digital Twin · Urban Mobility</strong></a>
+  </nav>
+  <p class="rd-back"><a href="{{ '/research/' | relative_url }}">← Research overview</a> <a href="mailto:pauldiptaofficial@gmail.com">Discuss this research ↗</a></p>
 </div>
