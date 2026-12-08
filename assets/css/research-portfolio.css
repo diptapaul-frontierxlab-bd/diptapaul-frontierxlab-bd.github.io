@@ -4326,3 +4326,94 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
  .dp-research-results small{font-size:8px}.dp-research-theme-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.dp-research-feature,.research-detail .rd-figure{animation:none!important}.dp-research-steps article,.dp-research-link,.dp-research-theme-grid article{transition:none!important}}
+
+
+/* Study 02 — cognitive digital twin abstract presentation */
+.ref-abstract-preview{
+  position:relative!important;
+  margin:10px 0 14px!important;
+  padding:12px 14px!important;
+  border-left:2px solid #65d9b2!important;
+  border-radius:0 8px 8px 0!important;
+  background:linear-gradient(100deg,rgba(101,217,178,.075),rgba(101,217,210,.025) 72%,transparent)!important;
+  color:#c1d1cd!important;
+  font-size:12px!important;
+  line-height:1.75!important;
+}
+.ref-work:nth-child(2) .ref-work-kicker{color:#65d9d2!important}
+.ref-work:nth-child(2) .ref-art-twin,
+.ref-work:nth-child(2) .ref-art-traffic{overflow:hidden}
+.rd-abstract{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin:22px 0 28px;
+  padding:clamp(18px,3vw,30px);
+  border:1px solid rgba(101,217,210,.28);
+  border-top:2px solid #65d9b2;
+  border-radius:13px;
+  background:
+    radial-gradient(ellipse at 95% 0%,rgba(101,217,210,.12),transparent 42%),
+    linear-gradient(145deg,rgba(18,39,39,.96),rgba(10,22,28,.98));
+  box-shadow:0 16px 42px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.025);
+  animation:dpTwinAbstractIn .75s cubic-bezier(.2,.75,.25,1) both;
+}
+.rd-abstract:before{
+  content:"";
+  position:absolute;z-index:-1;
+  width:220px;height:220px;right:-95px;top:-115px;
+  border:1px solid rgba(101,217,210,.2);border-radius:50%;
+  box-shadow:0 0 0 18px rgba(101,217,210,.025),0 0 0 38px rgba(184,246,107,.018);
+  animation:dpTwinOrbit 16s linear infinite;
+}
+.rd-abstract-top{
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  color:#9ee7cf;font:800 9px/1.5 ui-monospace,monospace;letter-spacing:.13em;
+}
+.rd-abstract h2{
+  margin:12px 0 13px!important;color:#eff8f4!important;
+  font-size:clamp(23px,3vw,32px)!important;letter-spacing:-.035em;
+}
+.rd-abstract>p{
+  max-width:950px;margin:0!important;color:#c1d2cd!important;
+  font-size:14px!important;line-height:1.95!important;
+  text-align:left;text-wrap:pretty;
+}
+.rd-abstract-metrics{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;margin-top:22px;
+}
+.rd-abstract-metrics>div{
+  display:flex;flex-direction:column;gap:7px;min-width:0;
+  padding:12px;border:1px solid rgba(133,178,173,.18);
+  border-radius:8px;background:rgba(4,15,20,.38);
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+}
+.rd-abstract-metrics>div:hover{
+  transform:translateY(-3px);border-color:rgba(184,246,107,.48);
+  background:rgba(101,217,178,.08);
+}
+.rd-abstract-metrics span{
+  color:#8ca9a5;font:800 8px/1.4 ui-monospace,monospace;letter-spacing:.1em;
+}
+.rd-abstract-metrics strong{
+  color:#b8f66b;font-size:clamp(19px,2.5vw,25px);line-height:1.1;
+  font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(184,246,107,.15);
+}
+@keyframes dpTwinAbstractIn{
+  from{opacity:0;transform:translateY(16px);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes dpTwinOrbit{to{transform:rotate(360deg)}}
+@media(max-width:620px){
+  .ref-abstract-preview{font-size:11px!important;padding:10px 11px!important}
+  .rd-abstract{margin:17px 0 22px;padding:16px}
+  .rd-abstract-top{font-size:8px}
+  .rd-abstract>p{font-size:12px!important;line-height:1.8!important}
+  .rd-abstract-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:17px}
+  .rd-abstract-metrics>div{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rd-abstract,.rd-abstract:before{animation:none!important}
+  .rd-abstract-metrics>div{transition:none!important}
+}
