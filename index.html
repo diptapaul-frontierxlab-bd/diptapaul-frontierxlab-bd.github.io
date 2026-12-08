@@ -5,10 +5,27 @@ author_profile: false
 ---
 
 <div class="dp-site ref-site" id="top">
+  <style>
+    /* Homepage hero: remove excess desktop gutters and keep the grid fluid */
+    #top.ref-site{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+    #top.ref-site .ref-hero{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:clamp(18px,3vw,42px)!important;padding-right:clamp(18px,3vw,42px)!important;box-sizing:border-box!important}
+    #top.ref-site .ref-hero-copy,#top.ref-site .ref-profile-card{min-width:0}
+    @media(min-width:1100px){
+      #top.ref-site .ref-hero{column-gap:clamp(24px,4vw,64px)!important}
+      #top.ref-site .ref-hero-copy{max-width:none!important}
+      #top.ref-site .ref-profile-card{width:100%;max-width:420px;justify-self:center}
+    }
+    @media(max-width:1099px){
+      #top.ref-site .ref-hero{padding-left:clamp(18px,4vw,34px)!important;padding-right:clamp(18px,4vw,34px)!important}
+    }
+    @media(max-width:700px){
+      #top.ref-site .ref-hero{padding-left:16px!important;padding-right:16px!important}
+    }
+  </style>
   <section class="ref-hero">
     <div class="ref-hero-copy">
-      <div class="ref-eyebrow"><span></span> ELECTRICAL & ELECTRONIC ENGINEERING  /  AI RESEARCH</div>
-      <div class="ref-person ref-person-label"><div><strong>Dipta Paul</strong><small>Electrical Engineer  ·  AI & Intelligent Systems Research</small></div></div>
+      
+      
       <h1 class="ref-name-title">Dipta Paul</h1>
       <p class="ref-lead">I work at the intersection of artificial intelligence, biomedical systems and autonomous engineering—building data-driven methods for complex, real-world challenges.</p>
       <div class="ref-focus-line"><span>FOCUS</span><strong>Artificial Intelligence  ·  Biomedical Systems  ·  Autonomous Robotics</strong></div>
