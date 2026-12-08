@@ -5,7 +5,7 @@ permalink: /research/amr-guard-antimicrobial-stewardship/
 author_profile: false
 ---
 
-<div class="research-detail">
+<div class="research-detail" markdown="1">
   <div class="rd-update-strip"><span><i></i><strong>ONGOING RESEARCH DOSSIER</strong></span><span>PROPOSED FRAMEWORK</span></div>
 
   <p class="rd-kicker">RESEARCH PROPOSAL · ANTIMICROBIAL STEWARDSHIP · RETRIEVAL-AUGMENTED GENERATION</p>
