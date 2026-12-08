@@ -4591,3 +4591,28 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
 @media(max-width:760px){.research-detail .rd-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.research-detail .rd-flow:before{display:none}.research-detail .rd-flow-step{padding:0 10px 12px}}
 @media(max-width:420px){.research-detail .rd-visual-summary{padding:17px}.research-detail .rd-flow-step strong{font-size:.7rem}.research-detail .rd-flow-step small{font-size:.61rem}}
 @media(prefers-reduced-motion:reduce){.research-detail .rd-visual-summary:after,.research-detail .rd-flow:before,.research-detail .rd-flow-step>span{animation:none!important}.research-detail .rd-flow-step{transition:none!important}}
+
+/* Keep research copy readable: preserve whole words and natural paragraph flow */
+.research-detail,
+.research-detail p,
+.research-detail li,
+.research-detail h2,
+.research-detail h3,
+.research-detail th,
+.research-detail td{
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  hyphens:none!important;
+  white-space:normal;
+}
+.research-detail .rd-update-strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+.research-detail .rd-update-strip>span{display:inline-flex;align-items:center;gap:7px}
+.research-detail h2{margin-top:30px!important}
+.research-detail p{max-width:100%}
+.research-detail .rd-visual-summary{margin:22px 0 30px}
+.research-detail .rd-flow-step{min-height:112px}
+@media(max-width:560px){
+ .research-detail .rd-update-strip{align-items:flex-start}
+ .research-detail .rd-update-strip>span{font-size:9px}
+ .research-detail p,.research-detail li{line-height:1.72!important}
+}
