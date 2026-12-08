@@ -4558,3 +4558,36 @@ body:has(.dp-contact-page) .page__inner-wrap{padding-top:0!important}
   .research-detail:before{animation:none!important}
   .research-detail .rd-tags span{transition:none!important}
 }
+
+/* Animated, accessible study workflow diagrams */
+.research-detail .rd-visual-summary{
+  position:relative;isolation:isolate;overflow:hidden;margin:28px 0 34px;padding:clamp(20px,3vw,32px);
+  border:1px solid rgba(101,217,210,.22);border-radius:15px;
+  background:radial-gradient(ellipse at 12% 0%,rgba(101,217,210,.12),transparent 48%),linear-gradient(135deg,rgba(13,28,40,.96),rgba(7,16,25,.98));
+  box-shadow:0 18px 55px rgba(0,0,0,.18)
+}
+.research-detail .rd-visual-summary:after{
+  content:"";position:absolute;z-index:-1;inset:-45% auto -45% -30%;width:28%;
+  background:linear-gradient(90deg,transparent,rgba(184,246,107,.075),transparent);
+  transform:skewX(-18deg);animation:rdScan 8s ease-in-out infinite alternate
+}
+.research-detail .rd-visual-copy>span{color:var(--dp-cyan);font:700 .62rem/1.4 ui-monospace,monospace;letter-spacing:.14em}
+.research-detail .rd-visual-copy h2{margin:9px 0 8px;color:var(--dp-text);font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.15;letter-spacing:-.045em}
+.research-detail .rd-visual-copy p{max-width:760px;margin:0!important;color:var(--dp-muted);font-size:.83rem;line-height:1.75}
+.research-detail .rd-flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:27px}
+.research-detail .rd-flow:before{content:"";position:absolute;top:20px;left:7%;right:7%;height:1px;background:linear-gradient(90deg,rgba(101,217,210,.1),rgba(101,217,210,.65),rgba(184,246,107,.65),rgba(101,217,210,.1));background-size:220% 100%;animation:rdFlowLine 5s linear infinite}
+.research-detail .rd-flow-step{position:relative;z-index:1;min-width:0;padding:0 12px 13px;border:1px solid rgba(139,171,190,.18);border-radius:9px;background:rgba(7,16,25,.86);transition:transform .25s ease,border-color .25s ease}
+.research-detail .rd-flow-step:hover{transform:translateY(-4px);border-color:rgba(184,246,107,.55)}
+.research-detail .rd-flow-step>span{display:grid;place-items:center;width:40px;height:40px;margin:-1px 0 12px;border:1px solid rgba(101,217,210,.55);border-radius:50%;background:#0b1a24;color:var(--dp-lime);font:700 .67rem ui-monospace,monospace;box-shadow:0 0 0 5px rgba(7,16,25,.95);animation:rdNodePulse 3.2s ease-in-out infinite}
+.research-detail .rd-flow-step:nth-child(2)>span{animation-delay:.45s}
+.research-detail .rd-flow-step:nth-child(3)>span{animation-delay:.9s}
+.research-detail .rd-flow-step:nth-child(4)>span{animation-delay:1.35s}
+.research-detail .rd-flow-step strong{display:block;color:var(--dp-text);font-size:.77rem;line-height:1.35}
+.research-detail .rd-flow-step small{display:block;margin-top:6px;color:var(--dp-muted);font-size:.66rem;line-height:1.55}
+.research-detail .rd-visual-note{margin:14px 0 0!important;color:var(--dp-dim);font: .59rem/1.6 ui-monospace,monospace;letter-spacing:.025em}
+@keyframes rdFlowLine{to{background-position:220% 0}}
+@keyframes rdNodePulse{0%,100%{box-shadow:0 0 0 5px rgba(7,16,25,.95),0 0 0 6px rgba(101,217,210,0)}50%{box-shadow:0 0 0 5px rgba(7,16,25,.95),0 0 0 10px rgba(101,217,210,.09)}}
+@keyframes rdScan{0%{left:-30%;opacity:0}20%{opacity:1}100%{left:115%;opacity:.15}}
+@media(max-width:760px){.research-detail .rd-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.research-detail .rd-flow:before{display:none}.research-detail .rd-flow-step{padding:0 10px 12px}}
+@media(max-width:420px){.research-detail .rd-visual-summary{padding:17px}.research-detail .rd-flow-step strong{font-size:.7rem}.research-detail .rd-flow-step small{font-size:.61rem}}
+@media(prefers-reduced-motion:reduce){.research-detail .rd-visual-summary:after,.research-detail .rd-flow:before,.research-detail .rd-flow-step>span{animation:none!important}.research-detail .rd-flow-step{transition:none!important}}
