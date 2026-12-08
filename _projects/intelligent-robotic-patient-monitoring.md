@@ -11,6 +11,12 @@ author_profile: false
   <p class="rd-kicker">RESEARCH CASE STUDY · BIOMEDICAL SYSTEMS · MATLAB</p>
   <p class="rd-lead">A MATLAB simulation study combining synthetic patient vital-sign generation, monitoring logic and a modeled robotic-arm response within an intelligent patient-monitoring workflow.</p>
 
+  <section class="rd-visual-summary" aria-label="IRPMS simulation workflow">
+    <div class="rd-visual-copy"><span>THE IDEA · AT A GLANCE</span><h2>Monitor simulated signals and model a robotic response.</h2><p>Generated patient vital signs pass through monitoring logic, while a simulated robotic arm represents a possible response mechanism in the MATLAB model.</p></div>
+    <div class="rd-flow"><div class="rd-flow-step"><span>01</span><strong>Vital signals</strong><small>Generate patient data</small></div><div class="rd-flow-step"><span>02</span><strong>Monitor</strong><small>Process signal conditions</small></div><div class="rd-flow-step"><span>03</span><strong>Robot model</strong><small>Represent arm movement</small></div><div class="rd-flow-step"><span>04</span><strong>Simulate</strong><small>30 s · 100 Hz · MATLAB</small></div></div>
+    <p class="rd-visual-note">Simulation workflow only · no physical robot or clinical validation is established</p>
+  </section>
+
   <div class="rd-tags"><span>MATLAB</span><span>Patient monitoring</span><span>Robotic modeling</span><span>Biomedical engineering</span></div>
 
   ## 1. Project objective
