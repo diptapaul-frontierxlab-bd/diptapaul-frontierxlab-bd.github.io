@@ -11,6 +11,12 @@ author_profile: false
   <p class="rd-kicker">RESEARCH PROPOSAL · AUTONOMOUS UAV · MULTIMODAL AI · EMERGENCY RESPONSE</p>
   <p class="rd-lead">Uncertainty-Aware AI-Enabled Autonomous Medical Rescue UAV for Multimodal Victim Assessment and Adaptive Emergency Response.</p>
 
+  <section class="rd-visual-summary" aria-label="Proposed UAV workflow">
+    <div class="rd-visual-copy"><span>THE IDEA · AT A GLANCE</span><h2>See the scene. Assess carefully. Support the response.</h2><p>The UAV combines RGB and thermal observations, estimates how reliable its assessment is, and shares location and priority information with a ground team.</p></div>
+    <div class="rd-flow"><div class="rd-flow-step"><span>01</span><strong>RGB + thermal</strong><small>Capture complementary views</small></div><div class="rd-flow-step"><span>02</span><strong>Detect + locate</strong><small>Identify possible victims</small></div><div class="rd-flow-step"><span>03</span><strong>Fuse + estimate</strong><small>Combine cues and uncertainty</small></div><div class="rd-flow-step"><span>04</span><strong>Respond + report</strong><small>Prioritize and inform teams</small></div></div>
+    <p class="rd-visual-note">Conceptual proposed workflow · not a validated or deployed rescue system</p>
+  </section>
+
   ## 1. Research objective
 
   This proposed research explores an autonomous UAV framework for emergency and disaster-response scenarios. The system is intended to detect and localize potential victims, assess observable visual and thermal cues, estimate uncertainty in its assessments, and support priority-aware emergency response.
