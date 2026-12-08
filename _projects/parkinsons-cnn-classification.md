@@ -6,7 +6,7 @@ author_profile: false
 ---
 
 <div class="research-detail">
-  <div class="rd-update-strip"><span><i></i><strong>RESEARCH DOSSIER</strong> · ধাপে ধাপে আপডেট হচ্ছে</span><span>VERIFIED DETAILS ONLY</span></div>
+  <div class="rd-update-strip"><span><i></i><strong>RESEARCH DOSSIER</strong> · CONTINUOUSLY UPDATED</span><span>VERIFIED DETAILS ONLY</span></div>
 
   <p class="rd-kicker">RESEARCH CASE STUDY · BIOMEDICAL AI · IMAGE CLASSIFICATION</p>
   <p class="rd-lead">A pilot CNN-based image-classification experiment for distinguishing Normal and Parkinson’s classes, with evaluation using class-sensitive metrics as well as ROC-AUC.</p>
