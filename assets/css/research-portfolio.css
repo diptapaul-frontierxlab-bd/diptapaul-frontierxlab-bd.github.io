@@ -6462,3 +6462,107 @@ input::placeholder,textarea::placeholder{
     color:#edf3f4!important;
   }
 }
+
+
+/* AFMPC autonomous vehicle — cross-device continuous motion repair.
+   The wheel hubs stay anchored while only their inner spokes rotate.
+   This final block intentionally overrides earlier reduced-motion resets
+   because continuous motion is explicitly requested for this visual. */
+.ref-art-control{
+  isolation:isolate;
+  contain:layout paint;
+}
+.ref-art-control .af-road:after{
+  animation:dp-af-road-travel 1.35s linear infinite!important;
+  animation-play-state:running!important;
+  will-change:background-position;
+}
+.ref-art-control .af-road-dash{
+  animation:dp-af-dash-travel 1.7s linear infinite!important;
+  animation-play-state:running!important;
+  will-change:transform,opacity;
+}
+.ref-art-control .af-road-dash.dash-two{animation-delay:-.56s!important}
+.ref-art-control .af-road-dash.dash-three{animation-delay:-1.12s!important}
+.ref-art-control .af-car-wrap{
+  left:50%!important;
+  top:51%!important;
+  width:clamp(132px,34vw,184px)!important;
+  height:auto!important;
+  aspect-ratio:280/130;
+  transform-origin:50% 50%!important;
+  animation:dp-af-car-float 3.8s ease-in-out infinite!important;
+  animation-play-state:running!important;
+  will-change:transform;
+  backface-visibility:hidden;
+}
+.ref-art-control .af-car{
+  width:100%!important;height:100%!important;
+  display:block!important;overflow:visible!important;
+}
+.ref-art-control .ev-wheel-spin{
+  transform-box:fill-box!important;
+  transform-origin:center!important;
+  animation:dp-af-wheel-spin 1.15s linear infinite!important;
+  animation-play-state:running!important;
+  will-change:transform;
+}
+.ref-art-control .af-car-wrap:before{
+  animation:dp-af-car-aura 2.6s ease-in-out infinite!important;
+  animation-play-state:running!important;
+  will-change:transform,opacity;
+}
+.ref-art-control .af-sensor{
+  animation:dp-af-sensor-pulse 3s ease-out infinite!important;
+  animation-play-state:running!important;
+}
+.ref-art-control .sensor-right{animation-delay:-1.5s!important}
+@keyframes dp-af-road-travel{
+  from{background-position:0 0}
+  to{background-position:-72px 0}
+}
+@keyframes dp-af-dash-travel{
+  0%{transform:translate3d(-24px,-50%,0);opacity:0}
+  12%{opacity:1}
+  88%{opacity:1}
+  100%{transform:translate3d(112vw,-50%,0);opacity:0}
+}
+@keyframes dp-af-car-float{
+  0%,100%{transform:translate3d(calc(-50% - 2px),calc(-50% + 1px),0) rotate(-.8deg)}
+  50%{transform:translate3d(calc(-50% + 3px),calc(-50% - 3px),0) rotate(.8deg)}
+}
+@keyframes dp-af-wheel-spin{to{transform:rotate(360deg)}}
+@keyframes dp-af-car-aura{
+  0%,100%{opacity:.35;transform:translate3d(-50%,0,0) scale(.9)}
+  50%{opacity:.85;transform:translate3d(-50%,0,0) scale(1.08)}
+}
+@keyframes dp-af-sensor-pulse{
+  0%{transform:translateY(-50%) scale(.55);opacity:.68}
+  100%{transform:translateY(-50%) scale(1.5);opacity:0}
+}
+@media(max-width:760px){
+  .ref-art-control{height:clamp(154px,31vw,170px)!important}
+  .ref-art-control .af-car-wrap{
+    width:clamp(132px,36vw,158px)!important;
+  }
+}
+@media(max-width:380px){
+  .ref-art-control .af-car-wrap{width:132px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .ref-art-control .af-road:after,
+  .ref-art-control .af-road-dash,
+  .ref-art-control .af-car-wrap,
+  .ref-art-control .ev-wheel-spin,
+  .ref-art-control .af-car-wrap:before,
+  .ref-art-control .af-sensor{
+    animation-play-state:running!important;
+    animation-iteration-count:infinite!important;
+  }
+  .ref-art-control .af-road:after{animation:dp-af-road-travel 1.35s linear infinite!important}
+  .ref-art-control .af-road-dash{animation:dp-af-dash-travel 1.7s linear infinite!important}
+  .ref-art-control .af-car-wrap{animation:dp-af-car-float 3.8s ease-in-out infinite!important}
+  .ref-art-control .ev-wheel-spin{animation:dp-af-wheel-spin 1.15s linear infinite!important}
+  .ref-art-control .af-car-wrap:before{animation:dp-af-car-aura 2.6s ease-in-out infinite!important}
+  .ref-art-control .af-sensor{animation:dp-af-sensor-pulse 3s ease-out infinite!important}
+}
