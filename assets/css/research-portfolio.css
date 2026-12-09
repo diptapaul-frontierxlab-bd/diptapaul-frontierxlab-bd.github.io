@@ -6705,3 +6705,14 @@ body.dp-section-page .page__footer{width:100%;max-width:none;margin:0}
  body.dp-section-page #main{padding:0 8px!important}
  body.dp-section-page .dp-gallery-page{min-height:calc(100svh - 64px)!important;padding:12px!important}
 }
+
+/* Transition reliability patch: visible even when OS requests reduced motion. */
+#dp-page-transition{opacity:0;transition:clip-path .43s cubic-bezier(.76,0,.24,1),opacity .2s ease,visibility .43s!important}
+#dp-page-transition.is-active{opacity:1!important;clip-path:inset(0)!important}
+#dp-page-transition.dp-motion-reduced{clip-path:none!important;transition:opacity .14s ease!important;background:#08141c!important}
+#dp-page-transition.dp-motion-reduced:before,#dp-page-transition.dp-motion-reduced:after{display:none!important}
+#dp-page-transition.dp-motion-reduced .dp-transition-mark{opacity:1!important;transform:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ #dp-page-transition:before,#dp-page-transition:after{animation:none!important}
+ body.dp-page-enter #main,body.dp-page-enter .dp-site,body.dp-page-enter .initial-content{animation:none!important}
+}
