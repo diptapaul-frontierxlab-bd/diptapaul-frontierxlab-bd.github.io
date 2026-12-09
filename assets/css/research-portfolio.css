@@ -6566,3 +6566,28 @@ input::placeholder,textarea::placeholder{
   .ref-art-control .af-car-wrap:before{animation:dp-af-car-aura 2.6s ease-in-out infinite!important}
   .ref-art-control .af-sensor{animation:dp-af-sensor-pulse 3s ease-out infinite!important}
 }
+
+
+/* Site-wide page-to-page transition system */
+#dp-page-transition{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;pointer-events:none;visibility:hidden;background:
+ radial-gradient(circle at 50% 48%,rgba(184,246,107,.13),transparent 26%),
+ linear-gradient(135deg,#07121b 0%,#0b2028 48%,#07121b 100%);
+ clip-path:inset(100% 0 0 0);transition:clip-path .48s cubic-bezier(.76,0,.24,1),visibility .48s}
+#dp-page-transition:before,#dp-page-transition:after{content:"";position:absolute;width:min(62vw,520px);aspect-ratio:1;border:1px solid rgba(184,246,107,.22);border-radius:50%;animation:dp-transition-orbit 5s linear infinite}
+#dp-page-transition:after{width:min(43vw,360px);border-color:rgba(101,217,210,.22);animation-direction:reverse;animation-duration:7s}
+#dp-page-transition .dp-transition-mark{position:relative;z-index:1;display:grid;place-items:center;width:66px;height:66px;border:1px solid rgba(184,246,107,.8);border-radius:18px;color:#07121b;background:var(--dp-lime,#b8f66b);font-size:1.18rem;font-weight:950;letter-spacing:-.06em;box-shadow:0 0 38px rgba(184,246,107,.3);transform:scale(.72) rotate(-12deg);opacity:0;transition:transform .35s ease,opacity .25s ease}
+#dp-page-transition.is-active{visibility:visible;clip-path:inset(0 0 0 0);pointer-events:all}
+#dp-page-transition.is-active .dp-transition-mark{opacity:1;transform:scale(1) rotate(0)}
+body.dp-page-enter #main,body.dp-page-enter .dp-site,body.dp-page-enter .initial-content{animation:dp-page-arrive .52s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dp-page-arrive{from{opacity:.45;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes dp-transition-orbit{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+ #dp-page-transition .dp-transition-mark{width:56px;height:56px;border-radius:15px}
+ #dp-page-transition:before{width:78vw}
+ #dp-page-transition:after{width:55vw}
+}
+@media(prefers-reduced-motion:reduce){
+ #dp-page-transition{transition:none;clip-path:none;display:none}
+ #dp-page-transition:before,#dp-page-transition:after,#dp-page-transition .dp-transition-mark,
+ body.dp-page-enter #main,body.dp-page-enter .dp-site,body.dp-page-enter .initial-content{animation:none!important;transition:none!important}
+}
